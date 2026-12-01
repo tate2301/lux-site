@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function DeleteAccountPage() {
   return (
-    <>
+    <div className="legal-container legal-prose">
       <h1>Request Account &amp; Data Deletion</h1>
       <p className="meta-date">
         Google Play &amp; Apple App Store Compliant Deletion Portal &bull; Updated:
@@ -186,6 +186,6 @@ export default function DeleteAccountPage() {
           </li>
         </ul>
       </section>
-    </>
+    </div>
   );
 }

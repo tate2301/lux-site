@@ -1,18 +1,70 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Outfit } from "next/font/google";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import "./globals.css";
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  display: "swap",
+  weight: ["300", "400", "500", "600", "700", "800"],
+});
 
 export const metadata: Metadata = {
   title: {
-    default: "Lux Liquor | On-Demand Liquor Delivery in Zimbabwe",
-    template: "%s | Lux Liquor Zimbabwe",
+    default: "LuxLiquor | On-Demand Liquor Delivery & Courier Fleet in Harare",
+    template: "%s | LuxLiquor Zimbabwe",
   },
   description:
-    "Lux Liquor is Zimbabwe's premium on-demand alcohol delivery app, connecting customers with licensed bottle stores and verified delivery partners.",
+    "Harare's premier on-demand liquor delivery marketplace. Chilled beer, spirits, and wines delivered to your gate in under 30 minutes by verified bikers and runners. Available on App Store and Google Play.",
+  keywords: [
+    "LuxLiquor",
+    "liquor delivery Harare",
+    "alcohol delivery Zimbabwe",
+    "beer delivery Harare",
+    "biker runner courier Harare",
+    "EcoCash liquor delivery",
+    "whisky wine gin Harare",
+  ],
   metadataBase: new URL("https://luxliquor.co.zw"),
+  icons: {
+    icon: [
+      { url: "/icon.png", sizes: "512x512", type: "image/png" },
+      { url: "/favicon.ico" },
+    ],
+    apple: [
+      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+  },
   robots: {
     index: true,
     follow: true,
+  },
+  openGraph: {
+    title: "LuxLiquor | Drinks in Minutes · Harare",
+    description:
+      "Chilled beer, spirits, wine, and mixers directly to your gate in Harare. Dedicated apps for customers, bikers, and runners.",
+    url: "https://luxliquor.co.zw",
+    siteName: "LuxLiquor Zimbabwe",
+    images: [
+      {
+        url: "/brand/shop-feature.png",
+        width: 1024,
+        height: 500,
+        alt: "LuxLiquor Zimbabwe",
+      },
+    ],
+    locale: "en_ZW",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "LuxLiquor | Harare's On-Demand Liquor & Courier Fleet",
+    description:
+      "Chilled drinks in minutes. Real-time GPS tracking to your gate. EcoCash & cash accepted.",
+    images: ["/brand/shop-feature.png"],
   },
 };
 
@@ -22,42 +74,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>
-        <div className="container">
-          <header>
-            <div className="brand-title">
-              <Link href="/">Lux Liquor</Link>
-            </div>
-            <div className="brand-subtitle">
-              On-Demand Alcohol Delivery &bull; Zimbabwe
-            </div>
-            <nav aria-label="Main Navigation">
-              <Link href="/">Home</Link>
-              <Link href="/privacy">Privacy Policy</Link>
-              <Link href="/terms">Terms of Use</Link>
-              <Link href="/delete-account">Delete Account</Link>
-              <Link href="/#contact">Contact</Link>
-            </nav>
-          </header>
-
-          <main>{children}</main>
-
-          <footer>
-            <div className="footer-nav">
-              <Link href="/">Home</Link>
-              <Link href="/privacy">Privacy Policy</Link>
-              <Link href="/terms">Terms of Use</Link>
-              <Link href="/delete-account">Account Deletion</Link>
-            </div>
-            <div>
-              &copy; {new Date().getFullYear()} Intercept Investments (Private)
-              Limited t/a Lux Liquor. All rights reserved. Alcohol abuse is
-              dangerous to your health. Drink responsibly. Not for sale to
-              persons under the age of 18.
-            </div>
-          </footer>
-        </div>
+    <html lang="en" className={outfit.variable}>
+      <body className="bg-black text-white font-sans antialiased selection:bg-white selection:text-black">
+        <Navbar />
+        <main className="min-h-screen">{children}</main>
+        <Footer />
       </body>
     </html>
   );

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <>
+    <div className="legal-container legal-prose">
       <h1>Terms of Use</h1>
       <p className="meta-date">
         Effective Date: 1 January 2026 &bull; Last Updated: 11 November 2026
@@ -291,6 +291,6 @@ export default function TermsPage() {
           </li>
         </ul>
       </section>
-    </>
+    </div>
   );
 }
