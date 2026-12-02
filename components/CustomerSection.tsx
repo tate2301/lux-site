@@ -1,112 +1,118 @@
 "use client";
 
 import React, { useState } from "react";
-import { StoreBadge } from "./StoreBadges";
 import { PhoneMockup } from "./PhoneMockup";
 import { PaymentLogos } from "./PaymentLogos";
+import {
+  ThermometerSnowflake,
+  Wallet,
+  Navigation,
+  ShieldCheck,
+} from "lucide-react";
 
 export function CustomerSection() {
-  const [activeScreenIndex, setActiveScreenIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  const screens = [
+  const moments = [
     {
-      title: "Cold or room temperature",
-      desc: "Pick bottles straight from the fridge or off the shelf before you check out.",
+      icon: ThermometerSnowflake,
+      title: "Ready to pour the moment it arrives",
+      desc: "Choose chilled bottles straight from the fridge for right now, or shelf temperature for your home bar.",
       src: "/app-screens/shop-03-temperature.png",
     },
     {
-      title: "Pay with EcoCash, swipe, or cash",
-      desc: "Pay in the app with EcoCash, swipe your card, or pay cash when your runner arrives at the gate.",
+      icon: Wallet,
+      title: "Pay the way that suits your evening",
+      desc: "Settle smoothly with EcoCash, card swipe, or cash right at your gate.",
       src: "/app-screens/shop-04-checkout.png",
     },
     {
-      title: "Live tracking to your gate",
-      desc: "See when your order is being packed, when your runner leaves, and follow them live on the map.",
+      icon: Navigation,
+      title: "Know exactly when to meet the gate",
+      desc: "Watch your order move from packing to on the way, and follow your runner live on the map.",
       src: "/app-screens/shop-05-tracking.png",
     },
     {
-      title: "Browse stock & reorder fast",
-      desc: "Shop whisky, gin, beer, wine, and mixers in stock near you, and reorder your usuals in one tap.",
+      icon: ShieldCheck,
+      title: "Peace of mind at every handover",
+      desc: "Every delivery is confirmed at your gate with your personal 4-digit PIN and a quick 18+ ID check.",
       src: "/app-screens/shop-01-browse.png",
     },
   ];
 
   return (
     <section
-      id="customer-app"
+      id="experience"
       className="py-24 sm:py-32 bg-black text-white relative"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Header */}
-        <div className="max-w-2xl mb-14">
+        {/* Section Header */}
+        <div className="max-w-2xl mb-16">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400 mb-3">
-            LuxLiquor App &bull; For Customers (18+)
+            Made for your evening
           </p>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
-            Order cold drinks without leaving home.
+            Every detail built around a good night in.
           </h2>
           <p className="text-base sm:text-lg text-neutral-400 leading-relaxed">
-            Pick your bottles, choose cold or shelf temperature, and confirm your handover at the gate with a 4-digit PIN.
+            Whether you are hosting friends for a braai or winding down after a long week, your drinks arrive cold, on time, and right at your gate.
           </p>
         </div>
 
-        {/* Interactive Feature Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Feature Column */}
-          <div className="lg:col-span-6 flex flex-col gap-3">
-            {screens.map((item, idx) => {
-              const isSelected = activeScreenIndex === idx;
+        {/* Asymmetric Editorial Split: Borderless hairline list + live phone */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
+          {/* Left: Clean borderless editorial rows with icons (no boxy cards) */}
+          <div className="lg:col-span-6 divide-y divide-neutral-800/80 border-y border-neutral-800/80">
+            {moments.map((item, idx) => {
+              const Icon = item.icon;
+              const isSelected = activeIndex === idx;
               return (
                 <button
                   key={item.title}
-                  onClick={() => setActiveScreenIndex(idx)}
-                  className={`text-left p-5 rounded-2xl border transition-all duration-150 ${
-                    isSelected
-                      ? "bg-neutral-900 border-white/30"
-                      : "bg-neutral-950 border-neutral-800/80 hover:border-neutral-700"
-                  }`}
+                  onClick={() => setActiveIndex(idx)}
+                  className="w-full text-left py-6 flex items-start gap-5 group transition-colors"
                 >
-                  <div className="flex items-center gap-3 mb-1.5">
-                    <span
-                      className={`w-2 h-2 rounded-full flex-shrink-0 ${
-                        isSelected ? "bg-makro-yellow" : "bg-neutral-700"
-                      }`}
-                    />
-                    <span
-                      className={`text-base font-semibold ${
-                        isSelected ? "text-white" : "text-neutral-300"
+                  <div
+                    className={`w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 transition-colors ${
+                      isSelected
+                        ? "bg-makro-yellow text-makro-ink"
+                        : "bg-neutral-900 text-neutral-400 group-hover:text-white"
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="flex-1">
+                    <h3
+                      className={`text-lg font-semibold tracking-tight mb-1.5 transition-colors ${
+                        isSelected
+                          ? "text-white"
+                          : "text-neutral-300 group-hover:text-white"
                       }`}
                     >
                       {item.title}
-                    </span>
+                    </h3>
+                    <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
+                      {item.desc}
+                    </p>
                   </div>
-                  <p className="text-sm text-neutral-400 leading-relaxed pl-5">
-                    {item.desc}
-                  </p>
                 </button>
               );
             })}
-
-            {/* Official Store Badges */}
-            <div className="pt-6 flex flex-wrap items-center gap-4">
-              <StoreBadge type="app-store" size="md" href="#download" />
-              <StoreBadge type="google-play" size="md" href="#download" />
-            </div>
           </div>
 
-          {/* Right Phone Mockup Column */}
-          <div className="lg:col-span-6 flex flex-col items-center justify-center">
+          {/* Right: Live Phone Mockup */}
+          <div className="lg:col-span-6 flex items-center justify-center">
             <div className="w-[270px] sm:w-[310px] max-w-full">
               <PhoneMockup
-                src={screens[activeScreenIndex].src}
-                alt={screens[activeScreenIndex].title}
+                src={moments[activeIndex].src}
+                alt={moments[activeIndex].title}
               />
             </div>
           </div>
         </div>
 
-        {/* Accepted Payment Methods */}
-        <div className="mt-16">
+        {/* Accepted Payments Strip */}
+        <div className="mt-20">
           <PaymentLogos />
         </div>
       </div>

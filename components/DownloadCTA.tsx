@@ -1,6 +1,8 @@
 import React from "react";
+import Link from "next/link";
 import Image from "next/image";
-import { StoreBadge } from "./StoreBadges";
+import { StoreBadge, TESTFLIGHT_URL } from "./StoreBadges";
+import { ArrowRight, Smartphone } from "lucide-react";
 
 export function DownloadCTA() {
   return (
@@ -9,21 +11,39 @@ export function DownloadCTA() {
       className="py-24 sm:py-28 bg-neutral-950 border-t border-neutral-900"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mb-12">
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-            It&apos;s easier in the apps
-          </h2>
-          <p className="text-base sm:text-lg text-neutral-400 mt-3 max-w-2xl">
-            Two separate apps on iOS and Android—one for customers ordering drinks, one for runners delivering them.
-          </p>
-        </div>
+        {/* Customer-only App Download Feature Band */}
+        <div className="rounded-3xl bg-white text-black p-8 sm:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-2xl">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-4">
+              <Smartphone className="w-4 h-4 text-black" />
+              <span>LuxLiquor for iOS &amp; Android</span>
+            </div>
 
-        {/* Uber-style side-by-side app download tiles */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Tile 1: Consumer App */}
-          <div className="p-7 sm:p-9 rounded-3xl bg-white text-black flex flex-col justify-between gap-8 shadow-xl">
-            <div className="flex items-center gap-5">
-              <div className="w-20 h-20 rounded-2xl overflow-hidden bg-black border border-neutral-200 relative flex-shrink-0 shadow-md">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-black leading-tight mb-4">
+              Ready for your next evening in?
+            </h2>
+
+            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed mb-8 max-w-xl">
+              Join our iOS early access on Apple TestFlight today, or grab the Android app. Setup takes under a minute.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 mb-5">
+              <StoreBadge type="testflight" size="md" href={TESTFLIGHT_URL} />
+              <StoreBadge type="google-play" size="md" href="/download#android" />
+            </div>
+
+            <Link
+              href="/download"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-black hover:text-neutral-600 underline underline-offset-4 transition-colors"
+            >
+              <span>Step-by-step TestFlight install guide</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-center gap-6">
+            <div className="flex items-center gap-4">
+              <div className="w-20 h-20 rounded-2xl overflow-hidden bg-black border border-neutral-200 relative shadow-lg flex-shrink-0">
                 <Image
                   src="/icons/shop-icon.png"
                   alt="LuxLiquor App Icon"
@@ -32,45 +52,24 @@ export function DownloadCTA() {
                 />
               </div>
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-black">
-                  Download the LuxLiquor app
-                </h3>
-                <p className="text-sm sm:text-base text-neutral-600 mt-1">
-                  Order chilled beer, spirits, wine &amp; mixers to your gate.
-                </p>
+                <div className="text-lg font-bold text-black">LuxLiquor</div>
+                <div className="text-sm text-neutral-500">
+                  Drinks in minutes &bull; Harare
+                </div>
+                <div className="text-xs font-semibold text-makro-amber mt-1">
+                  iOS TestFlight Open
+                </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-neutral-200">
-              <StoreBadge type="app-store" size="md" href="#customer-app" />
-              <StoreBadge type="google-play" size="md" href="#customer-app" />
-            </div>
-          </div>
-
-          {/* Tile 2: Courier / Staff App */}
-          <div className="p-7 sm:p-9 rounded-3xl bg-white text-black flex flex-col justify-between gap-8 shadow-xl">
-            <div className="flex items-center gap-5">
-              <div className="w-20 h-20 rounded-2xl overflow-hidden bg-black border border-neutral-200 relative flex-shrink-0 shadow-md">
-                <Image
-                  src="/icons/staff-icon.png"
-                  alt="LuxLiquor Staff App Icon"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-black">
-                  Download the Staff app
-                </h3>
-                <p className="text-sm sm:text-base text-neutral-600 mt-1">
-                  For Harare bikers, runners &amp; counter staff.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-neutral-200">
-              <StoreBadge type="app-store" size="md" href="#courier-app" />
-              <StoreBadge type="google-play" size="md" href="#courier-app" />
+            <div className="w-full lg:max-w-xs pt-5 border-t border-neutral-200 text-sm text-neutral-600">
+              Looking to deliver with us?{" "}
+              <Link
+                href="/partners"
+                className="font-semibold text-black underline underline-offset-4 hover:text-neutral-600"
+              >
+                Visit Lux Partners &rarr;
+              </Link>
             </div>
           </div>
         </div>

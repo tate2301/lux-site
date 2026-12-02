@@ -28,7 +28,7 @@ export function BrandMarquee() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 mb-7 text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
-          Popular bottles stocked across Harare
+          Stocked across Harare
         </p>
       </div>
 

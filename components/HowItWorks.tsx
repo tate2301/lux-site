@@ -1,76 +1,75 @@
 import React from "react";
-import { Smartphone, PackageCheck, Bike, ShieldCheck } from "lucide-react";
+import { Wine, PackageCheck, MapPin, KeyRound } from "lucide-react";
 
 export function HowItWorks() {
   const steps = [
     {
-      step: "01",
-      icon: Smartphone,
-      title: "Pick your drinks",
-      desc: "Browse beer, spirits, wine, and mixers in stock. Choose cold or room temperature before you check out.",
+      num: "01",
+      icon: Wine,
+      title: "Choose your bottles",
+      desc: "Pick your drinks and choose chilled or shelf temperature in a few taps.",
     },
     {
-      step: "02",
+      num: "02",
       icon: PackageCheck,
-      title: "Counter packs your order",
-      desc: "Our store counter accepts your order, packs your bottles, and hands them over to a runner.",
+      title: "Packed with care",
+      desc: "Our counter prepares your order fresh from the fridge and hands it straight to a runner.",
     },
     {
-      step: "03",
-      icon: Bike,
-      title: "Track your runner live",
-      desc: "Watch your biker or runner head to your gate on the map. Message or call them right in the app if needed.",
+      num: "03",
+      icon: MapPin,
+      title: "Follow along live",
+      desc: "See your runner's progress on the map and message or call them right in the app.",
     },
     {
-      step: "04",
-      icon: ShieldCheck,
-      title: "PIN & 18+ ID at the gate",
-      desc: "Show your ID, share your 4-digit delivery PIN, and pay with EcoCash, swipe, or cash.",
+      num: "04",
+      icon: KeyRound,
+      title: "Meet at the gate",
+      desc: "Share your 4-digit PIN, show your ID, and enjoy your evening.",
     },
   ];
 
   return (
     <section
       id="how-it-works"
-      className="py-24 sm:py-32 bg-black border-t border-neutral-900 relative"
+      className="py-24 sm:py-32 bg-white text-black border-t border-neutral-200"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="max-w-2xl mb-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400 mb-3">
+        <div className="max-w-2xl mb-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 mb-3">
             How it works
           </p>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
-            From our shelf to your gate.
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-black mb-4">
+            From your sofa to your gate in minutes.
           </h2>
-          <p className="text-base sm:text-lg text-neutral-400">
-            Four simple steps from ordering in the app to handover at your driveway.
+          <p className="text-base sm:text-lg text-neutral-600">
+            Simple from the first tap to the first pour.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Clean borderless editorial columns with top hairline dividers */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-12">
           {steps.map((item) => {
             const Icon = item.icon;
             return (
               <div
-                key={item.step}
-                className="relative p-7 rounded-3xl bg-neutral-950 border border-neutral-800/80 flex flex-col justify-between group hover:border-neutral-700 transition-colors"
+                key={item.num}
+                className="pt-7 border-t-2 border-neutral-200 hover:border-black transition-colors"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="text-xl font-bold text-neutral-500 group-hover:text-makro-yellow transition-colors">
-                      {item.step}
-                    </span>
-                    <div className="w-10 h-10 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-white">
-                      <Icon className="w-5 h-5" />
-                    </div>
+                <div className="flex items-center justify-between mb-6">
+                  <span className="text-sm font-bold tracking-widest text-neutral-400">
+                    {item.num}
+                  </span>
+                  <div className="w-10 h-10 rounded-full bg-makro-yellow text-makro-ink flex items-center justify-center">
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg font-semibold text-white mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-neutral-400 leading-relaxed">
-                    {item.desc}
-                  </p>
                 </div>
+                <h3 className="text-xl font-bold tracking-tight text-black mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             );
           })}

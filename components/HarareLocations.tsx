@@ -1,5 +1,5 @@
 import React from "react";
-import { MapPin, Clock, CreditCard, ShieldCheck } from "lucide-react";
+import { Clock, CreditCard, ShieldCheck, MapPin } from "lucide-react";
 
 export function HarareLocations() {
   const zones = [
@@ -18,95 +18,90 @@ export function HarareLocations() {
   ];
 
   return (
-    <section id="zones" className="py-20 sm:py-28 bg-neutral-950 border-t border-neutral-900 text-white">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column: Info & Operational Specs */}
-          <div className="lg:col-span-5 flex flex-col items-start">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-xs font-semibold uppercase tracking-widest text-neutral-300 mb-4">
-              <span className="w-2 h-2 rounded-full bg-makro-yellow" />
-              Harare Metropolitan
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
-              Active across Harare&apos;s leading suburbs.
+    <section
+      id="zones"
+      className="py-24 sm:py-32 bg-black text-white border-t border-neutral-900"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+          {/* Left Column: Clean typographic specs with icons */}
+          <div className="lg:col-span-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400 mb-3">
+              Harare
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">
+              Delivering across Harare, seven days a week.
             </h2>
-
-            <p className="text-sm sm:text-base text-neutral-400 leading-relaxed mb-8">
-              LuxLiquor pairs your order with the closest licensed bottle store and an on-duty runner right in your neighborhood. Ice-cold drinks arrive before the ice melts.
+            <p className="text-base text-neutral-400 leading-relaxed mb-10">
+              Wherever your evening takes you across the city, our runners are close by.
             </p>
 
-            <div className="space-y-4 w-full">
-              <div className="flex items-start gap-3 p-4 rounded-2xl bg-neutral-900/60 border border-neutral-800/80">
+            <div className="space-y-6">
+              <div className="flex items-start gap-4">
                 <Clock className="w-5 h-5 text-makro-yellow flex-shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-sm font-bold text-white">
-                    Delivery Hours
+                  <div className="text-sm font-semibold text-white">
+                    Open every day
                   </div>
-                  <div className="text-xs text-neutral-400 mt-0.5">
-                    Monday &ndash; Sunday: 10:00 AM &ndash; 10:00 PM (CAT)
+                  <div className="text-sm text-neutral-400 mt-0.5">
+                    Monday &ndash; Sunday, 10:00 AM &ndash; 10:00 PM
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 p-4 rounded-2xl bg-neutral-900/60 border border-neutral-800/80">
+              <div className="flex items-start gap-4">
                 <CreditCard className="w-5 h-5 text-makro-yellow flex-shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-sm font-bold text-white">
-                    Payment Methods
+                  <div className="text-sm font-semibold text-white">
+                    Flexible payments
                   </div>
-                  <div className="text-xs text-neutral-400 mt-0.5">
-                    EcoCash, Swipe (Visa &amp; Mastercard) &amp; Cash at the gate
+                  <div className="text-sm text-neutral-400 mt-0.5">
+                    EcoCash, card swipe (Visa &amp; Mastercard), or cash at your gate
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 p-4 rounded-2xl bg-neutral-900/60 border border-neutral-800/80">
+              <div className="flex items-start gap-4">
                 <ShieldCheck className="w-5 h-5 text-makro-yellow flex-shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-sm font-bold text-white">
-                    Licensed Partners Only
+                  <div className="text-sm font-semibold text-white">
+                    Responsible delivery
                   </div>
-                  <div className="text-xs text-neutral-400 mt-0.5">
-                    In strict compliance with the Liquor Act [Chapter 14:12]. 18+ only.
+                  <div className="text-sm text-neutral-400 mt-0.5">
+                    18+ only, with a quick photo ID check on every order.
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Zone Grid */}
-          <div className="lg:col-span-7">
-            <div className="p-6 sm:p-8 rounded-3xl bg-black border border-neutral-800/80">
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-neutral-800">
-                <span className="text-xs font-semibold uppercase tracking-widest text-neutral-400">
-                  Active Harare Courier Corridors
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  Live Dispatch
-                </span>
+          {/* Right Column: Clean typographic suburb index */}
+          <div className="lg:col-span-7 lg:pl-8 lg:border-l lg:border-neutral-800/80">
+            <div className="flex items-center justify-between mb-8">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">
+                <MapPin className="w-4 h-4 text-makro-yellow" />
+                <span>Suburbs we deliver to</span>
               </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {zones.map((zone) => (
-                  <div
-                    key={zone}
-                    className="p-3.5 rounded-xl bg-neutral-950 border border-neutral-800/60 flex items-center gap-2 hover:border-neutral-700 transition-colors"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-makro-yellow flex-shrink-0" />
-                    <span className="text-xs sm:text-sm font-medium text-neutral-200 truncate">
-                      {zone}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-neutral-900 flex items-center justify-between text-xs text-neutral-500 font-semibold">
-                <span>Expanding to Ruwa, Chitungwiza &amp; Norton soon</span>
-                <span className="text-makro-yellow font-bold">Harare Delivery</span>
-              </div>
+              <span className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-400">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                Active daily
+              </span>
             </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5">
+              {zones.map((zone) => (
+                <div
+                  key={zone}
+                  className="pb-4 border-b border-neutral-900 text-sm sm:text-base font-medium text-neutral-200"
+                >
+                  {zone}
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-8 text-xs text-neutral-500">
+              Expanding to more Harare neighbourhoods soon.
+            </p>
           </div>
         </div>
       </div>

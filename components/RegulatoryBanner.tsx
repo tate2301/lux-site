@@ -13,14 +13,12 @@ export function RegulatoryBanner() {
             </div>
             <div>
               <div className="text-sm font-semibold text-white mb-1">
-                Notice: Strict 18+ Verification Required
+                18+ only. ID checked at the gate.
               </div>
               <p className="leading-relaxed text-neutral-400 max-w-2xl">
-                Lux Liquor strictly enforces the legal drinking age in Zimbabwe under
-                the Liquor Act [Chapter 14:12]. You must be 18 years or older. A valid
-                government-issued photo ID (National ID, Passport, Driver&apos;s License) is
-                mandatorily checked at the gate by the courier before any alcoholic
-                beverages are released.
+                You must be 18 or older to order under the Zimbabwe Liquor Act
+                [Chapter 14:12]. Our runner checks a valid photo ID at the gate
+                before handing over any order.
               </p>
             </div>
           </div>

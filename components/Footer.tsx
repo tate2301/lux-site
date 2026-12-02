@@ -2,11 +2,12 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, MapPin } from "lucide-react";
+import { TESTFLIGHT_URL } from "./StoreBadges";
 
 export function Footer() {
   return (
     <footer className="bg-black border-t border-neutral-900 text-neutral-400 text-sm">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 sm:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-neutral-900">
           {/* Brand Info */}
           <div className="lg:col-span-5 flex flex-col items-start">
@@ -16,43 +17,47 @@ export function Footer() {
                   src="/brand/logo.png"
                   alt="LuxLiquor"
                   fill
-                  className="object-contain filter invert brightness-200"
+                  className="object-contain object-left filter invert brightness-200"
                 />
               </div>
             </Link>
             <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed max-w-sm mb-6">
-              Harare&apos;s on-demand alcohol delivery network. Connecting licensed independent
-              bottle stores with adult consumers through a fleet of vetted runners and motorcycle couriers.
+              Chilled beer, spirits, wine, and mixers delivered straight to your gate across Harare.
             </p>
             <div className="text-xs text-neutral-500 space-y-1">
               <div>Operated by Intercept Investments (Private) Limited</div>
-              <div>Operating in Harare, Zimbabwe</div>
+              <div>Harare, Zimbabwe</div>
             </div>
           </div>
 
-          {/* Apps Column */}
+          {/* Explore Column */}
           <div className="lg:col-span-2 flex flex-col gap-3">
             <div className="text-xs font-bold uppercase tracking-widest text-white mb-2">
-              Applications
+              Apps
             </div>
-            <a href="#customer-app" className="text-xs text-neutral-400 hover:text-white transition-colors">
-              Customer Shop App
+            <Link href="/download" className="text-xs text-neutral-400 hover:text-white transition-colors">
+              Get the Customer App
+            </Link>
+            <a
+              href={TESTFLIGHT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-neutral-400 hover:text-white transition-colors"
+            >
+              iOS Beta (TestFlight)
             </a>
-            <a href="#courier-app" className="text-xs text-neutral-400 hover:text-white transition-colors">
-              Staff / Courier App
-            </a>
-            <a href="#download" className="text-xs text-neutral-400 hover:text-white transition-colors">
-              App Store (iOS)
-            </a>
-            <a href="#download" className="text-xs text-neutral-400 hover:text-white transition-colors">
-              Google Play (Android)
-            </a>
+            <Link href="/partners" className="text-xs text-neutral-400 hover:text-white transition-colors">
+              Lux Partners (Riders)
+            </Link>
+            <Link href="/#zones" className="text-xs text-neutral-400 hover:text-white transition-colors">
+              Harare Delivery Areas
+            </Link>
           </div>
 
           {/* Legal Column */}
           <div className="lg:col-span-2 flex flex-col gap-3">
             <div className="text-xs font-bold uppercase tracking-widest text-white mb-2">
-              Compliance &amp; Legal
+              Legal
             </div>
             <Link href="/privacy" className="text-xs text-neutral-400 hover:text-white transition-colors">
               Privacy Policy
@@ -66,36 +71,33 @@ export function Footer() {
             <span className="text-xs text-neutral-500">
               Liquor Act [Chapter 14:12]
             </span>
-            <span className="text-xs text-neutral-500">
-              Cyber &amp; Data Act [Chapter 12:07]
-            </span>
           </div>
 
           {/* Contact Column */}
           <div className="lg:col-span-3 flex flex-col gap-3">
             <div className="text-xs font-bold uppercase tracking-widest text-white mb-2">
-              Support &amp; Dispatch
+              Contact
             </div>
             <a
-              href="mailto:support@luxliquor.co.zw"
+              href="mailto:orders@luxliquor.co.zw"
               className="text-xs text-neutral-400 hover:text-white transition-colors flex items-center gap-2"
             >
               <Mail className="w-3.5 h-3.5 text-makro-yellow" />
-              support@luxliquor.co.zw
+              orders@luxliquor.co.zw
             </a>
             <a
               href="mailto:ops@luxliquor.co.zw"
               className="text-xs text-neutral-400 hover:text-white transition-colors flex items-center gap-2"
             >
               <Mail className="w-3.5 h-3.5 text-makro-yellow" />
-              ops@luxliquor.co.zw (Dispatch)
+              ops@luxliquor.co.zw (Partners)
             </a>
             <div className="text-xs text-neutral-400 flex items-center gap-2 mt-2">
               <MapPin className="w-3.5 h-3.5 text-neutral-500" />
-              Harare Metropolitan, Zimbabwe
+              Harare, Zimbabwe
             </div>
-            <div className="text-[11px] text-neutral-500 mt-2">
-              Hours: Mon &ndash; Sun: 10:00 AM &ndash; 10:00 PM CAT
+            <div className="text-[11px] text-neutral-500 mt-1">
+              Mon &ndash; Sun, 10:00 AM &ndash; 10:00 PM CAT
             </div>
           </div>
         </div>

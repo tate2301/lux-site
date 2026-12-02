@@ -1,7 +1,8 @@
 import React from "react";
-import { StoreBadge } from "./StoreBadges";
+import Link from "next/link";
+import { StoreBadge, TESTFLIGHT_URL } from "./StoreBadges";
 import { PhoneMockup } from "./PhoneMockup";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 export function Hero() {
   return (
@@ -11,39 +12,38 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
-          {/* Left Column */}
+          {/* Left Column: Customer Value Proposition */}
           <div className="lg:col-span-6 text-left">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400 mb-5">
-              LuxLiquor &bull; Harare
-            </p>
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-300 mb-6">
+              <Sparkles className="w-3.5 h-3.5 text-makro-yellow" />
+              <span>Now in iOS Early Access &bull; Harare</span>
+            </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.06] mb-5">
-              Cold drinks delivered to your gate.
+              Stay with your guests. We&apos;ll bring the drinks.
             </h1>
 
             <p className="text-lg sm:text-xl text-neutral-400 leading-relaxed mb-9 max-w-xl">
-              Order chilled beer, spirits, wine, and mixers in Harare. Pay with EcoCash, swipe, or cash at the gate, and track your runner live.
+              Your favourite beer, wine, spirits, and mixers—chilled to order and delivered straight to your gate in Harare.
             </p>
 
-            {/* Official Store Badges */}
-            <div className="flex flex-wrap items-center gap-4 mb-8">
-              <StoreBadge type="app-store" size="md" href="#download" />
-              <StoreBadge type="google-play" size="md" href="#download" />
+            {/* Customer App Downloads (TestFlight iOS + Google Play) */}
+            <div className="flex flex-wrap items-center gap-4 mb-5">
+              <StoreBadge type="testflight" size="md" href={TESTFLIGHT_URL} />
+              <StoreBadge type="google-play" size="md" href="/download#android" />
             </div>
 
-            {/* Clean secondary courier path */}
-            <div className="pt-6 border-t border-neutral-900">
-              <a
-                href="#courier-app"
-                className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-makro-yellow transition-colors group"
+            {/* Clear, honest TestFlight helper note */}
+            <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+              Our iPhone app is available today via Apple TestFlight.{" "}
+              <Link
+                href="/download"
+                className="text-white hover:text-makro-yellow underline underline-offset-4 decoration-neutral-600 hover:decoration-makro-yellow inline-flex items-center gap-1 font-medium transition-colors"
               >
-                <span>Want to deliver on your bike or on foot?</span>
-                <span className="font-semibold text-white group-hover:text-makro-yellow underline underline-offset-4 decoration-neutral-600 group-hover:decoration-makro-yellow inline-flex items-center gap-1">
-                  See the Staff app
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </a>
-            </div>
+                See how TestFlight works
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </p>
           </div>
 
           {/* Right Column: Clean dual phone showcase */}
@@ -52,14 +52,14 @@ export function Hero() {
               <div className="hidden sm:block w-[215px] -mr-14 translate-y-8 -rotate-6 opacity-80">
                 <PhoneMockup
                   src="/app-screens/shop-05-tracking.png"
-                  alt="Live order tracking on LuxLiquor"
+                  alt="Live delivery map on LuxLiquor"
                 />
               </div>
 
               <div className="relative z-10 w-[250px] sm:w-[270px] sm:rotate-2">
                 <PhoneMockup
                   src="/app-screens/shop-01-browse.png"
-                  alt="Browse cold drinks on LuxLiquor"
+                  alt="Browse drinks on LuxLiquor"
                   priority
                 />
               </div>
