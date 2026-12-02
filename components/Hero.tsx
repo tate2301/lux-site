@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { StoreBadge, TESTFLIGHT_URL, GOOGLE_PLAY_URL } from "./StoreBadges";
 import { PhoneMockup } from "./PhoneMockup";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "@/components/Icons";
 
 export function Hero() {
   return (
@@ -14,17 +14,12 @@ export function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
           {/* Left Column: Customer Value Proposition */}
           <div className="lg:col-span-6 text-left">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-300 mb-6">
-              <Sparkles className="w-3.5 h-3.5 text-makro-yellow" />
-              <span>Now in iOS Early Access &bull; Harare</span>
-            </div>
-
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.06] mb-5">
               Stay with your guests. We&apos;ll bring the drinks.
             </h1>
 
             <p className="text-lg sm:text-xl text-neutral-400 leading-relaxed mb-9 max-w-xl">
-              Your favourite beer, wine, spirits, and mixers—chilled to order and delivered straight to your gate in Harare.
+              Your favourite beer, wine, spirits, and mixers—chilled to order and delivered straight to your gate anywhere in Harare.
             </p>
 
             {/* Customer App Downloads (TestFlight iOS + Google Play) */}
@@ -33,7 +28,7 @@ export function Hero() {
               <StoreBadge type="google-play" size="md" href={GOOGLE_PLAY_URL} />
             </div>
 
-            {/* Clear, honest TestFlight helper note */}
+            {/* Clear TestFlight helper note */}
             <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
               Our iPhone app is available today via Apple TestFlight.{" "}
               <Link
@@ -41,7 +36,7 @@ export function Hero() {
                 className="text-white hover:text-makro-yellow underline underline-offset-4 decoration-neutral-600 hover:decoration-makro-yellow inline-flex items-center gap-1 font-medium transition-colors"
               >
                 See how TestFlight works
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5" weight="bold" />
               </Link>
             </p>
           </div>

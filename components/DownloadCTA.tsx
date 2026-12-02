@@ -1,8 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { StoreBadge, TESTFLIGHT_URL, GOOGLE_PLAY_URL } from "./StoreBadges";
-import { ArrowRight, Smartphone } from "lucide-react";
+import { ArrowRight } from "@/components/Icons";
 
 export function DownloadCTA() {
   return (
@@ -11,16 +10,11 @@ export function DownloadCTA() {
       className="py-24 sm:py-28 bg-neutral-950 border-t border-neutral-900"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Customer-only App Download Band */}
+        {/* Scotch-style closing action band with 3D cooler box */}
         <div className="rounded-3xl bg-white text-black p-8 sm:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-2xl">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-4">
-              <Smartphone className="w-4 h-4 text-black" />
-              <span>LuxLiquor for iOS &amp; Android</span>
-            </div>
-
             <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-black leading-tight mb-4">
-              Ready for your next evening in?
+              Spend your evening with your guests.
             </h2>
 
             <p className="text-base sm:text-lg text-neutral-600 leading-relaxed mb-8 max-w-xl">
@@ -37,30 +31,18 @@ export function DownloadCTA() {
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-black hover:text-neutral-600 underline underline-offset-4 transition-colors"
             >
               <span>Step-by-step TestFlight install guide</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4" weight="bold" />
             </Link>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-center">
-            <div className="flex items-center gap-4">
-              <div className="w-20 h-20 rounded-2xl overflow-hidden bg-black border border-neutral-200 relative shadow-lg flex-shrink-0">
-                <Image
-                  src="/icons/shop-icon.png"
-                  alt="LuxLiquor App Icon"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <div className="text-lg font-bold text-black">LuxLiquor</div>
-                <div className="text-sm text-neutral-500">
-                  Drinks in minutes &bull; Harare
-                </div>
-                <div className="text-xs font-semibold text-makro-amber mt-1">
-                  Live on Google Play &amp; iOS TestFlight
-                </div>
-              </div>
-            </div>
+          <div className="lg:col-span-5 flex items-center justify-center lg:justify-end">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/things/cooler-box.png"
+              alt="Chilled drinks cooler box"
+              className="w-52 h-52 sm:w-64 sm:h-64 object-contain drop-shadow-xl select-none"
+              loading="lazy"
+            />
           </div>
         </div>
       </div>

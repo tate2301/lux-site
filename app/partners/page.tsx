@@ -5,32 +5,32 @@ import { StoreBadge } from "@/components/StoreBadges";
 import { PhoneMockup } from "@/components/PhoneMockup";
 import { CourierSection } from "@/components/CourierSection";
 import {
-  Bike,
+  Moped,
   CalendarCheck,
-  MapPin,
-  Banknote,
-  IdCard,
-  Smartphone,
-  Mail,
-} from "lucide-react";
+  MapTrifold,
+  Money,
+  IdentificationCard,
+  DeviceMobile,
+  EnvelopeSimple,
+} from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "Lux Partners | Ride & Deliver in Harare",
   description:
-    "Deliver orders across Harare with Lux Partners on your motorbike, bicycle, or on foot. Clear upfront pay and Friday payouts to EcoCash.",
+    "Deliver orders anywhere in Harare with Lux Partners on your motorbike, bicycle, or on foot. Clear upfront pay and Friday payouts to EcoCash.",
 };
 
 export default function PartnersPage() {
   const highlights = [
     {
-      icon: Banknote,
+      icon: Money,
       title: "Know your earnings upfront",
-      desc: "Every delivery offer shows the pickup location, drop-off suburb, distance, and your fee before you accept.",
+      desc: "Every delivery offer shows the pickup location, drop-off, distance, and your fee before you accept.",
     },
     {
-      icon: MapPin,
-      title: "Deliver across busy suburbs",
-      desc: "Pick up packed orders from partner counters and deliver to homes across Borrowdale, Avondale, Mount Pleasant, and more.",
+      icon: MapTrifold,
+      title: "Deliver anywhere in Harare",
+      desc: "Pick up packed orders from partner counters and deliver to gates all across Harare.",
     },
     {
       icon: CalendarCheck,
@@ -41,19 +41,19 @@ export default function PartnersPage() {
 
   const requirements = [
     {
-      icon: IdCard,
+      icon: IdentificationCard,
       label: "18+ with valid Zimbabwe National ID",
     },
     {
-      icon: Bike,
+      icon: Moped,
       label: "Motorbike, bicycle, or delivering on foot",
     },
     {
-      icon: Smartphone,
+      icon: DeviceMobile,
       label: "iOS or Android smartphone with GPS",
     },
     {
-      icon: Banknote,
+      icon: Money,
       label: "Active EcoCash number for Friday payouts",
     },
   ];
@@ -67,17 +67,12 @@ export default function PartnersPage() {
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-makro-yellow mb-5">
-                <Bike className="w-4 h-4" />
-                <span>Lux Partners &bull; Harare</span>
-              </div>
-
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.06] mb-5">
                 Turn your bike and your hours into steady Friday income.
               </h1>
 
               <p className="text-lg sm:text-xl text-neutral-400 leading-relaxed mb-9 max-w-xl">
-                Deliver packed orders to gates across Harare with the Lux Partners app. Choose the trips you want and get paid to EcoCash every Friday.
+                Deliver packed orders to gates anywhere in Harare with the Lux Partners app. Choose the trips you want and get paid to EcoCash every Friday.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 mb-6">
@@ -85,7 +80,7 @@ export default function PartnersPage() {
                   href="mailto:ops@luxliquor.co.zw?subject=Lux%20Partners%20Rider%20Application"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-makro-yellow text-makro-ink font-semibold text-sm hover:bg-makro-yellowHover transition-colors"
                 >
-                  <Mail className="w-4 h-4" />
+                  <EnvelopeSimple size={18} weight="duotone" />
                   Apply to deliver
                 </a>
                 <a
@@ -114,9 +109,6 @@ export default function PartnersPage() {
       <section className="py-24 sm:py-28 bg-white text-black border-y border-neutral-200">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="max-w-2xl mb-16">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 mb-3">
-              Why ride with Lux
-            </p>
             <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-black">
               Clear trips, clear pay, every week.
             </h2>
@@ -127,8 +119,8 @@ export default function PartnersPage() {
               const Icon = item.icon;
               return (
                 <div key={item.title} className="pt-7 border-t-2 border-neutral-200">
-                  <div className="w-11 h-11 rounded-full bg-makro-yellow text-makro-ink flex items-center justify-center mb-6">
-                    <Icon className="w-5 h-5" />
+                  <div className="w-12 h-12 rounded-2xl bg-makro-yellow text-makro-ink flex items-center justify-center mb-6">
+                    <Icon size={26} weight="duotone" />
                   </div>
                   <h3 className="text-xl font-bold tracking-tight text-black mb-2">
                     {item.title}
@@ -155,9 +147,6 @@ export default function PartnersPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
             {/* Left: Requirements */}
             <div className="lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400 mb-3">
-                Getting started
-              </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">
                 What you need to join the fleet.
               </h2>
@@ -173,7 +162,7 @@ export default function PartnersPage() {
                       key={req.label}
                       className="flex items-center gap-4 pb-4 border-b border-neutral-900 text-sm sm:text-base text-neutral-200"
                     >
-                      <Icon className="w-5 h-5 text-makro-yellow flex-shrink-0" />
+                      <Icon size={24} weight="duotone" className="text-makro-yellow flex-shrink-0" />
                       <span>{req.label}</span>
                     </div>
                   );

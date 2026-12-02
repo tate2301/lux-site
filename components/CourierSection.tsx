@@ -3,31 +3,31 @@
 import React, { useState } from "react";
 import { PhoneMockup } from "./PhoneMockup";
 import {
-  CircleDollarSign,
-  Navigation,
-  KeyRound,
+  Money,
+  NavigationArrow,
+  Key,
   Receipt,
   CalendarCheck,
-} from "lucide-react";
+} from "@/components/Icons";
 
 export function CourierSection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const screens = [
     {
-      icon: CircleDollarSign,
+      icon: Money,
       title: "See every trip's pay upfront",
-      desc: "Each offer displays the pickup store, drop-off suburb, distance, and your fee before you tap accept.",
+      desc: "Each offer displays the pickup store, drop-off location, distance, and your fee before you tap accept.",
       src: "/app-screens/staff-01-queue.png",
     },
     {
-      icon: Navigation,
+      icon: NavigationArrow,
       title: "Navigate straight to the gate",
       desc: "Follow the map route right to the customer's driveway, with gate notes and one-tap calling built in.",
       src: "/app-screens/staff-02-navigation.png",
     },
     {
-      icon: KeyRound,
+      icon: Key,
       title: "Confirm handovers with a 4-digit PIN",
       desc: "Check the customer's ID and enter their 4-digit PIN at the gate to mark the order complete.",
       src: "/app-screens/staff-03-handover.png",
@@ -53,9 +53,6 @@ export function CourierSection() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-2xl mb-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-makro-yellow mb-3">
-            Inside Lux Partners
-          </p>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
             Built for smooth shifts from pickup to payout.
           </h2>
@@ -75,7 +72,7 @@ export function CourierSection() {
             </div>
           </div>
 
-          {/* Right: Clean borderless hairline list with icons */}
+          {/* Right: Clean borderless hairline list with Phosphor Duotone icons */}
           <div className="lg:col-span-7 order-1 lg:order-2 divide-y divide-neutral-800/80 border-y border-neutral-800/80">
             {screens.map((item, idx) => {
               const Icon = item.icon;
@@ -87,13 +84,13 @@ export function CourierSection() {
                   className="w-full text-left py-6 flex items-start gap-5 group transition-colors"
                 >
                   <div
-                    className={`w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0 transition-colors ${
+                    className={`w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 transition-colors ${
                       isSelected
                         ? "bg-makro-yellow text-makro-ink"
-                        : "bg-neutral-900 text-neutral-400 group-hover:text-white"
+                        : "bg-neutral-900 text-neutral-300 group-hover:text-white"
                     }`}
                   >
-                    <Icon className="w-5 h-5" />
+                    <Icon size={26} weight="duotone" />
                   </div>
                   <div className="flex-1">
                     <h3

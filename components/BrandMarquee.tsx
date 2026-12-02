@@ -24,20 +24,14 @@ export function BrandMarquee() {
   return (
     <section
       aria-label="Brands available on LuxLiquor"
-      className="py-12 sm:py-14 bg-white text-black border-y border-neutral-200 overflow-hidden"
+      className="py-10 sm:py-12 bg-white text-black border-y border-neutral-200 overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 mb-7 text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
-          Stocked across Harare
-        </p>
-      </div>
-
       <div className="relative flex w-full overflow-hidden">
         {/* Soft white edge fades */}
         <div className="absolute left-0 top-0 bottom-0 w-20 sm:w-36 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-20 sm:w-36 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
-        {/* Track 1 + Track 2 for seamless infinite scroll */}
+        {/* Seamless infinite scroll */}
         <div className="flex w-max items-center animate-marquee hover:[animation-play-state:paused]">
           {[...BRANDS, ...BRANDS].map((brand, idx) => (
             <div
@@ -48,7 +42,7 @@ export function BrandMarquee() {
               <img
                 src={brand.src}
                 alt={brand.name}
-                className="h-9 sm:h-11 w-auto max-w-[130px] object-contain opacity-80 hover:opacity-100 transition-opacity duration-200 select-none"
+                className="h-9 sm:h-11 w-auto max-w-[130px] object-contain opacity-85 hover:opacity-100 transition-opacity duration-200 select-none"
                 loading="lazy"
               />
             </div>

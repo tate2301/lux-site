@@ -1,10 +1,10 @@
 import React from "react";
-import { Banknote } from "lucide-react";
+import { Money } from "@/components/Icons";
 
 export function PaymentLogos() {
   return (
     <div className="pt-8 border-t border-neutral-800">
-      <div className="text-xs font-semibold uppercase tracking-widest text-neutral-400 mb-4">
+      <div className="text-sm font-semibold text-neutral-300 mb-4">
         Accepted payment methods
       </div>
 
@@ -47,7 +47,7 @@ export function PaymentLogos() {
 
         {/* Cash at the gate */}
         <div className="h-11 px-4 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center gap-2 text-white">
-          <Banknote className="w-4 h-4 text-makro-yellow" />
+          <Money size={20} weight="duotone" className="text-makro-yellow" />
           <span className="text-xs font-semibold">Cash at the gate</span>
         </div>
       </div>

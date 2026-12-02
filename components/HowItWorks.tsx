@@ -1,5 +1,10 @@
 import React from "react";
-import { Wine, PackageCheck, MapPin, KeyRound } from "lucide-react";
+import {
+  Wine,
+  Package,
+  MapPin,
+  Key,
+} from "@/components/Icons";
 
 export function HowItWorks() {
   const steps = [
@@ -11,7 +16,7 @@ export function HowItWorks() {
     },
     {
       num: "02",
-      icon: PackageCheck,
+      icon: Package,
       title: "Packed with care",
       desc: "Our counter prepares your order fresh from the fridge and hands it straight to a runner.",
     },
@@ -23,7 +28,7 @@ export function HowItWorks() {
     },
     {
       num: "04",
-      icon: KeyRound,
+      icon: Key,
       title: "Meet at the gate",
       desc: "Share your 4-digit PIN, show your ID, and enjoy your evening.",
     },
@@ -32,42 +37,39 @@ export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="py-24 sm:py-32 bg-white text-black border-t border-neutral-200"
+      className="py-24 sm:py-32 bg-black text-white"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-2xl mb-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 mb-3">
-            How it works
-          </p>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-black mb-4">
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
             From your sofa to your gate in minutes.
           </h2>
-          <p className="text-base sm:text-lg text-neutral-600">
+          <p className="text-base sm:text-lg text-neutral-400">
             Simple from the first tap to the first pour.
           </p>
         </div>
 
-        {/* Clean borderless editorial columns with top hairline dividers */}
+        {/* Clean borderless editorial columns on dark surface */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-12">
           {steps.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.num}
-                className="pt-7 border-t-2 border-neutral-200 hover:border-black transition-colors"
+                className="pt-7 border-t border-neutral-800 hover:border-makro-yellow transition-colors"
               >
                 <div className="flex items-center justify-between mb-6">
-                  <span className="text-sm font-bold tracking-widest text-neutral-400">
+                  <span className="text-sm font-bold tracking-widest text-neutral-500">
                     {item.num}
                   </span>
-                  <div className="w-10 h-10 rounded-full bg-makro-yellow text-makro-ink flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
+                  <div className="w-12 h-12 rounded-2xl bg-neutral-900 text-makro-yellow flex items-center justify-center">
+                    <Icon size={26} weight="duotone" />
                   </div>
                 </div>
-                <h3 className="text-xl font-bold tracking-tight text-black mb-2">
+                <h3 className="text-xl font-bold tracking-tight text-white mb-2">
                   {item.title}
                 </h3>
-                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
                   {item.desc}
                 </p>
               </div>

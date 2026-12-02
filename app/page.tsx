@@ -2,8 +2,10 @@ import React from "react";
 import { Hero } from "@/components/Hero";
 import { BrandMarquee } from "@/components/BrandMarquee";
 import { CustomerSection } from "@/components/CustomerSection";
-import { HowItWorks } from "@/components/HowItWorks";
+import { MomentsShowcase } from "@/components/MomentsShowcase";
 import { HarareLocations } from "@/components/HarareLocations";
+import { TypographicManifesto } from "@/components/TypographicManifesto";
+import { HowItWorks } from "@/components/HowItWorks";
 import { DownloadCTA } from "@/components/DownloadCTA";
 import { RegulatoryBanner } from "@/components/RegulatoryBanner";
 
@@ -13,8 +15,10 @@ export default function HomePage() {
       <Hero />
       <BrandMarquee />
       <CustomerSection />
-      <HowItWorks />
+      <MomentsShowcase />
       <HarareLocations />
+      <TypographicManifesto />
+      <HowItWorks />
       <DownloadCTA />
       <RegulatoryBanner />
     </div>
