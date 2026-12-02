@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, MapPin } from "lucide-react";
+import { EnvelopeSimple, MapPin } from "@/components/Icons";
 import { TESTFLIGHT_URL, GOOGLE_PLAY_URL } from "./StoreBadges";
 
 export function Footer() {
@@ -22,24 +22,24 @@ export function Footer() {
               </div>
             </Link>
             <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed max-w-sm mb-6">
-              Chilled beer, spirits, wine, and mixers delivered straight to your gate in and around Harare.
+              Chilled beer, spirits, wine, and mixers delivered straight to your gate—starting in Ruwa and expanding across Harare &amp; Beyond.
             </p>
             <div className="text-xs text-neutral-500 space-y-1">
               <div className="text-neutral-300 font-semibold tracking-wider uppercase">
                 LUX LIQUOR &bull; HARARE &amp; BEYOND
               </div>
               <div>Operated by Intercept Investments (Private) Limited</div>
-              <div>Harare &amp; Beyond, Zimbabwe</div>
+              <div>Ruwa &amp; Greater Harare, Zimbabwe</div>
             </div>
           </div>
 
-          {/* Explore Column */}
+          {/* Apps Column */}
           <div className="lg:col-span-2 flex flex-col gap-3">
             <div className="text-xs font-bold uppercase tracking-widest text-white mb-2">
               Apps
             </div>
             <Link href="/download" className="text-xs text-neutral-400 hover:text-white transition-colors">
-              Get the Customer App
+              Get Lux Liquor
             </Link>
             <a
               href={TESTFLIGHT_URL}
@@ -58,10 +58,10 @@ export function Footer() {
               Android (Google Play)
             </a>
             <Link href="/partners" className="text-xs text-neutral-400 hover:text-white transition-colors">
-              Lux Partners (Riders)
+              Lux Partners
             </Link>
             <Link href="/#zones" className="text-xs text-neutral-400 hover:text-white transition-colors">
-              Harare Delivery Areas
+              Ruwa &amp; Harare Rollout
             </Link>
           </div>
 
@@ -93,19 +93,19 @@ export function Footer() {
               href="mailto:orders@luxliquor.co.zw"
               className="text-xs text-neutral-400 hover:text-white transition-colors flex items-center gap-2"
             >
-              <Mail className="w-3.5 h-3.5 text-makro-yellow" />
+              <EnvelopeSimple size={15} weight="duotone" className="text-makro-yellow" />
               orders@luxliquor.co.zw
             </a>
             <a
               href="mailto:ops@luxliquor.co.zw"
               className="text-xs text-neutral-400 hover:text-white transition-colors flex items-center gap-2"
             >
-              <Mail className="w-3.5 h-3.5 text-makro-yellow" />
+              <EnvelopeSimple size={15} weight="duotone" className="text-makro-yellow" />
               ops@luxliquor.co.zw (Partners)
             </a>
             <div className="text-xs text-neutral-400 flex items-center gap-2 mt-2">
-              <MapPin className="w-3.5 h-3.5 text-neutral-500" />
-              Harare, Zimbabwe
+              <MapPin size={15} weight="duotone" className="text-neutral-500" />
+              Ruwa &amp; Harare, Zimbabwe
             </div>
             <div className="text-[11px] text-neutral-500 mt-1">
               Mon &ndash; Sun, 10:00 AM &ndash; 10:00 PM CAT

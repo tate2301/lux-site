@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import DeleteAccountForm from "./DeleteAccountForm";
+import { UserCheck } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "Request Account Deletion",
@@ -10,6 +11,9 @@ export const metadata: Metadata = {
 export default function DeleteAccountPage() {
   return (
     <div className="legal-container legal-prose">
+      <div className="w-12 h-12 rounded-2xl bg-makro-yellow text-makro-ink flex items-center justify-center mb-6">
+        <UserCheck size={26} weight="duotone" />
+      </div>
       <h1>Request Account &amp; Data Deletion</h1>
       <p className="meta-date">
         Google Play &amp; Apple App Store Compliant Deletion Portal &bull; Updated:

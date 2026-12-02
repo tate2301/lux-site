@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Scales } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
@@ -10,6 +11,9 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <div className="legal-container legal-prose">
+      <div className="w-12 h-12 rounded-2xl bg-makro-yellow text-makro-ink flex items-center justify-center mb-6">
+        <Scales size={26} weight="duotone" />
+      </div>
       <h1>Terms of Use</h1>
       <p className="meta-date">
         Effective Date: 1 January 2026 &bull; Last Updated: 11 November 2026

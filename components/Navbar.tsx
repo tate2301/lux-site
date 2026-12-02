@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { List, X, DeviceMobile } from "@/components/Icons";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -12,7 +12,6 @@ export function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-xl border-b border-white/10">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <nav className="h-16 sm:h-20 flex items-center justify-between">
-          {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-3">
             <div className="relative h-7 w-28 sm:h-8 sm:w-32">
               <Image
@@ -59,12 +58,13 @@ export function Navbar() {
               href="/partners"
               className="text-sm font-medium text-neutral-300 hover:text-white transition-colors md:hidden lg:inline-block"
             >
-              Ride with us
+              Become a Partner
             </Link>
             <Link
               href="/download"
-              className="inline-flex items-center justify-center text-sm font-semibold px-5 py-2.5 rounded-full bg-makro-yellow text-makro-ink hover:bg-makro-yellowHover transition-colors active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold px-5 py-2.5 rounded-full bg-makro-yellow text-makro-ink hover:bg-makro-yellowHover transition-colors active:scale-[0.98]"
             >
+              <DeviceMobile size={17} weight="duotone" />
               Get the app
             </Link>
           </div>
@@ -75,7 +75,7 @@ export function Navbar() {
             className="md:hidden p-2 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 transition-colors"
             aria-label="Toggle navigation menu"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileOpen ? <X size={22} /> : <List size={22} />}
           </button>
         </nav>
 
@@ -102,14 +102,14 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="text-neutral-200 hover:text-white py-1"
               >
-                Harare
+                Harare &amp; Beyond
               </Link>
               <Link
                 href="/partners"
                 onClick={() => setMobileOpen(false)}
                 className="text-neutral-200 hover:text-white py-1"
               >
-                Lux Partners (Riders &amp; Couriers)
+                Lux Partners
               </Link>
               <div className="pt-3 border-t border-neutral-800 flex flex-col gap-3">
                 <Link
@@ -117,7 +117,7 @@ export function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="w-full text-center py-3 rounded-full bg-makro-yellow text-makro-ink font-semibold text-sm hover:bg-makro-yellowHover transition-colors"
                 >
-                  Get the Customer App
+                  Get the App
                 </Link>
               </div>
             </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LockKey } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -10,6 +11,9 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <div className="legal-container legal-prose">
+      <div className="w-12 h-12 rounded-2xl bg-makro-yellow text-makro-ink flex items-center justify-center mb-6">
+        <LockKey size={26} weight="duotone" />
+      </div>
       <h1>Privacy Policy</h1>
       <p className="meta-date">
         Effective Date: 1 January 2026 &bull; Last Updated: 11 November 2026

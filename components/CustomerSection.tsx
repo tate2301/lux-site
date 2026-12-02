@@ -7,7 +7,7 @@ import {
   BeerBottle,
   Wallet,
   Moped,
-  ShieldCheck,
+  Package,
 } from "@/components/Icons";
 
 export function CustomerSection() {
@@ -16,27 +16,27 @@ export function CustomerSection() {
   const moments = [
     {
       icon: BeerBottle,
-      title: "Ready to pour the moment it arrives",
-      desc: "Choose chilled bottles straight from the fridge for right now, or shelf temperature for your home bar.",
+      title: "Pick the bottle and size you want",
+      desc: "Browse whisky, gin, wine, beer, coolers, and mixers—from 200ml hip flasks to 750ml and litre bottles.",
       src: "/app-screens/shop-03-temperature.png",
     },
     {
       icon: Wallet,
-      title: "Pay the way that suits your evening",
-      desc: "Settle smoothly with EcoCash, card swipe, or cash right at your gate.",
+      title: "Pay with EcoCash, swipe, or cash",
+      desc: "Order for right now or schedule a time, then pay with EcoCash, Visa or Mastercard swipe, or cash at the gate.",
       src: "/app-screens/shop-04-checkout.png",
     },
     {
       icon: Moped,
-      title: "Know exactly when to meet the gate",
-      desc: "Watch your order move from packing to on the way, and follow your runner live on the map.",
+      title: "Follow your delivery live to the gate",
+      desc: "See your partner's arrival time on the map, message or call directly, and share your 4-digit delivery code.",
       src: "/app-screens/shop-05-tracking.png",
     },
     {
-      icon: ShieldCheck,
-      title: "Peace of mind at every handover",
-      desc: "Every delivery is confirmed at your gate with your personal 4-digit PIN and a quick 18+ ID check.",
-      src: "/app-screens/shop-01-browse.png",
+      icon: Package,
+      title: "Reorder your favourites in one tap",
+      desc: "See every active order at a glance and bring back your go-to bottles whenever company drops by.",
+      src: "/app-screens/shop-06-orders.png",
     },
   ];
 
@@ -46,17 +46,15 @@ export function CustomerSection() {
       className="py-24 sm:py-32 bg-black text-white relative"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Section Header (no eyebrow) */}
         <div className="max-w-2xl mb-16">
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
             Every detail built around a good night in.
           </h2>
           <p className="text-base sm:text-lg text-neutral-400 leading-relaxed">
-            Whether you are hosting friends for a braai or winding down after a long week, your drinks arrive cold, on time, and right at your gate.
+            Host friends for a braai or wind down after a long week while cold drinks come straight to your gate.
           </p>
         </div>
 
-        {/* Asymmetric Editorial Split: Borderless hairline list + live phone */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
           <div className="lg:col-span-6 divide-y divide-neutral-800/80 border-y border-neutral-800/80">
             {moments.map((item, idx) => {
@@ -96,7 +94,6 @@ export function CustomerSection() {
             })}
           </div>
 
-          {/* Right: Live Phone Mockup */}
           <div className="lg:col-span-6 flex items-center justify-center">
             <div className="w-[270px] sm:w-[310px] max-w-full">
               <PhoneMockup
@@ -107,7 +104,6 @@ export function CustomerSection() {
           </div>
         </div>
 
-        {/* Accepted Payments Strip */}
         <div className="mt-20">
           <PaymentLogos />
         </div>

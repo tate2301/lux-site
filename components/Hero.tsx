@@ -7,7 +7,6 @@ import { ArrowRight } from "@/components/Icons";
 export function Hero() {
   return (
     <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 overflow-hidden bg-black">
-      {/* Subtle ambient light */}
       <div className="absolute top-0 right-1/4 w-[600px] h-[500px] bg-white/[0.03] blur-[150px] rounded-full pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
@@ -23,18 +22,17 @@ export function Hero() {
             </h1>
 
             <p className="text-lg sm:text-xl text-neutral-400 leading-relaxed mb-9 max-w-xl">
-              Your favourite beer, wine, spirits, and mixers—chilled to order and delivered straight to your gate anywhere in and around Harare.
+              Beer, wine, spirits, and mixers delivered chilled to your gate. Now live in Ruwa, with more areas in and around Harare going live soon.
             </p>
 
-            {/* Customer App Downloads (TestFlight iOS + Google Play) */}
+            {/* Customer App Downloads Only */}
             <div className="flex flex-wrap items-center gap-4 mb-5">
               <StoreBadge type="testflight" size="md" href={TESTFLIGHT_URL} />
               <StoreBadge type="google-play" size="md" href={GOOGLE_PLAY_URL} />
             </div>
 
-            {/* Clear TestFlight helper note */}
             <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-              Our iPhone app is available today via Apple TestFlight.{" "}
+              On iPhone? Join our early access via Apple TestFlight.{" "}
               <Link
                 href="/download"
                 className="text-white hover:text-makro-yellow underline underline-offset-4 decoration-neutral-600 hover:decoration-makro-yellow inline-flex items-center gap-1 font-medium transition-colors"
@@ -45,7 +43,7 @@ export function Hero() {
             </p>
           </div>
 
-          {/* Right Column: Clean dual phone showcase */}
+          {/* Right Column: Dual phone showcase */}
           <div className="lg:col-span-6 relative flex items-center justify-center lg:justify-end pt-4 lg:pt-0">
             <div className="relative w-full max-w-[440px] flex items-center justify-center">
               <div className="hidden sm:block w-[215px] -mr-14 translate-y-8 -rotate-6 opacity-80">

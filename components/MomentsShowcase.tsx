@@ -1,4 +1,11 @@
 import React from "react";
+import {
+  BeerBottle,
+  ChatCircleDots,
+  Key,
+  Phone,
+  Wallet,
+} from "@/components/Icons";
 
 export function MomentsShowcase() {
   return (
@@ -6,23 +13,25 @@ export function MomentsShowcase() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-2xl mb-16">
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-black leading-tight mb-4">
-            Built for how Harare actually hosts.
+            Made for effortless hosting.
           </h2>
           <p className="text-base sm:text-lg text-neutral-600 leading-relaxed">
-            Chilled bottles, live delivery, and payment options that match how you already pay.
+            Cold bottles, direct order conversations, and payment options that match how you already pay.
           </p>
         </div>
 
-        {/* Asymmetric Editorial Grid with 3D thiings.co assets */}
         <div className="space-y-8">
           {/* Wide Feature Row */}
           <div className="rounded-3xl bg-white border border-neutral-200/90 p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6">
+              <div className="w-12 h-12 rounded-2xl bg-makro-yellow text-makro-ink flex items-center justify-center mb-5">
+                <BeerBottle size={26} weight="duotone" />
+              </div>
               <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-black mb-3">
                 Cold from the fridge, ready for the first pour.
               </h3>
               <p className="text-base text-neutral-600 leading-relaxed max-w-lg">
-                Choose chilled beer, ciders, wine, and mixers when guests are already over, or shelf temperature when you are stocking up for the weekend.
+                Order chilled beer, ciders, wine, and mixers when guests are already over, or stock up your home bar for the weekend.
               </p>
             </div>
             <div className="lg:col-span-6 flex items-center justify-center lg:justify-end gap-4 sm:gap-6">
@@ -30,14 +39,14 @@ export function MomentsShowcase() {
               <img
                 src="/things/champagne-bucket.png"
                 alt="Chilled bottle in ice bucket"
-                className="w-36 h-36 sm:w-44 sm:h-44 object-contain drop-shadow-md select-none"
+                className="w-36 h-36 sm:w-44 sm:h-44 object-contain drop-shadow-md select-none animate-float-gentle"
                 loading="lazy"
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/things/beer-six-pack.png"
                 alt="Cold six-pack of beer"
-                className="w-32 h-32 sm:w-40 sm:h-40 object-contain drop-shadow-md select-none"
+                className="w-32 h-32 sm:w-40 sm:h-40 object-contain drop-shadow-md select-none animate-float-delayed"
                 loading="lazy"
               />
             </div>
@@ -45,31 +54,67 @@ export function MomentsShowcase() {
 
           {/* Two Asymmetric Complement Columns */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-7 rounded-3xl bg-black text-white p-8 sm:p-11 flex flex-col sm:flex-row items-center gap-8 justify-between">
-              <div className="max-w-sm">
-                <h3 className="text-2xl font-bold tracking-tight text-white mb-3">
-                  Straight from the counter to your gate.
-                </h3>
-                <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
-                  Watch your rider head your way live on the map, message or call them inside the app, and confirm handover with your 4-digit PIN.
-                </p>
+            {/* Direct In-Order Conversation & Gate Handover Card */}
+            <div className="lg:col-span-7 rounded-3xl bg-black text-white p-8 sm:p-11 flex flex-col justify-between gap-8">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                <div className="max-w-md">
+                  <div className="w-12 h-12 rounded-2xl bg-neutral-900 text-makro-yellow flex items-center justify-center mb-5">
+                    <ChatCircleDots size={26} weight="duotone" />
+                  </div>
+                  <h3 className="text-2xl font-bold tracking-tight text-white mb-3">
+                    Direct chat &amp; calls right to your gate.
+                  </h3>
+                  <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
+                    Share gate notes, message or call your delivery partner directly on the order, and confirm handover with your 4-digit code.
+                  </p>
+                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/things/delivery-rider.png"
+                  alt="Lux Liquor delivery partner"
+                  className="w-32 h-32 sm:w-36 sm:h-36 object-contain flex-shrink-0 select-none animate-float-slow"
+                  loading="lazy"
+                />
               </div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/things/delivery-rider.png"
-                alt="Lux Liquor delivery rider"
-                className="w-40 h-40 sm:w-44 sm:h-44 object-contain flex-shrink-0 select-none"
-                loading="lazy"
-              />
+
+              {/* Visual Conversation Callout Strip */}
+              <div className="rounded-2xl bg-neutral-900/90 border border-neutral-800 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-full bg-makro-yellow text-makro-ink font-bold text-xs flex items-center justify-center flex-shrink-0">
+                    LP
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-white">
+                      &ldquo;At the green gate by the tuckshop&rdquo;
+                    </div>
+                    <div className="text-xs text-neutral-400 mt-0.5 flex items-center gap-1.5">
+                      <Key size={14} weight="duotone" className="text-makro-yellow" />
+                      <span>Delivery code 6255</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="w-9 h-9 rounded-full bg-neutral-800 text-white flex items-center justify-center">
+                    <ChatCircleDots size={18} weight="duotone" />
+                  </span>
+                  <span className="w-9 h-9 rounded-full bg-makro-yellow text-makro-ink flex items-center justify-center">
+                    <Phone size={18} weight="duotone" />
+                  </span>
+                </div>
+              </div>
             </div>
 
+            {/* Payment Highlight Card */}
             <div className="lg:col-span-5 rounded-3xl bg-makro-yellow text-makro-ink p-8 sm:p-11 flex flex-col justify-between gap-6">
               <div>
+                <div className="w-12 h-12 rounded-2xl bg-makro-ink text-makro-yellow flex items-center justify-center mb-5">
+                  <Wallet size={26} weight="duotone" />
+                </div>
                 <h3 className="text-2xl font-bold tracking-tight text-makro-ink mb-3">
-                  EcoCash, Swipe, or Cash.
+                  Pay with EcoCash, swipe, or cash.
                 </h3>
                 <p className="text-sm sm:text-base text-makro-ink/80 leading-relaxed">
-                  Pay in the app with EcoCash, swipe Visa or Mastercard, or hand over cash right at the gate.
+                  Pay with EcoCash on your phone, swipe Visa or Mastercard, or hand over cash right at the gate.
                 </p>
               </div>
               <div className="flex items-center gap-4">
@@ -77,14 +122,14 @@ export function MomentsShowcase() {
                 <img
                   src="/things/credit-card-reader.png"
                   alt="Card swipe machine"
-                  className="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow select-none"
+                  className="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow select-none animate-float-gentle"
                   loading="lazy"
                 />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/things/cash.png"
                   alt="Cash payment"
-                  className="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow select-none"
+                  className="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow select-none animate-float-delayed"
                   loading="lazy"
                 />
               </div>

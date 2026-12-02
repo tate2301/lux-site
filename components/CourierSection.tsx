@@ -6,8 +6,8 @@ import {
   Money,
   NavigationArrow,
   Key,
-  Receipt,
-  CalendarCheck,
+  Package,
+  Wallet,
 } from "@/components/Icons";
 
 export function CourierSection() {
@@ -16,33 +16,33 @@ export function CourierSection() {
   const screens = [
     {
       icon: Money,
-      title: "See every trip's pay upfront",
-      desc: "Each offer displays the pickup store, drop-off location, distance, and your fee before you tap accept.",
+      title: "See delivery fee",
+      desc: "Every offer shows the pickup shop, drop-off address, distance, and delivery fee before you tap accept.",
       src: "/app-screens/staff-01-queue.png",
     },
     {
       icon: NavigationArrow,
-      title: "Navigate straight to the gate",
-      desc: "Follow the map route right to the customer's driveway, with gate notes and one-tap calling built in.",
+      title: "Clear route to the gate",
+      desc: "Follow turn-by-turn map directions right to the gate, read gate notes, or call the customer in one tap.",
       src: "/app-screens/staff-02-navigation.png",
     },
     {
       icon: Key,
-      title: "Confirm handovers with a 4-digit PIN",
-      desc: "Check the customer's ID and enter their 4-digit PIN at the gate to mark the order complete.",
+      title: "ID check & delivery code",
+      desc: "Verify 18+ photo ID at the gate and enter the customer's delivery code to complete the handover.",
       src: "/app-screens/staff-03-handover.png",
     },
     {
-      icon: Receipt,
-      title: "Simple cash hand-in at the counter",
-      desc: "Every cash order you collect is tallied automatically so settling at the counter takes seconds.",
-      src: "/app-screens/staff-04-packing.png",
+      icon: Wallet,
+      title: "See your earnings",
+      desc: "View your completed trips, delivery fees, tips, and cash on hand clearly throughout the day.",
+      src: "/app-screens/staff-05-earnings.png",
     },
     {
-      icon: CalendarCheck,
-      title: "Paid every Friday to EcoCash",
-      desc: "Track your completed trips and total earnings live. Payouts arrive in your EcoCash account every Friday.",
-      src: "/app-screens/staff-05-earnings.png",
+      icon: Package,
+      title: "Partner shop orders & till",
+      desc: "Partner counters manage active orders, stock availability, and cash hand-ins in the same app.",
+      src: "/app-screens/staff-04-packing.png",
     },
   ];
 
@@ -54,15 +54,15 @@ export function CourierSection() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-2xl mb-16">
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
-            Built for smooth shifts from pickup to payout.
+            Built for smooth trips from pickup to handover.
           </h2>
           <p className="text-base sm:text-lg text-neutral-400 leading-relaxed">
-            Everything you need to accept deliveries, find the gate, and keep track of your Friday payout lives in one clean app.
+            Accept deliveries, navigate straight to the gate, and see your earnings in one clean Partner app.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
-          {/* Left: Live Staff App Phone */}
+          {/* Left: Live Partner App Phone */}
           <div className="lg:col-span-5 order-2 lg:order-1 flex justify-center">
             <div className="w-[270px] sm:w-[310px] max-w-full">
               <PhoneMockup

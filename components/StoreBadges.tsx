@@ -1,5 +1,5 @@
 import React from "react";
-import { ExternalLink } from "lucide-react";
+import { ArrowSquareOut } from "@/components/Icons";
 
 export const TESTFLIGHT_URL = "https://testflight.apple.com/join/gvad9v7e";
 export const GOOGLE_PLAY_URL =
@@ -45,7 +45,7 @@ export function StoreBadge({
           </span>
           <span className="text-[15px] font-bold tracking-tight -mt-0.5 flex items-center gap-1.5">
             TestFlight
-            <ExternalLink className="w-3.5 h-3.5 opacity-75" />
+            <ArrowSquareOut size={15} weight="duotone" className="opacity-80" />
           </span>
         </div>
       </a>

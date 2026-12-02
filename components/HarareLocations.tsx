@@ -36,14 +36,14 @@ export function HarareLocations() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
-          {/* Left Column: City-wide Harare Highlight */}
+          {/* Left Column: Ruwa Launch + Harare & Beyond Rollout */}
           <div className="lg:col-span-6">
             <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-5 leading-tight">
-              We deliver anywhere in and around Harare.
+              Starting in Ruwa. Expanding across Harare &amp; Beyond.
             </h2>
 
             <p className="text-base sm:text-lg text-neutral-400 leading-relaxed mb-10 max-w-xl">
-              Drop your pin anywhere in and around Harare—north, south, east, west, right in town, and surrounding areas. Our riders bring your order straight to your gate, seven days a week.
+              We are live first in Ruwa, delivering chilled drinks straight to your gate seven days a week—with more neighbourhoods in and around Harare going live next.
             </p>
 
             <div className="space-y-6">
@@ -71,10 +71,10 @@ export function HarareLocations() {
                 />
                 <div>
                   <div className="text-base font-semibold text-white">
-                    Flexible payments
+                    Easy ways to pay
                   </div>
                   <div className="text-sm text-neutral-400 mt-0.5">
-                    EcoCash, card swipe (Visa &amp; Mastercard), or cash at your gate
+                    EcoCash, Visa &amp; Mastercard swipe, or cash at the gate
                   </div>
                 </div>
               </div>
@@ -90,29 +90,33 @@ export function HarareLocations() {
                     Responsible delivery
                   </div>
                   <div className="text-sm text-neutral-400 mt-0.5">
-                    18+ only, with a quick photo ID check on every order.
+                    18+ only, with a photo ID check on every order.
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: 3D Map Pin + City-wide promise & duotone drink categories */}
+          {/* Right Column: 3D Map Pin + Ruwa Live Highlight & Drink Categories */}
           <div className="lg:col-span-6 lg:pl-10 lg:border-l lg:border-neutral-800/80">
             <div className="flex items-center gap-6 mb-10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/things/map-pin.png"
-                alt="Harare city-wide pin"
+                alt="Ruwa and Harare delivery pin"
                 className="w-24 h-24 sm:w-28 sm:h-28 object-contain flex-shrink-0 select-none"
                 loading="lazy"
               />
               <div>
-                <div className="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-makro-yellow text-makro-ink text-xs font-bold mb-3">
+                  <span className="w-2 h-2 rounded-full bg-makro-ink" />
+                  Now live in Ruwa
+                </div>
+                <div className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-1.5">
                   Harare &amp; Beyond
                 </div>
-                <p className="text-base text-neutral-400">
-                  Every neighbourhood in and around Harare, straight to your gate.
+                <p className="text-sm sm:text-base text-neutral-400">
+                  More areas in and around Harare going live soon.
                 </p>
               </div>
             </div>

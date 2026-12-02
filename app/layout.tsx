@@ -17,12 +17,12 @@ export const metadata: Metadata = {
     template: "%s | Lux Liquor",
   },
   description:
-    "Chilled beer, spirits, wine, and mixers delivered straight to your gate anywhere in and around Harare. Available on Google Play and iOS TestFlight.",
+    "Chilled beer, spirits, wine, and mixers delivered straight to your gate—starting in Ruwa, with more areas in and around Harare going live soon. Available on Google Play and iOS TestFlight.",
   keywords: [
     "Lux Liquor",
+    "liquor delivery Ruwa",
     "liquor delivery Harare",
     "alcohol delivery Zimbabwe",
-    "beer delivery Harare",
     "Harare & Beyond drinks delivery",
     "EcoCash liquor delivery",
     "whisky wine gin Harare",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Lux Liquor • Harare & Beyond",
     description:
-      "Chilled beer, spirits, wine, and mixers delivered straight to your gate in and around Harare.",
+      "Chilled beer, spirits, wine, and mixers delivered straight to your gate—starting in Ruwa and expanding across Harare & Beyond.",
     url: "https://luxliquor.co.zw",
     siteName: "Lux Liquor",
     images: [
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Lux Liquor • Harare & Beyond",
     description:
-      "Chilled drinks in minutes, delivered anywhere in and around Harare.",
+      "Chilled drinks delivered straight to your gate—now live in Ruwa, expanding across Harare & Beyond.",
     images: ["/brand/shop-feature.png"],
   },
 };
