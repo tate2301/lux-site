@@ -11,9 +11,9 @@ import {
 } from "@/components/Icons";
 
 export const metadata: Metadata = {
-  title: "Download LuxLiquor | iOS TestFlight & Google Play",
+  title: "Download Lux Liquor | iOS TestFlight & Google Play",
   description:
-    "Download LuxLiquor on Google Play or join iOS Early Access on Apple TestFlight to order chilled drinks anywhere in Harare.",
+    "Download Lux Liquor on Google Play or join iOS Early Access on Apple TestFlight to order chilled drinks anywhere in and around Harare.",
 };
 
 export default function DownloadPage() {
@@ -28,7 +28,7 @@ export default function DownloadPage() {
       num: "02",
       icon: ArrowSquareOut,
       title: "Open our invite link",
-      desc: "Tap the TestFlight button on this page from your iPhone, then tap Accept and Install to add LuxLiquor to your home screen.",
+      desc: "Tap the TestFlight button on this page from your iPhone, then tap Accept and Install to add Lux Liquor to your home screen.",
     },
     {
       num: "03",
@@ -47,21 +47,21 @@ export default function DownloadPage() {
             <div className="w-16 h-16 rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 relative flex-shrink-0">
               <Image
                 src="/icons/shop-icon.png"
-                alt="LuxLiquor App Icon"
+                alt="Lux Liquor App Icon"
                 fill
                 className="object-cover"
               />
             </div>
             <div>
-              <div className="text-xl font-bold text-white">LuxLiquor</div>
+              <div className="text-xl font-bold text-white">Lux Liquor</div>
               <div className="text-sm text-neutral-400">
-                Google Play &amp; Apple TestFlight
+                Harare &amp; Beyond &bull; Google Play &amp; Apple TestFlight
               </div>
             </div>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.06] mb-5">
-            Get LuxLiquor on your phone.
+            Get Lux Liquor on your phone.
           </h1>
 
           <p className="text-lg sm:text-xl text-neutral-400 leading-relaxed max-w-2xl mb-10">
@@ -140,7 +140,7 @@ export default function DownloadPage() {
                 Get it on Google Play.
               </h2>
               <p className="text-sm sm:text-base text-neutral-400 leading-relaxed mb-6">
-                Our Android app is live on the Google Play Store. Install directly and start ordering anywhere in Harare.
+                Our Android app is live on the Google Play Store. Install directly and start ordering anywhere in and around Harare.
               </p>
               <StoreBadge type="google-play" size="md" href={GOOGLE_PLAY_URL} />
             </div>

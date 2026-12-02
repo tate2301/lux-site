@@ -15,18 +15,21 @@ export function Footer() {
               <div className="relative h-8 w-32">
                 <Image
                   src="/brand/logo.png"
-                  alt="LuxLiquor"
+                  alt="Lux Liquor"
                   fill
                   className="object-contain object-left filter invert brightness-200"
                 />
               </div>
             </Link>
             <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed max-w-sm mb-6">
-              Chilled beer, spirits, wine, and mixers delivered straight to your gate across Harare.
+              Chilled beer, spirits, wine, and mixers delivered straight to your gate in and around Harare.
             </p>
             <div className="text-xs text-neutral-500 space-y-1">
+              <div className="text-neutral-300 font-semibold tracking-wider uppercase">
+                LUX LIQUOR &bull; HARARE &amp; BEYOND
+              </div>
               <div>Operated by Intercept Investments (Private) Limited</div>
-              <div>Harare, Zimbabwe</div>
+              <div>Harare &amp; Beyond, Zimbabwe</div>
             </div>
           </div>
 

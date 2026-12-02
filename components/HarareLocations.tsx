@@ -39,11 +39,11 @@ export function HarareLocations() {
           {/* Left Column: City-wide Harare Highlight */}
           <div className="lg:col-span-6">
             <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-5 leading-tight">
-              We deliver anywhere in Harare.
+              We deliver anywhere in and around Harare.
             </h2>
 
             <p className="text-base sm:text-lg text-neutral-400 leading-relaxed mb-10 max-w-xl">
-              Drop your pin anywhere across the city—north, south, east, west, or right in town. Our riders bring your order straight to your gate, seven days a week.
+              Drop your pin anywhere in and around Harare—north, south, east, west, right in town, and surrounding areas. Our riders bring your order straight to your gate, seven days a week.
             </p>
 
             <div className="space-y-6">
@@ -109,10 +109,10 @@ export function HarareLocations() {
               />
               <div>
                 <div className="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-2">
-                  All of Harare
+                  Harare &amp; Beyond
                 </div>
                 <p className="text-base text-neutral-400">
-                  Every suburb, every neighbourhood, straight to your gate.
+                  Every neighbourhood in and around Harare, straight to your gate.
                 </p>
               </div>
             </div>

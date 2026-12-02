@@ -15,9 +15,9 @@ import {
 } from "@/components/Icons";
 
 export const metadata: Metadata = {
-  title: "Lux Partners | Ride & Deliver in Harare",
+  title: "Lux Partners | Ride & Deliver in Harare & Beyond",
   description:
-    "Deliver orders anywhere in Harare with Lux Partners on your motorbike, bicycle, or on foot. Clear upfront pay and Friday payouts to EcoCash.",
+    "Deliver orders anywhere in and around Harare with Lux Partners on your motorbike, bicycle, or on foot. Clear upfront pay and Friday payouts to EcoCash.",
 };
 
 export default function PartnersPage() {
@@ -29,8 +29,8 @@ export default function PartnersPage() {
     },
     {
       icon: MapTrifold,
-      title: "Deliver anywhere in Harare",
-      desc: "Pick up packed orders from partner counters and deliver to gates all across Harare.",
+      title: "Deliver anywhere in and around Harare",
+      desc: "Pick up packed orders from partner counters and deliver to gates across Harare and surrounding areas.",
     },
     {
       icon: CalendarCheck,
@@ -72,7 +72,7 @@ export default function PartnersPage() {
               </h1>
 
               <p className="text-lg sm:text-xl text-neutral-400 leading-relaxed mb-9 max-w-xl">
-                Deliver packed orders to gates anywhere in Harare with the Lux Partners app. Choose the trips you want and get paid to EcoCash every Friday.
+                Deliver packed orders to gates anywhere in and around Harare with the Lux Partners app. Choose the trips you want and get paid to EcoCash every Friday.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 mb-6">
@@ -187,7 +187,7 @@ export default function PartnersPage() {
                       Lux Partners
                     </h3>
                     <p className="text-sm text-neutral-600 mt-1">
-                      For riders, runners &amp; store counters in Harare
+                      For riders, runners &amp; store counters in Harare &amp; Beyond
                     </p>
                   </div>
                 </div>

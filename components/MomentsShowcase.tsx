@@ -57,7 +57,7 @@ export function MomentsShowcase() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/things/delivery-rider.png"
-                alt="LuxLiquor delivery rider"
+                alt="Lux Liquor delivery rider"
                 className="w-40 h-40 sm:w-44 sm:h-44 object-contain flex-shrink-0 select-none"
                 loading="lazy"
               />

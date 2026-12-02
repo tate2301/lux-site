@@ -23,7 +23,7 @@ const BRANDS: BrandLogo[] = [
 export function BrandMarquee() {
   return (
     <section
-      aria-label="Brands available on LuxLiquor"
+      aria-label="Brands available on Lux Liquor"
       className="py-10 sm:py-12 bg-white text-black border-y border-neutral-200 overflow-hidden"
     >
       <div className="relative flex w-full overflow-hidden">

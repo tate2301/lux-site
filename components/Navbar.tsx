@@ -17,7 +17,7 @@ export function Navbar() {
             <div className="relative h-7 w-28 sm:h-8 sm:w-32">
               <Image
                 src="/brand/logo.png"
-                alt="LuxLiquor"
+                alt="Lux Liquor"
                 fill
                 priority
                 className="object-contain object-left filter invert brightness-200"
@@ -43,7 +43,7 @@ export function Navbar() {
               href="/#zones"
               className="hover:text-white transition-colors"
             >
-              Harare
+              Harare &amp; Beyond
             </Link>
             <Link
               href="/partners"

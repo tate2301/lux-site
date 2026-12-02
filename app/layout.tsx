@@ -13,17 +13,17 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: {
-    default: "LuxLiquor | On-Demand Liquor Delivery & Courier Fleet in Harare",
-    template: "%s | LuxLiquor Zimbabwe",
+    default: "Lux Liquor | Harare & Beyond",
+    template: "%s | Lux Liquor",
   },
   description:
-    "Harare's premier on-demand liquor delivery marketplace. Chilled beer, spirits, and wines delivered to your gate in under 30 minutes by verified bikers and runners. Available on App Store and Google Play.",
+    "Chilled beer, spirits, wine, and mixers delivered straight to your gate anywhere in and around Harare. Available on Google Play and iOS TestFlight.",
   keywords: [
-    "LuxLiquor",
+    "Lux Liquor",
     "liquor delivery Harare",
     "alcohol delivery Zimbabwe",
     "beer delivery Harare",
-    "biker runner courier Harare",
+    "Harare & Beyond drinks delivery",
     "EcoCash liquor delivery",
     "whisky wine gin Harare",
   ],
@@ -43,17 +43,17 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: "LuxLiquor | Drinks in Minutes · Harare",
+    title: "Lux Liquor • Harare & Beyond",
     description:
-      "Chilled beer, spirits, wine, and mixers directly to your gate in Harare. Dedicated apps for customers, bikers, and runners.",
+      "Chilled beer, spirits, wine, and mixers delivered straight to your gate in and around Harare.",
     url: "https://luxliquor.co.zw",
-    siteName: "LuxLiquor Zimbabwe",
+    siteName: "Lux Liquor",
     images: [
       {
         url: "/brand/shop-feature.png",
         width: 1024,
         height: 500,
-        alt: "LuxLiquor Zimbabwe",
+        alt: "Lux Liquor",
       },
     ],
     locale: "en_ZW",
@@ -61,9 +61,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "LuxLiquor | Harare's On-Demand Liquor & Courier Fleet",
+    title: "Lux Liquor • Harare & Beyond",
     description:
-      "Chilled drinks in minutes. Real-time GPS tracking to your gate. EcoCash & cash accepted.",
+      "Chilled drinks in minutes, delivered anywhere in and around Harare.",
     images: ["/brand/shop-feature.png"],
   },
 };

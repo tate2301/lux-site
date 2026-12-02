@@ -14,12 +14,16 @@ export function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
           {/* Left Column: Customer Value Proposition */}
           <div className="lg:col-span-6 text-left">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-makro-yellow mb-5">
+              LUX LIQUOR &bull; HARARE &amp; BEYOND
+            </p>
+
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.06] mb-5">
               Stay with your guests. We&apos;ll bring the drinks.
             </h1>
 
             <p className="text-lg sm:text-xl text-neutral-400 leading-relaxed mb-9 max-w-xl">
-              Your favourite beer, wine, spirits, and mixers—chilled to order and delivered straight to your gate anywhere in Harare.
+              Your favourite beer, wine, spirits, and mixers—chilled to order and delivered straight to your gate anywhere in and around Harare.
             </p>
 
             {/* Customer App Downloads (TestFlight iOS + Google Play) */}
@@ -47,14 +51,14 @@ export function Hero() {
               <div className="hidden sm:block w-[215px] -mr-14 translate-y-8 -rotate-6 opacity-80">
                 <PhoneMockup
                   src="/app-screens/shop-05-tracking.png"
-                  alt="Live delivery map on LuxLiquor"
+                  alt="Live delivery map on Lux Liquor"
                 />
               </div>
 
               <div className="relative z-10 w-[250px] sm:w-[270px] sm:rotate-2">
                 <PhoneMockup
                   src="/app-screens/shop-01-browse.png"
-                  alt="Browse drinks on LuxLiquor"
+                  alt="Browse drinks on Lux Liquor"
                   priority
                 />
               </div>

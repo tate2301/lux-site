@@ -29,7 +29,7 @@ export function StoreBadge({
         target="_blank"
         rel="noopener noreferrer"
         className={`inline-flex items-center rounded-xl bg-makro-yellow text-makro-ink hover:bg-makro-yellowHover transition-all duration-150 hover:scale-[1.02] active:scale-[0.98] shadow-sm ${heightClass}`}
-        aria-label="Join the LuxLiquor iOS beta on Apple TestFlight"
+        aria-label="Join the Lux Liquor iOS beta on Apple TestFlight"
       >
         <svg
           className="w-5 h-5 fill-current flex-shrink-0"

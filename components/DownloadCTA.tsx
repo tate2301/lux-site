@@ -18,7 +18,7 @@ export function DownloadCTA() {
             </h2>
 
             <p className="text-base sm:text-lg text-neutral-600 leading-relaxed mb-8 max-w-xl">
-              Download LuxLiquor on Google Play for Android, or join our iOS early access on Apple TestFlight today.
+              Download Lux Liquor on Google Play for Android, or join our iOS early access on Apple TestFlight today.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 mb-5">
