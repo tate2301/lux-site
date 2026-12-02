@@ -107,7 +107,7 @@ export default function PartnersPage() {
                   src="/things/moped.png"
                   alt=""
                   aria-hidden="true"
-                  className="hidden sm:block absolute -left-16 bottom-8 w-32 h-32 object-contain z-20 drop-shadow-2xl animate-float-slow select-none pointer-events-none"
+                  className="hidden sm:block absolute -left-16 bottom-8 w-32 h-32 object-contain z-20 lux-anim-orbit-1 select-none pointer-events-none"
                 />
                 <div className="w-[260px] sm:w-[295px] relative z-10">
                   <PhoneMockup
@@ -121,7 +121,7 @@ export default function PartnersPage() {
                   src="/things/cash.png"
                   alt=""
                   aria-hidden="true"
-                  className="hidden sm:block absolute -right-12 top-12 w-24 h-24 object-contain z-20 drop-shadow-2xl animate-float-delayed select-none pointer-events-none"
+                  className="hidden sm:block absolute -right-12 top-12 w-24 h-24 object-contain z-20 lux-anim-tipsy select-none pointer-events-none"
                 />
               </div>
             </div>

@@ -39,14 +39,15 @@ export function MomentsShowcase() {
               <img
                 src="/things/champagne-bucket.png"
                 alt="Chilled bottle in ice bucket"
-                className="w-36 h-36 sm:w-44 sm:h-44 object-contain drop-shadow-md select-none animate-float-gentle"
+                className="w-36 h-36 sm:w-44 sm:h-44 object-contain select-none lux-anim-orbit-1"
                 loading="lazy"
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/things/beer-six-pack.png"
                 alt="Cold six-pack of beer"
-                className="w-32 h-32 sm:w-40 sm:h-40 object-contain drop-shadow-md select-none animate-float-delayed"
+                className="w-32 h-32 sm:w-40 sm:h-40 object-contain select-none lux-anim-cheers"
+                style={{ animationDelay: "-1.8s" }}
                 loading="lazy"
               />
             </div>
@@ -72,7 +73,7 @@ export function MomentsShowcase() {
                 <img
                   src="/things/delivery-rider.png"
                   alt="Lux Liquor delivery partner"
-                  className="w-32 h-32 sm:w-36 sm:h-36 object-contain flex-shrink-0 select-none animate-float-slow"
+                  className="w-32 h-32 sm:w-36 sm:h-36 object-contain flex-shrink-0 select-none lux-anim-orbit-2"
                   loading="lazy"
                 />
               </div>
@@ -122,14 +123,15 @@ export function MomentsShowcase() {
                 <img
                   src="/things/credit-card-reader.png"
                   alt="Card swipe machine"
-                  className="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow select-none animate-float-gentle"
+                  className="w-24 h-24 sm:w-28 sm:h-28 object-contain select-none lux-anim-orbit-1"
                   loading="lazy"
                 />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/things/cash.png"
                   alt="Cash payment"
-                  className="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow select-none animate-float-delayed"
+                  className="w-24 h-24 sm:w-28 sm:h-28 object-contain select-none lux-anim-tipsy"
+                  style={{ animationDelay: "-1.5s" }}
                   loading="lazy"
                 />
               </div>

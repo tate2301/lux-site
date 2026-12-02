@@ -90,7 +90,7 @@ export default function DownloadPage() {
                   src="/things/champagne-bucket.png"
                   alt=""
                   aria-hidden="true"
-                  className="hidden sm:block absolute -left-16 bottom-6 w-28 h-28 object-contain z-20 drop-shadow-xl animate-float-slow select-none pointer-events-none"
+                  className="hidden sm:block absolute -left-16 bottom-6 w-28 h-28 object-contain z-20 lux-anim-orbit-1 select-none pointer-events-none"
                 />
                 <div className="w-[240px] sm:w-[265px] relative z-10">
                   <PhoneMockup
@@ -104,7 +104,7 @@ export default function DownloadPage() {
                   src="/things/wine-bottle.png"
                   alt=""
                   aria-hidden="true"
-                  className="hidden sm:block absolute -right-14 top-10 w-24 h-24 object-contain z-20 drop-shadow-xl animate-float-delayed select-none pointer-events-none"
+                  className="hidden sm:block absolute -right-14 top-10 w-24 h-24 object-contain z-20 lux-anim-cheers select-none pointer-events-none"
                 />
               </div>
             </div>
