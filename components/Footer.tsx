@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, MapPin } from "lucide-react";
-import { TESTFLIGHT_URL } from "./StoreBadges";
+import { TESTFLIGHT_URL, GOOGLE_PLAY_URL } from "./StoreBadges";
 
 export function Footer() {
   return (
@@ -45,6 +45,14 @@ export function Footer() {
               className="text-xs text-neutral-400 hover:text-white transition-colors"
             >
               iOS Beta (TestFlight)
+            </a>
+            <a
+              href={GOOGLE_PLAY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-neutral-400 hover:text-white transition-colors"
+            >
+              Android (Google Play)
             </a>
             <Link href="/partners" className="text-xs text-neutral-400 hover:text-white transition-colors">
               Lux Partners (Riders)

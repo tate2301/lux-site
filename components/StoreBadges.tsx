@@ -2,6 +2,8 @@ import React from "react";
 import { ExternalLink } from "lucide-react";
 
 export const TESTFLIGHT_URL = "https://testflight.apple.com/join/gvad9v7e";
+export const GOOGLE_PLAY_URL =
+  "https://play.google.com/store/apps/details?id=zw.co.luxliqour.shop&pcampaignid=web_share";
 
 interface BadgeProps {
   type: "app-store" | "google-play" | "testflight";
@@ -57,6 +59,8 @@ export function StoreBadge({
   const alt = isApple
     ? "Download on the App Store"
     : "Get it on Google Play";
+  const targetUrl = href || (isApple ? "/download" : GOOGLE_PLAY_URL);
+  const isExternal = targetUrl.startsWith("http");
 
   const heightClass = {
     sm: "h-10",
@@ -66,7 +70,10 @@ export function StoreBadge({
 
   return (
     <a
-      href={href || "/download"}
+      href={targetUrl}
+      {...(isExternal
+        ? { target: "_blank", rel: "noopener noreferrer" }
+        : {})}
       className="inline-block transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-makro-yellow rounded-lg"
       aria-label={alt}
     >

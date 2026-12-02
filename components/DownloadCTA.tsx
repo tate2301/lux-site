@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { StoreBadge, TESTFLIGHT_URL } from "./StoreBadges";
+import { StoreBadge, TESTFLIGHT_URL, GOOGLE_PLAY_URL } from "./StoreBadges";
 import { ArrowRight, Smartphone } from "lucide-react";
 
 export function DownloadCTA() {
@@ -11,7 +11,7 @@ export function DownloadCTA() {
       className="py-24 sm:py-28 bg-neutral-950 border-t border-neutral-900"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Customer-only App Download Feature Band */}
+        {/* Customer-only App Download Band */}
         <div className="rounded-3xl bg-white text-black p-8 sm:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-2xl">
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-4">
@@ -24,12 +24,12 @@ export function DownloadCTA() {
             </h2>
 
             <p className="text-base sm:text-lg text-neutral-600 leading-relaxed mb-8 max-w-xl">
-              Join our iOS early access on Apple TestFlight today, or grab the Android app. Setup takes under a minute.
+              Download LuxLiquor on Google Play for Android, or join our iOS early access on Apple TestFlight today.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 mb-5">
               <StoreBadge type="testflight" size="md" href={TESTFLIGHT_URL} />
-              <StoreBadge type="google-play" size="md" href="/download#android" />
+              <StoreBadge type="google-play" size="md" href={GOOGLE_PLAY_URL} />
             </div>
 
             <Link
@@ -41,7 +41,7 @@ export function DownloadCTA() {
             </Link>
           </div>
 
-          <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-center gap-6">
+          <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-center">
             <div className="flex items-center gap-4">
               <div className="w-20 h-20 rounded-2xl overflow-hidden bg-black border border-neutral-200 relative shadow-lg flex-shrink-0">
                 <Image
@@ -57,19 +57,9 @@ export function DownloadCTA() {
                   Drinks in minutes &bull; Harare
                 </div>
                 <div className="text-xs font-semibold text-makro-amber mt-1">
-                  iOS TestFlight Open
+                  Live on Google Play &amp; iOS TestFlight
                 </div>
               </div>
-            </div>
-
-            <div className="w-full lg:max-w-xs pt-5 border-t border-neutral-200 text-sm text-neutral-600">
-              Looking to deliver with us?{" "}
-              <Link
-                href="/partners"
-                className="font-semibold text-black underline underline-offset-4 hover:text-neutral-600"
-              >
-                Visit Lux Partners &rarr;
-              </Link>
             </div>
           </div>
         </div>

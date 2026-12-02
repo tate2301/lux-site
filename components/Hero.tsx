@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { StoreBadge, TESTFLIGHT_URL } from "./StoreBadges";
+import { StoreBadge, TESTFLIGHT_URL, GOOGLE_PLAY_URL } from "./StoreBadges";
 import { PhoneMockup } from "./PhoneMockup";
 import { ArrowRight, Sparkles } from "lucide-react";
 
@@ -30,7 +30,7 @@ export function Hero() {
             {/* Customer App Downloads (TestFlight iOS + Google Play) */}
             <div className="flex flex-wrap items-center gap-4 mb-5">
               <StoreBadge type="testflight" size="md" href={TESTFLIGHT_URL} />
-              <StoreBadge type="google-play" size="md" href="/download#android" />
+              <StoreBadge type="google-play" size="md" href={GOOGLE_PLAY_URL} />
             </div>
 
             {/* Clear, honest TestFlight helper note */}

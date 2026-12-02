@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { StoreBadge, TESTFLIGHT_URL } from "@/components/StoreBadges";
+import { StoreBadge, TESTFLIGHT_URL, GOOGLE_PLAY_URL } from "@/components/StoreBadges";
 import {
   Download,
   ExternalLink,
@@ -75,14 +75,7 @@ export default function DownloadPage() {
 
           <div className="flex flex-wrap items-center gap-4">
             <StoreBadge type="testflight" size="lg" href={TESTFLIGHT_URL} />
-            <a
-              href={TESTFLIGHT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-neutral-400 hover:text-white underline underline-offset-4 break-all"
-            >
-              testflight.apple.com/join/gvad9v7e
-            </a>
+            <StoreBadge type="google-play" size="lg" href={GOOGLE_PLAY_URL} />
           </div>
         </div>
       </section>
@@ -156,18 +149,12 @@ export default function DownloadPage() {
                 <span>Android</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-3">
-                Using an Android phone?
+                Get it on Google Play.
               </h2>
               <p className="text-sm sm:text-base text-neutral-400 leading-relaxed mb-6">
-                Our Google Play release for Harare is rolling out alongside our iOS TestFlight beta. Reach out to get early Android access directly from our team.
+                Our Android app is live on the Google Play Store. Install directly and start ordering across Harare.
               </p>
-              <a
-                href="mailto:orders@luxliquor.co.zw?subject=LuxLiquor%20Android%20Early%20Access"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-makro-yellow hover:underline underline-offset-4"
-              >
-                <span>Request Android early access</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
+              <StoreBadge type="google-play" size="md" href={GOOGLE_PLAY_URL} />
             </div>
 
             <div className="md:pl-10 md:border-l md:border-neutral-800">
