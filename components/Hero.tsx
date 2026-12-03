@@ -2,13 +2,11 @@ import React from "react";
 import Link from "next/link";
 import { StoreBadge, TESTFLIGHT_URL, GOOGLE_PLAY_URL } from "./StoreBadges";
 import { PhoneMockup } from "./PhoneMockup";
-import { ArrowRight } from "@/components/Icons";
+import { BeerBottle, Calculator, CaretRight } from "@/components/Icons";
 
 export function Hero() {
   return (
-    <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 overflow-hidden bg-black">
-      <div className="absolute top-0 right-1/4 w-[600px] h-[500px] bg-white/[0.03] blur-[150px] rounded-full pointer-events-none" />
-
+    <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 overflow-hidden bg-[#101010]">
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
           {/* Left Column: Customer Value Proposition */}
@@ -17,7 +15,7 @@ export function Hero() {
               LUX LIQUOR &bull; HARARE &amp; BEYOND
             </p>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.06] mb-5">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white leading-[1.06] mb-5">
               Stay with your guests. We&apos;ll bring the drinks.
             </h1>
 
@@ -31,14 +29,39 @@ export function Hero() {
               <StoreBadge type="google-play" size="md" href={GOOGLE_PLAY_URL} />
             </div>
 
+            {/* Web Shelf & Delivery Fee Quick Entry */}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-5 pt-1 text-sm">
+              <Link
+                href="/shop"
+                className="group inline-flex items-center gap-1.5 font-semibold text-makro-yellow hover:underline underline-offset-4 transition-colors duration-150"
+              >
+                <BeerBottle size={17} weight="duotone" />
+                <span>Browse live stock &amp; prices</span>
+                <CaretRight
+                  className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                  weight="bold"
+                />
+              </Link>
+              <Link
+                href="/delivery-fee"
+                className="group inline-flex items-center gap-1.5 font-medium text-neutral-300 hover:text-white underline underline-offset-4 decoration-neutral-700 hover:decoration-white transition-colors duration-150"
+              >
+                <Calculator size={16} weight="duotone" className="text-makro-yellow" />
+                <span>Calculate delivery fee</span>
+              </Link>
+            </div>
+
             <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
               On iPhone? Join our early access via Apple TestFlight.{" "}
               <Link
                 href="/download"
-                className="text-white hover:text-makro-yellow underline underline-offset-4 decoration-neutral-600 hover:decoration-makro-yellow inline-flex items-center gap-1 font-medium transition-colors"
+                className="group text-white hover:text-makro-yellow underline underline-offset-4 decoration-neutral-600 hover:decoration-makro-yellow inline-flex items-center gap-1 font-medium transition-colors duration-150 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-makro-yellow"
               >
-                See how TestFlight works
-                <ArrowRight className="w-3.5 h-3.5" weight="bold" />
+                <span>See how TestFlight works</span>
+                <CaretRight
+                  className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                  weight="bold"
+                />
               </Link>
             </p>
           </div>

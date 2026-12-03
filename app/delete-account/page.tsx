@@ -114,7 +114,7 @@ export default function DeleteAccountPage() {
           </li>
           <li>
             <strong>In-app Messages:</strong> Chat logs between you and delivery
-            drivers or customer support.
+            partners or customer support.
           </li>
         </ul>
       </section>

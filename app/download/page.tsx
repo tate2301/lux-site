@@ -9,7 +9,7 @@ import {
   DownloadSimple,
   ArrowSquareOut,
   CheckCircle,
-  ArrowRight,
+  CaretRight,
   DeviceMobile,
   Moped,
 } from "@/components/Icons";
@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: "Download Lux Liquor | iOS TestFlight & Google Play",
   description:
-    "Download Lux Liquor on Google Play or join iOS Early Access on Apple TestFlight. Live first in Ruwa, expanding across Harare & Beyond.",
+    "Get Lux Liquor on Google Play or join the iPhone beta on Apple TestFlight. Live first in Ruwa, with more areas across Harare & Beyond coming soon.",
 };
 
 export default function DownloadPage() {
@@ -26,7 +26,7 @@ export default function DownloadPage() {
       num: "01",
       icon: DownloadSimple,
       title: "Get Apple TestFlight",
-      desc: "Install Apple's free TestFlight app from the App Store on your iPhone. It is Apple's official way to run early access apps.",
+      desc: "Install Apple's free TestFlight app from the App Store on your iPhone. It's Apple's official app for early-access releases.",
     },
     {
       num: "02",
@@ -37,22 +37,20 @@ export default function DownloadPage() {
     {
       num: "03",
       icon: CheckCircle,
-      title: "Register & order",
-      desc: "Register with your phone number, choose your bottles, and follow your delivery partner live to your gate.",
+      title: "Register and order",
+      desc: "Register with your phone number, pick your bottles, and follow your delivery partner on the map to your gate.",
     },
   ];
 
   return (
-    <div className="flex flex-col w-full overflow-hidden bg-black text-white">
+    <div className="flex flex-col w-full overflow-hidden bg-[#101010] text-white">
       {/* Visual 2-Column Hero */}
-      <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 bg-black overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-[550px] h-[450px] bg-white/[0.03] blur-[150px] rounded-full pointer-events-none" />
-
+      <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 bg-[#101010] overflow-hidden">
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
             <div className="lg:col-span-7">
               <div className="flex items-center gap-4 mb-8">
-                <div className="w-16 h-16 rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 relative flex-shrink-0 shadow-lg">
+                <div className="w-16 h-16 rounded-2xl overflow-hidden bg-[#161616] border border-neutral-800 relative flex-shrink-0 shadow-lg">
                   <Image
                     src="/icons/shop-icon.png"
                     alt="Lux Liquor App Icon"
@@ -61,19 +59,19 @@ export default function DownloadPage() {
                   />
                 </div>
                 <div>
-                  <div className="text-xl font-bold text-white">Lux Liquor</div>
+                  <div className="text-xl font-semibold text-white">Lux Liquor</div>
                   <div className="text-sm text-neutral-400">
                     Harare &amp; Beyond &bull; Google Play &amp; Apple TestFlight
                   </div>
                 </div>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.06] mb-5">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white leading-[1.06] mb-5">
                 Get Lux Liquor on your phone.
               </h1>
 
               <p className="text-lg sm:text-xl text-neutral-400 leading-relaxed max-w-2xl mb-10">
-                Download the Android app on Google Play today, or join our iPhone early access through Apple TestFlight in under a minute. Live now in Ruwa, with more areas in and around Harare going live soon.
+                Get the Android app on Google Play, or join our iPhone beta through Apple TestFlight. We&apos;re live in Ruwa now, with more areas in and around Harare going live soon.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
@@ -116,14 +114,14 @@ export default function DownloadPage() {
       <BrandMarquee />
 
       {/* Crisp White 3-Step TestFlight Guide */}
-      <section className="py-24 sm:py-28 bg-white text-black border-b border-neutral-200">
+      <section className="py-24 sm:py-28 bg-white text-[#141414] border-b border-neutral-200">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="max-w-2xl mb-14">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-black mb-3">
-              How to install on iPhone via TestFlight.
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#141414] mb-3">
+              Installing on iPhone with TestFlight.
             </h2>
             <p className="text-base text-neutral-600">
-              Three quick steps on your iPhone—you only do this once, and updates arrive automatically.
+              You only set up TestFlight once. Updates come through automatically after that.
             </p>
           </div>
 
@@ -136,14 +134,14 @@ export default function DownloadPage() {
                   className="pt-7 border-t-2 border-neutral-200"
                 >
                   <div className="flex items-center justify-between mb-6">
-                    <span className="text-sm font-bold tracking-widest text-neutral-400">
+                    <span className="text-sm font-semibold tracking-widest text-neutral-400 tabular-nums">
                       {step.num}
                     </span>
                     <div className="w-12 h-12 rounded-2xl bg-makro-yellow text-makro-ink flex items-center justify-center">
                       <Icon size={26} weight="duotone" />
                     </div>
                   </div>
-                  <h3 className="text-xl font-bold tracking-tight text-black mb-2">
+                  <h3 className="text-xl font-semibold tracking-tight text-[#141414] mb-2">
                     {step.title}
                   </h3>
                   <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
@@ -162,9 +160,9 @@ export default function DownloadPage() {
               href={TESTFLIGHT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black text-white font-semibold text-sm hover:bg-neutral-800 transition-colors"
+              className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-full bg-[#141414] text-white font-semibold text-sm hover:bg-neutral-800 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] focus-visible:ring-offset-2"
             >
-              <span>Open TestFlight Invite</span>
+              <span>Open TestFlight invite</span>
               <ArrowSquareOut size={18} weight="duotone" />
             </a>
           </div>
@@ -172,20 +170,20 @@ export default function DownloadPage() {
       </section>
 
       {/* Android & Partners Visual Split */}
-      <section id="android" className="py-24 bg-black text-white">
+      <section id="android" className="scroll-mt-24 py-24 bg-[#101010] text-white">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             {/* Android Card */}
-            <div className="rounded-3xl bg-neutral-950 border border-neutral-800 p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
+            <div className="rounded-3xl bg-[#161616] border border-neutral-800 p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
               <div>
                 <div className="w-12 h-12 rounded-2xl bg-makro-yellow text-makro-ink flex items-center justify-center mb-5">
                   <DeviceMobile size={26} weight="duotone" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-3">
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white mb-3">
                   Get it on Google Play.
                 </h2>
                 <p className="text-sm sm:text-base text-neutral-400 leading-relaxed mb-6 max-w-sm">
-                  Our Android app is live on the Google Play Store. Install directly, register with your phone number, and start ordering.
+                  Lux Liquor is on the Google Play Store. Install the app and register with your phone number to order.
                 </p>
                 <StoreBadge type="google-play" size="md" href={GOOGLE_PLAY_URL} />
               </div>
@@ -199,23 +197,27 @@ export default function DownloadPage() {
             </div>
 
             {/* Partners Card */}
-            <div className="rounded-3xl bg-neutral-950 border border-neutral-800 p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
+            <div className="rounded-3xl bg-[#161616] border border-neutral-800 p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
               <div>
                 <div className="w-12 h-12 rounded-2xl bg-neutral-900 text-makro-yellow flex items-center justify-center mb-5">
                   <Moped size={26} weight="duotone" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-3">
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white mb-3">
                   Looking for Lux Partners?
                 </h2>
                 <p className="text-sm sm:text-base text-neutral-400 leading-relaxed mb-6 max-w-sm">
-                  Delivery partners with a bike or vehicle and partner shops use our dedicated Lux Partners app.
+                  Delivery partners with a bike or vehicle, along with partner shops, use the Lux Partners app.
                 </p>
                 <Link
                   href="/partners"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-makro-yellow hover:underline underline-offset-4 transition-colors"
+                  className="group inline-flex items-center gap-1 text-sm font-medium text-makro-yellow underline underline-offset-4 decoration-makro-yellow/60 hover:decoration-makro-yellow transition-colors duration-150 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-makro-yellow"
                 >
                   <span>Go to Lux Partners</span>
-                  <ArrowRight size={16} weight="bold" />
+                  <CaretRight
+                    size={15}
+                    weight="bold"
+                    className="transition-transform duration-150 group-hover:translate-x-0.5"
+                  />
                 </Link>
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}

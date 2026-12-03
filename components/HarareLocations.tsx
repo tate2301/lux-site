@@ -32,18 +32,18 @@ export function HarareLocations() {
   return (
     <section
       id="zones"
-      className="py-24 sm:py-32 bg-black text-white border-t border-neutral-900"
+      className="scroll-mt-24 py-24 sm:py-32 bg-[#101010] text-white border-t border-neutral-900"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
           {/* Left Column: Ruwa Launch + Harare & Beyond Rollout */}
           <div className="lg:col-span-6">
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-5 leading-tight">
-              Starting in Ruwa. Expanding across Harare &amp; Beyond.
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white mb-5 leading-tight">
+              Starting in Ruwa, with Harare &amp; Beyond next.
             </h2>
 
             <p className="text-base sm:text-lg text-neutral-400 leading-relaxed mb-10 max-w-xl">
-              We are live first in Ruwa, delivering chilled drinks straight to your gate seven days a week—with more neighbourhoods in and around Harare going live next.
+              We&apos;re delivering in Ruwa seven days a week. More areas in and around Harare are going live soon.
             </p>
 
             <div className="space-y-6">
@@ -57,7 +57,7 @@ export function HarareLocations() {
                   <div className="text-base font-semibold text-white">
                     Open every day
                   </div>
-                  <div className="text-sm text-neutral-400 mt-0.5">
+                  <div className="text-sm text-neutral-400 mt-0.5 tabular-nums">
                     Monday &ndash; Sunday, 10:00 AM &ndash; 10:00 PM
                   </div>
                 </div>
@@ -89,7 +89,7 @@ export function HarareLocations() {
                   <div className="text-base font-semibold text-white">
                     Responsible delivery
                   </div>
-                  <div className="text-sm text-neutral-400 mt-0.5">
+                  <div className="text-sm text-neutral-400 mt-0.5 tabular-nums">
                     18+ only, with a photo ID check on every order.
                   </div>
                 </div>
@@ -108,15 +108,15 @@ export function HarareLocations() {
                 loading="lazy"
               />
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-makro-yellow text-makro-ink text-xs font-bold mb-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-makro-yellow text-makro-ink text-xs font-semibold mb-3">
                   <span className="w-2 h-2 rounded-full bg-makro-ink" />
                   Now live in Ruwa
                 </div>
-                <div className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-1.5">
+                <div className="text-3xl sm:text-4xl font-semibold tracking-tight text-white mb-1.5">
                   Harare &amp; Beyond
                 </div>
                 <p className="text-sm sm:text-base text-neutral-400">
-                  More areas in and around Harare going live soon.
+                  Partner shops and delivery zones rolling out area by area.
                 </p>
               </div>
             </div>

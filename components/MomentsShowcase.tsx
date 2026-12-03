@@ -3,20 +3,21 @@ import {
   BeerBottle,
   ChatCircleDots,
   Key,
+  Moped,
   Phone,
   Wallet,
 } from "@/components/Icons";
 
 export function MomentsShowcase() {
   return (
-    <section className="py-24 sm:py-32 bg-neutral-50 text-black border-y border-neutral-200">
+    <section className="py-24 sm:py-32 bg-neutral-50 text-[#141414] border-y border-neutral-200">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-2xl mb-16">
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-black leading-tight mb-4">
-            Made for effortless hosting.
+          <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#141414] leading-tight mb-4">
+            Drinks sorted while you host.
           </h2>
           <p className="text-base sm:text-lg text-neutral-600 leading-relaxed">
-            Cold bottles, direct order conversations, and payment options that match how you already pay.
+            Order cold bottles from the shop fridge and pay the way you already do at the gate.
           </p>
         </div>
 
@@ -27,7 +28,7 @@ export function MomentsShowcase() {
               <div className="w-12 h-12 rounded-2xl bg-makro-yellow text-makro-ink flex items-center justify-center mb-5">
                 <BeerBottle size={26} weight="duotone" />
               </div>
-              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-black mb-3">
+              <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#141414] mb-3">
                 Cold from the fridge, ready for the first pour.
               </h3>
               <p className="text-base text-neutral-600 leading-relaxed max-w-lg">
@@ -56,13 +57,13 @@ export function MomentsShowcase() {
           {/* Two Asymmetric Complement Columns */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Direct In-Order Conversation & Gate Handover Card */}
-            <div className="lg:col-span-7 rounded-3xl bg-black text-white p-8 sm:p-11 flex flex-col justify-between gap-8">
+            <div className="lg:col-span-7 rounded-3xl bg-[#141414] text-white p-8 sm:p-11 flex flex-col justify-between gap-8">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                 <div className="max-w-md">
                   <div className="w-12 h-12 rounded-2xl bg-neutral-900 text-makro-yellow flex items-center justify-center mb-5">
                     <ChatCircleDots size={26} weight="duotone" />
                   </div>
-                  <h3 className="text-2xl font-bold tracking-tight text-white mb-3">
+                  <h3 className="text-2xl font-semibold tracking-tight text-white mb-3">
                     Direct chat &amp; calls right to your gate.
                   </h3>
                   <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
@@ -79,22 +80,25 @@ export function MomentsShowcase() {
               </div>
 
               {/* Visual Conversation Callout Strip */}
-              <div className="rounded-2xl bg-neutral-900/90 border border-neutral-800 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+              <div className="rounded-2xl bg-[#1b1b1b] border border-neutral-800 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-full bg-makro-yellow text-makro-ink font-bold text-xs flex items-center justify-center flex-shrink-0">
-                    LP
+                  <div
+                    aria-hidden="true"
+                    className="w-10 h-10 rounded-xl bg-makro-yellow text-makro-ink flex items-center justify-center flex-shrink-0"
+                  >
+                    <Moped size={20} weight="duotone" />
                   </div>
                   <div>
-                    <div className="text-sm font-semibold text-white">
+                    <div className="text-sm font-medium text-white">
                       &ldquo;At the green gate by the tuckshop&rdquo;
                     </div>
-                    <div className="text-xs text-neutral-400 mt-0.5 flex items-center gap-1.5">
+                    <div className="text-xs text-neutral-400 mt-0.5 flex items-center gap-1.5 tabular-nums">
                       <Key size={14} weight="duotone" className="text-makro-yellow" />
                       <span>Delivery code 6255</span>
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2" aria-hidden="true">
                   <span className="w-9 h-9 rounded-full bg-neutral-800 text-white flex items-center justify-center">
                     <ChatCircleDots size={18} weight="duotone" />
                   </span>
@@ -111,7 +115,7 @@ export function MomentsShowcase() {
                 <div className="w-12 h-12 rounded-2xl bg-makro-ink text-makro-yellow flex items-center justify-center mb-5">
                   <Wallet size={26} weight="duotone" />
                 </div>
-                <h3 className="text-2xl font-bold tracking-tight text-makro-ink mb-3">
+                <h3 className="text-2xl font-semibold tracking-tight text-makro-ink mb-3">
                   Pay with EcoCash, swipe, or cash.
                 </h3>
                 <p className="text-sm sm:text-base text-makro-ink/80 leading-relaxed">

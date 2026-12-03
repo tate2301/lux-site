@@ -11,7 +11,7 @@ import { RegulatoryBanner } from "@/components/RegulatoryBanner";
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col w-full overflow-hidden bg-black text-white">
+    <div className="flex flex-col w-full overflow-hidden bg-[#101010] text-white">
       <Hero />
       <BrandMarquee />
       <CustomerSection />

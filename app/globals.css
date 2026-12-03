@@ -4,22 +4,25 @@
 
 @layer base {
   :root {
-    --bg: #000000;
+    --bg: #101010;
     --fg: #ffffff;
-    --card: #0c0c0c;
-    --border: #222222;
-    --muted: #888888;
+    --card: #161616;
+    --border: #262626;
+    --muted: #8f8d8d;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #000000;
+    scroll-padding-top: 5.5rem;
+    background-color: #101010;
     color: #ffffff;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   body {
-    background-color: #000000;
+    background-color: #101010;
     color: #ffffff;
     overflow-x: hidden;
     margin: 0;
@@ -28,13 +31,21 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+
   /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #000000;
+    background: #101010;
   }
   ::-webkit-scrollbar-thumb {
     background: #262626;
@@ -43,6 +54,14 @@
   ::-webkit-scrollbar-thumb:hover {
     background: #404040;
   }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Subtle grid pattern background */
@@ -97,7 +116,7 @@
 
 .legal-prose h1 {
   font-size: 2.25rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.03em;
   color: #ffffff;
   margin-bottom: 0.5rem;
@@ -106,7 +125,8 @@
 .meta-date {
   color: #737373;
   font-size: 0.875rem;
-  font-family: var(--font-outfit), monospace;
+  font-family: var(--font-outfit), sans-serif;
+  font-variant-numeric: tabular-nums;
   margin-bottom: 2rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid #262626;
@@ -303,4 +323,42 @@ button[type="submit"]:hover {
 .lux-anim-cheers {
   animation: luxCheersBob 4.4s ease-in-out infinite;
   will-change: transform;
+}
+
+.lux-scatter-stage[data-paused="true"] .lux-anim-orbit-1,
+.lux-scatter-stage[data-paused="true"] .lux-anim-orbit-2,
+.lux-scatter-stage[data-paused="true"] .lux-anim-tipsy,
+.lux-scatter-stage[data-paused="true"] .lux-anim-cheers {
+  animation-play-state: paused;
+}
+
+@keyframes luxTabProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.lux-tab-progress {
+  animation: luxTabProgress 4.4s linear forwards;
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .lux-anim-orbit-1,
+  .lux-anim-orbit-2,
+  .lux-anim-tipsy,
+  .lux-anim-cheers,
+  .lux-marquee-track,
+  .lux-tab-progress,
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-float-gentle {
+    animation: none !important;
+  }
 }

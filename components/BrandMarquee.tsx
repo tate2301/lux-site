@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
 
 interface BrandLogo {
   name: string;
@@ -21,18 +23,39 @@ const BRANDS: BrandLogo[] = [
 ];
 
 export function BrandMarquee() {
+  const ref = useRef<HTMLElement | null>(null);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const latest = entries[entries.length - 1];
+        if (latest) setVisible(latest.isIntersecting);
+      },
+      { rootMargin: "120px 0px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
     <section
+      ref={ref}
       aria-label="Brands available on Lux Liquor"
-      className="py-10 sm:py-12 bg-white text-black border-y border-neutral-200 overflow-hidden"
+      className="py-10 sm:py-12 bg-white text-[#141414] border-y border-neutral-200 overflow-hidden"
     >
       <div className="relative flex w-full overflow-hidden">
         {/* Soft white edge fades */}
         <div className="absolute left-0 top-0 bottom-0 w-20 sm:w-36 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-20 sm:w-36 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
-        {/* Seamless infinite scroll */}
-        <div className="flex w-max items-center animate-marquee hover:[animation-play-state:paused]">
+        {/* Seamless infinite scroll, paused offscreen and on hover */}
+        <div
+          data-paused={!visible}
+          className="lux-marquee-track flex w-max items-center animate-marquee hover:[animation-play-state:paused] data-[paused=true]:[animation-play-state:paused]"
+        >
           {[...BRANDS, ...BRANDS].map((brand, idx) => (
             <div
               key={`${brand.name}-${idx}`}
@@ -42,7 +65,7 @@ export function BrandMarquee() {
               <img
                 src={brand.src}
                 alt={brand.name}
-                className="h-9 sm:h-11 w-auto max-w-[130px] object-contain opacity-85 hover:opacity-100 transition-opacity duration-200 select-none"
+                className="h-9 sm:h-11 w-auto max-w-[130px] object-contain opacity-85 transition-opacity duration-150 hover:opacity-100 select-none"
                 loading="lazy"
               />
             </div>

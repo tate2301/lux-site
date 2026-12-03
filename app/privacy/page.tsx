@@ -106,8 +106,8 @@ export default function PrivacyPage() {
         <h3>C. Payment Information</h3>
         <p>
           Payments are processed securely through licensed third-party payment
-          gateways (including EcoCash, InnBucks, local Zimbabwean banking
-          switches, and international card processors). Lux Liquor{" "}
+          gateways (including EcoCash and Visa/Mastercard card processors), as
+          well as cash at the gate where selected. Lux Liquor{" "}
           <strong>does not</strong> store your full payment card numbers, PINs,
           or banking passwords on our servers. We receive only transaction
           tokens, payment status, and transaction reference numbers.

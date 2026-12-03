@@ -222,18 +222,22 @@ const DESKTOP_SCATTER: ScatterItem[] = [
 
 export function TypographicManifesto() {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const [inView, setInView] = useState(false);
+  const [entered, setEntered] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const node = sectionRef.current;
     if (!node) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setInView(true);
+        const latest = entries[entries.length - 1];
+        if (!latest) return;
+        setVisible(latest.isIntersecting);
+        if (latest.isIntersecting) {
+          setEntered(true);
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.12, rootMargin: "120px 0px" }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -242,7 +246,8 @@ export function TypographicManifesto() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-28 sm:py-44 bg-white text-black border-y border-neutral-200 overflow-hidden"
+      data-paused={!visible}
+      className="lux-scatter-stage relative py-28 sm:py-44 bg-white text-[#141414] border-y border-neutral-200 overflow-hidden"
     >
       {/* DESKTOP RANDOM SCATTERED COLLAGE (3D things + borderless raw logos + bar/drunk emojis) */}
       <div
@@ -253,8 +258,8 @@ export function TypographicManifesto() {
           <div
             key={item.id}
             style={{ transitionDelay: `${idx * 45}ms` }}
-            className={`absolute ${item.posClass} transition-all duration-1000 ease-out ${
-              inView
+            className={`absolute ${item.posClass} transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.25,0.8,0.25,1)] ${
+              entered
                 ? "translate-x-0 translate-y-0 scale-100 opacity-100"
                 : item.fromOffset
             }`}
@@ -336,15 +341,15 @@ export function TypographicManifesto() {
       {/* CENTER EDITORIAL MANIFESTO COPY */}
       <div className="relative z-10 mx-auto max-w-xl xl:max-w-2xl px-6 sm:px-8 space-y-10 sm:space-y-12 text-left sm:text-center">
         <p className="text-2xl sm:text-4xl lg:text-[38px] font-medium tracking-tight text-neutral-400 leading-[1.25]">
-          A good evening should stay about the people around you—keeping the braai going and the conversation flowing.
+          When friends are over and the braai is lit, you want to stay in the yard with everyone.
         </p>
 
-        <p className="text-2xl sm:text-4xl lg:text-[40px] font-bold tracking-tight text-black leading-[1.22]">
-          We built Lux Liquor so chilled drinks reach your gate in minutes, tracked live on your phone.
+        <p className="text-2xl sm:text-4xl lg:text-[40px] font-semibold tracking-tight text-[#141414] leading-[1.22]">
+          We built Lux Liquor to bring cold bottles from local shelves straight to your gate. You can watch your delivery partner on the map the whole way.
         </p>
 
         <p className="text-2xl sm:text-4xl lg:text-[38px] font-medium tracking-tight text-neutral-700 leading-[1.25]">
-          Choose your bottles, pay your way, and stay right where the night is.
+          Pick what you&apos;re drinking and we&apos;ll meet you at the gate.
         </p>
       </div>
 

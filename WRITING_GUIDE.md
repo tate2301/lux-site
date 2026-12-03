@@ -5,15 +5,15 @@ This guide captures the editorial standards, terminology rules, and visual-copy 
 ## 1. Core Editorial Philosophy
 
 1. **Speak to the person's life, never shout features.**
-   Write about what Lux Liquor gives the reader—staying with guests while drinks arrive chilled at the gate, or choosing trips with clear delivery fees—rather than announcing app mechanics in isolation.
+   Write about what Lux Liquor gives the reader, such as staying in the yard with guests while drinks arrive chilled at the gate, or choosing trips with upfront delivery fees, rather than announcing app mechanics in isolation.
 2. **Affirmative framing only.**
    Focus strictly on our best strengths. Never write contrast/negation hooks ("this, not that", "no more bottle runs", "without leaving home", "unlike other apps", "stop waiting"). State what we do positively and let its value stand on its own.
 3. **100% grounded in product and operational truth.**
    Never invent features, payment rails, payout days, or coverage claims that diverge from the live apps and rollout:
    - If a screenshot is shown beside a paragraph, the paragraph **must** describe what is visibly on that exact screen.
-   - Never write "pay in the app with EcoCash"—EcoCash prompts on the user's phone (never PIN entry inside the app). Write **"Pay with EcoCash"**.
-4. **Plain, immediate English.**
-   Every sentence must be understood on the first read. Use concrete, everyday words (*gate, chilled, delivery fee, swipe, cash*) and short two-beat sentences. Zero AI clichés (*"seamless"*, *"frictionless"*, *"ecosystem"*, *"terminal"*, *"elevate"*, *"unmatched"*).
+   - Never write "pay in the app with EcoCash". EcoCash prompts on the user's phone (never PIN entry inside the app). Write **"Pay with EcoCash"**.
+4. **Plain, un-mannered English (Sepia calibrated).**
+   Every sentence must be understood on the first read. Use concrete, everyday words (*yard, braai, gate, chilled, delivery fee, swipe, cash*), natural contractions (*we'll, you're, it's*), and uneven human sentence rhythm. Avoid reflex em-dash chains, rule-of-three slogans, and AI/ad clichés (*"effortless"*, *"seamless"*, *"at a glance"*, *"in real time"*, *"in seconds"*, *"elevate"*).
 
 ## 2. Mandatory Terminology & Brand Rules
 
@@ -33,13 +33,13 @@ This guide captures the editorial standards, terminology rules, and visual-copy 
 ## 3. Sentence & Heading Mechanics
 
 - **No eyebrow clutter**: Let headlines lead cleanly without repetitive uppercase eyebrow labels above every `<h2>`. Reserve `LUX LIQUOR • HARARE & BEYOND` strictly as the signature brand mark in the hero and footer.
-- **Headline length**: 4 to 8 words, bold, sentence case, ending in a period when it states a complete thought (*"Deliver with Lux and get paid."* / *"Stay with your guests. We'll bring the drinks."*).
-- **Supporting copy**: 1 to 2 crisp sentences (max ~22 words). Pair a concrete action with a tangible benefit.
-- **Typography**: **Outfit** across the entire site (`400`–`700`). Never use monospace fonts (`font-mono`).
+- **Headline length**: 4 to 8 words, `font-semibold` (`600`), sentence case, ending in a period when it states a complete thought (*"Deliver with Lux and get paid."* / *"Stay with your guests. We'll bring the drinks."*).
+- **Supporting copy**: 1 to 2 plain sentences. Pair a concrete action with a tangible benefit, varying sentence length naturally.
+- **Typography**: **Outfit** across the entire site (`400`–`600`), with `tabular-nums` on step numbers, hours, and codes. Never use monospace fonts (`font-mono`).
 
 ## 4. Layout & Copy Coherence Rules
 
 1. **One audience per page**: `/` is strictly for Customers (only customer iOS TestFlight + Google Play links). `/download` explains TestFlight + Google Play installation. `/partners` is strictly for Lux Partners using a bike or vehicle.
 2. **1:1 Visual-Copy Pairing**: Every interactive row in an app walkthrough must match the exact screenshot displayed beside it.
-3. **Varied Section Pacing**: Alternate dark and light bands, tactile 3D objects (`thiings.co`), hairline lists with Phosphor Duotone icons, and spacious pure-typography sections—avoiding repetitive grids of identical boxed cards.
-4. **Color Discipline**: Black (`#000000`), White (`#FFFFFF`), and Makro Yellow (`#FFDD00`) fill with dark ink (`#231E1E`) foregrounds.
+3. **Varied Section Pacing**: Alternate dark ink (`#101010` / `#161616`) and light (`#FFFFFF` / `#FAFAFA`) bands, tactile 3D objects (`thiings.co`), hairline lists with Phosphor Duotone icons, and spacious pure-typography sections with animated alcohol & brand scatter.
+4. **Color Discipline**: Dark Ink (`#101010`), White (`#FFFFFF`), and Makro Yellow (`#FFDD00`) fill with dark ink (`#231E1E`) foregrounds.

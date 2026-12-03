@@ -168,10 +168,8 @@ export default function TermsPage() {
             courier tips. All fees are displayed before you confirm payment.
           </li>
           <li>
-            <strong>Supported Payment Methods:</strong> We accept approved
-            digital payment channels in Zimbabwe, including EcoCash, InnBucks,
-            Zipit/local bank transfers, Visa/Mastercard, and select
-            Cash-on-Delivery options.
+            <strong>Supported Payment Methods:</strong> We accept EcoCash,
+            Visa/Mastercard card swipe, and cash at the gate.
           </li>
           <li>
             <strong>Order Acceptance:</strong> An order is only confirmed when
@@ -214,7 +212,7 @@ export default function TermsPage() {
           <li>Procuring alcohol for persons under the age of 18;</li>
           <li>
             Abusing, threatening, harassing, or endangering Delivery Partners or
-            customer support staff;
+            customer support personnel;
           </li>
           <li>
             Ordering deliveries to public schools, healthcare institutions, or

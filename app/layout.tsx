@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ShopBagProvider } from "@/components/ShopBagProvider";
+import { BuyInAppModal } from "@/components/BuyInAppModal";
+import { BottleQuickPreviewModal } from "@/components/BottleQuickPreviewModal";
+import { FloatingBagBar } from "@/components/FloatingBagBar";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -17,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | Lux Liquor",
   },
   description:
-    "Chilled beer, spirits, wine, and mixers delivered straight to your gate—starting in Ruwa, with more areas in and around Harare going live soon. Available on Google Play and iOS TestFlight.",
+    "Chilled beer, spirits, wine, and mixers delivered to your gate. Live first in Ruwa, with more areas in and around Harare coming soon on Google Play and Apple TestFlight.",
   keywords: [
     "Lux Liquor",
     "liquor delivery Ruwa",
@@ -45,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Lux Liquor • Harare & Beyond",
     description:
-      "Chilled beer, spirits, wine, and mixers delivered straight to your gate—starting in Ruwa and expanding across Harare & Beyond.",
+      "Chilled beer, spirits, wine, and mixers delivered to your gate. Live in Ruwa first, with more areas across Harare & Beyond coming soon.",
     url: "https://luxliquor.co.zw",
     siteName: "Lux Liquor",
     images: [
@@ -63,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Lux Liquor • Harare & Beyond",
     description:
-      "Chilled drinks delivered straight to your gate—now live in Ruwa, expanding across Harare & Beyond.",
+      "Chilled drinks delivered to your gate. Live in Ruwa now, with more areas across Harare & Beyond coming soon.",
     images: ["/brand/shop-feature.png"],
   },
 };
@@ -75,10 +79,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={outfit.variable}>
-      <body className="bg-black text-white font-sans antialiased selection:bg-white selection:text-black">
-        <Navbar />
-        <main className="min-h-screen">{children}</main>
-        <Footer />
+      <body className="bg-[#101010] text-white font-sans antialiased selection:bg-makro-yellow selection:text-makro-ink">
+        <ShopBagProvider>
+          <Navbar />
+          <main className="min-h-screen">{children}</main>
+          <Footer />
+          <FloatingBagBar />
+          <BottleQuickPreviewModal />
+          <BuyInAppModal />
+        </ShopBagProvider>
       </body>
     </html>
   );
