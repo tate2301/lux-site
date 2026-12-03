@@ -341,11 +341,11 @@ export function TypographicManifesto() {
       {/* CENTER EDITORIAL MANIFESTO COPY */}
       <div className="relative z-10 mx-auto max-w-xl xl:max-w-2xl px-6 sm:px-8 space-y-10 sm:space-y-12 text-left sm:text-center">
         <p className="text-2xl sm:text-4xl lg:text-[38px] font-medium tracking-tight text-neutral-400 leading-[1.25]">
-          When friends are over and the braai is lit, you want to stay in the yard with everyone.
+          When friends are over and the braai is lit, you want to enjoy the moment with everyone.
         </p>
 
         <p className="text-2xl sm:text-4xl lg:text-[40px] font-semibold tracking-tight text-[#141414] leading-[1.22]">
-          We built Lux Liquor to bring cold bottles from local shelves straight to your gate. You can watch your delivery partner on the map the whole way.
+          Lux Liquor brings you cold ones straight to your gate. You can watch your delivery on the map the whole way.
         </p>
 
         <p className="text-2xl sm:text-4xl lg:text-[38px] font-medium tracking-tight text-neutral-700 leading-[1.25]">
