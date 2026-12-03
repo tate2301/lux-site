@@ -2,10 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  type PublicPricingConfig,
-  money,
-} from "@/lib/catalog-types";
+import { type PublicPricingConfig, money } from "@/lib/catalog-types";
 import {
   computeLiveDeliveryQuote,
   HARARE_SUBURB_PRESETS,
@@ -16,15 +13,13 @@ import { useShopBag } from "./ShopBagProvider";
 import {
   ArrowsClockwise,
   BeerBottle,
-  Calculator,
-  CheckCircle,
   Clock,
   Crosshair,
   MagnifyingGlass,
   MapPin,
   Moped,
   QrCode,
-  ShoppingBag,
+  ShoppingCart,
   WarningCircle,
   X,
 } from "./Icons";
@@ -52,7 +47,7 @@ export function DeliveryFeeCalculatorClient({
   initialPricing,
   initialSubtotal,
 }: DeliveryFeeCalculatorClientProps) {
-  const { lines, subtotal: bagSubtotal, itemCount, openBuyModal } = useShopBag();
+  const { lines, subtotal: cartTotal, itemCount, openBuyModal } = useShopBag();
 
   const defaultPreset = HARARE_SUBURB_PRESETS[1] ?? HARARE_SUBURB_PRESETS[0]!;
   const [pricing, setPricing] = useState<PublicPricingConfig>(initialPricing);
@@ -70,50 +65,44 @@ export function DeliveryFeeCalculatorClient({
     presetId: defaultPreset.id,
   });
 
-  const [basketAmount, setBasketAmount] = useState<number>(
+  const [orderAmount, setOrderAmount] = useState<number>(
     initialSubtotal && initialSubtotal > 0 ? initialSubtotal : 25
   );
-  const [userEditedBasket, setUserEditedBasket] = useState<boolean>(
+  const [userEditedAmount, setUserEditedAmount] = useState<boolean>(
     Boolean(initialSubtotal && initialSubtotal > 0)
   );
-  const [usingBagItems, setUsingBagItems] = useState<boolean>(false);
+  const [usingCartItems, setUsingCartItems] = useState<boolean>(false);
 
-  // Sync with web bag subtotal unless user explicitly typed a custom basket amount
   useEffect(() => {
-    if (!userEditedBasket && bagSubtotal > 0) {
-      setBasketAmount(bagSubtotal);
-      setUsingBagItems(true);
+    if (!userEditedAmount && cartTotal > 0) {
+      setOrderAmount(cartTotal);
+      setUsingCartItems(true);
     }
-  }, [bagSubtotal, userEditedBasket]);
+  }, [cartTotal, userEditedAmount]);
 
   const [serverQuote, setServerQuote] = useState<DeliveryQuoteBreakdown | null>(
     null
   );
   const [quotingServer, setQuotingServer] = useState<boolean>(false);
-  const [quoteSource, setQuoteSource] = useState<string>("supabase_pricing_table");
-  const [showMathDetails, setShowMathDetails] = useState<boolean>(false);
   const quoteSeqRef = useRef(0);
 
-  // Instant optimistic calculation using the exact same formula + live Supabase pricing row,
-  // immediately confirmed/overridden by Supabase's own `calculate_delivery_quote_fee` RPC!
   const localQuote = useMemo(
     () =>
       computeLiveDeliveryQuote(
         pricing,
         selectedPlace.lat,
         selectedPlace.lng,
-        basketAmount
+        orderAmount
       ),
-    [pricing, selectedPlace.lat, selectedPlace.lng, basketAmount]
+    [pricing, selectedPlace.lat, selectedPlace.lng, orderAmount]
   );
 
-  // Live call to `/api/delivery-quote` -> Supabase `rpc/calculate_delivery_quote_fee` + `pricing` row
   useEffect(() => {
     const seq = ++quoteSeqRef.current;
     setQuotingServer(true);
 
     const payloadItems =
-      usingBagItems && lines.length > 0
+      usingCartItems && lines.length > 0
         ? lines.map((l) => ({ product_id: l.id, quantity: l.quantity }))
         : undefined;
 
@@ -126,7 +115,7 @@ export function DeliveryFeeCalculatorClient({
           body: JSON.stringify({
             lat: selectedPlace.lat,
             lng: selectedPlace.lng,
-            subtotal: basketAmount,
+            subtotal: orderAmount,
             items: payloadItems,
           }),
         });
@@ -135,17 +124,15 @@ export function DeliveryFeeCalculatorClient({
             quote: DeliveryQuoteBreakdown;
             pricing: PublicPricingConfig;
             resolvedSubtotal?: number;
-            source?: string;
           };
           setPricing(data.pricing);
           setServerQuote(data.quote);
-          if (data.source) setQuoteSource(data.source);
           if (
-            usingBagItems &&
+            usingCartItems &&
             typeof data.resolvedSubtotal === "number" &&
-            Math.abs(data.resolvedSubtotal - basketAmount) >= 0.01
+            Math.abs(data.resolvedSubtotal - orderAmount) >= 0.01
           ) {
-            setBasketAmount(data.resolvedSubtotal);
+            setOrderAmount(data.resolvedSubtotal);
           }
         }
       } catch {
@@ -162,7 +149,7 @@ export function DeliveryFeeCalculatorClient({
     return () => {
       window.clearTimeout(timer);
     };
-  }, [selectedPlace.lat, selectedPlace.lng, basketAmount, usingBagItems, lines]);
+  }, [selectedPlace.lat, selectedPlace.lng, orderAmount, usingCartItems, lines]);
 
   const quote = serverQuote ?? localQuote;
 
@@ -173,7 +160,6 @@ export function DeliveryFeeCalculatorClient({
   const [locationError, setLocationError] = useState<string | null>(null);
   const sessionTokenRef = useRef<string>(makeSessionToken());
 
-  // Debounced Zimbabwe place search
   useEffect(() => {
     const q = searchInput.trim();
     if (q.length < 2) {
@@ -251,10 +237,10 @@ export function DeliveryFeeCalculatorClient({
           }
         }
         setLocationError(
-          "Couldn't pinpoint that street automatically. Try picking the closest suburb below."
+          "Couldn't find that exact street. Pick the closest area below."
         );
       } catch {
-        setLocationError("Check your connection or pick a suburb below.");
+        setLocationError("Check your connection or pick an area below.");
       } finally {
         setSearching(false);
       }
@@ -305,11 +291,11 @@ export function DeliveryFeeCalculatorClient({
             }
           }
         } catch {
-          /* fall back to raw coords */
+          /* fall back to coords */
         }
         setSelectedPlace({
           name: "Your current location",
-          detail: `${lat.toFixed(4)}, ${lng.toFixed(4)}`,
+          detail: "Pinned on map",
           lat,
           lng,
         });
@@ -318,7 +304,7 @@ export function DeliveryFeeCalculatorClient({
       () => {
         setLocating(false);
         setLocationError(
-          "Location permission was declined. Type your street or choose a suburb below."
+          "Location access was declined. Type your street or select an area below."
         );
       },
       { enableHighAccuracy: true, timeout: 10000 }
@@ -334,58 +320,28 @@ export function DeliveryFeeCalculatorClient({
     return Object.entries(groups);
   }, []);
 
-  const referenceRows = useMemo(() => {
-    return HARARE_SUBURB_PRESETS.map((preset) => ({
-      preset,
-      q: computeLiveDeliveryQuote(
-        pricing,
-        preset.lat,
-        preset.lng,
-        basketAmount,
-        quote.packDiscount
-      ),
-    }));
-  }, [pricing, basketAmount, quote.packDiscount]);
-
-  const effectiveBottles = Math.max(0, basketAmount - quote.packDiscount);
+  const effectiveItems = Math.max(0, orderAmount - quote.packDiscount);
   const grandTotal =
     Math.round(
-      (effectiveBottles + (quote.deliverable ? quote.fee : 0)) * 100
+      (effectiveItems + (quote.deliverable ? quote.fee : 0)) * 100
     ) / 100;
 
   return (
     <div className="min-h-screen bg-neutral-50 text-[#141414] pb-28">
-      {/* Dark Hero Header */}
-      <section className="pt-24 sm:pt-28 pb-12 bg-[#101010] text-white border-b border-neutral-900">
+      {/* Dark Header */}
+      <section className="pt-24 sm:pt-28 pb-10 bg-[#101010] text-white border-b border-neutral-900">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1b1b1b] border border-neutral-800 text-xs font-medium text-makro-yellow mb-4 tabular-nums">
-                <Calculator size={14} weight="duotone" />
-                <span>
-                  {quoteSource === "supabase_rpc"
-                    ? "Priced live by Supabase RPC"
-                    : "Synced with Supabase pricing"}
-                </span>
-              </div>
-              <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
-                Check your delivery fee.
-              </h1>
-              <p className="mt-3 text-sm sm:text-base text-neutral-400 leading-relaxed">
-                Calculated with the exact same Supabase pricing variables and formula as the Lux Liquor app, measured from{" "}
-                <span className="text-neutral-200 font-medium">
-                  {pricing.shop_address || "PaMutangaz"}
-                </span>
-                .
-              </p>
-            </div>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+              Check your delivery fee
+            </h1>
 
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#181818] hover:bg-neutral-800 border border-neutral-800 text-xs sm:text-sm font-semibold text-white transition-colors duration-150 self-start lg:self-auto"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#181818] hover:bg-neutral-800 border border-neutral-800 text-xs sm:text-sm font-semibold text-white transition-colors duration-150 self-start sm:self-auto"
             >
               <BeerBottle size={18} weight="duotone" className="text-makro-yellow" />
-              <span>Browse live shelf &amp; prices</span>
+              <span>Shop drinks</span>
             </Link>
           </div>
         </div>
@@ -394,19 +350,14 @@ export function DeliveryFeeCalculatorClient({
       {/* Main Calculator Grid */}
       <div className="mx-auto max-w-7xl px-5 sm:px-8 pt-8 sm:pt-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Address Search, GPS, Suburb Chips & Basket Amount */}
+          {/* Left Column: Location & Order Total */}
           <div className="lg:col-span-7 space-y-6">
-            {/* Step 1: Where are we delivering? */}
+            {/* 1. Location */}
             <div className="rounded-3xl bg-white border border-neutral-200 p-6 sm:p-8 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[#141414]">
-                    1. Your gate or suburb
-                  </h2>
-                  <p className="text-xs sm:text-sm text-neutral-500 mt-0.5">
-                    Search any street or landmark in Ruwa, Harare &amp; Chitungwiza
-                  </p>
-                </div>
+                <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[#141414]">
+                  Your delivery location
+                </h2>
 
                 <button
                   type="button"
@@ -423,7 +374,7 @@ export function DeliveryFeeCalculatorClient({
                 </button>
               </div>
 
-              {/* Search Box with Dropdown */}
+              {/* Search Input */}
               <div className="relative">
                 <MagnifyingGlass
                   size={19}
@@ -434,7 +385,7 @@ export function DeliveryFeeCalculatorClient({
                   type="text"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
-                  placeholder="Type street, landmark, or suburb (e.g. 14 Nyanga Rd, Kamfinsa, Ruwa)…"
+                  placeholder="Enter your street, landmark, or area (e.g. Ruwa, Kamfinsa, Borrowdale)…"
                   aria-label="Search delivery address"
                   className="w-full h-12 pl-11 pr-10 rounded-2xl bg-neutral-50 border border-neutral-300 focus:border-[#141414] focus:bg-white text-sm sm:text-base text-[#141414] placeholder:text-neutral-400 focus:outline-none transition-colors duration-150"
                 />
@@ -456,7 +407,7 @@ export function DeliveryFeeCalculatorClient({
                   <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 rounded-2xl bg-white border border-neutral-200 shadow-xl overflow-hidden divide-y divide-neutral-100">
                     {searching && suggestions.length === 0 && (
                       <div className="px-4 py-3 text-xs text-neutral-500">
-                        Searching Zimbabwe addresses…
+                        Searching addresses…
                       </div>
                     )}
                     {suggestions.map((item) => (
@@ -494,8 +445,8 @@ export function DeliveryFeeCalculatorClient({
                 </div>
               )}
 
-              {/* Quick Suburb Chips */}
-              <div className="space-y-4 pt-2">
+              {/* Quick Area Pills */}
+              <div className="space-y-4 pt-1">
                 {suburbZoneGroups.map(([zoneName, presets]) => (
                   <div key={zoneName}>
                     <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-2">
@@ -509,7 +460,7 @@ export function DeliveryFeeCalculatorClient({
                             key={preset.id}
                             type="button"
                             onClick={() => handleSelectPreset(preset)}
-                            className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors duration-150 ${
+                            className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors duration-150 ${
                               active
                                 ? "bg-[#141414] text-white border-[#141414]"
                                 : "bg-neutral-50 hover:bg-neutral-100 text-neutral-700 border-neutral-200"
@@ -525,63 +476,48 @@ export function DeliveryFeeCalculatorClient({
               </div>
             </div>
 
-            {/* Step 2: Basket Subtotal (drives basket_margin, shortfall, and margin_funding in Supabase) */}
+            {/* 2. Order Total */}
             <div className="rounded-3xl bg-white border border-neutral-200 p-6 sm:p-8 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[#141414]">
-                    2. Bottle subtotal
-                  </h2>
-                  <p className="text-xs sm:text-sm text-neutral-500 mt-0.5 tabular-nums">
-                    {pricing.free_delivery_over != null && pricing.free_delivery_over > 0
-                      ? `Free delivery over ${money(pricing.free_delivery_over)}, or up to ${money(
-                          pricing.max_shared_discount || 0.5
-                        )} basket-margin reduction.`
-                      : `Basket margin (${Math.round(
-                          (pricing.default_product_margin_rate ?? 0.2) * 100
-                        )}%) covers shop reserve (${money(
-                          pricing.shop_reserve
-                        )}) and funds up to ${money(
-                          pricing.max_shared_discount || 0.5
-                        )} off delivery.`}
-                  </p>
-                </div>
+                <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[#141414]">
+                  Your order total
+                </h2>
 
-                {bagSubtotal > 0 && (
+                {cartTotal > 0 && (
                   <button
                     type="button"
                     onClick={() => {
-                      setBasketAmount(bagSubtotal);
-                      setUserEditedBasket(false);
-                      setUsingBagItems(true);
+                      setOrderAmount(cartTotal);
+                      setUserEditedAmount(false);
+                      setUsingCartItems(true);
                     }}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold tabular-nums transition-colors ${
-                      usingBagItems
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold tabular-nums transition-colors ${
+                      usingCartItems
                         ? "bg-[#141414] text-white"
-                        : "bg-makro-yellow/30 hover:bg-makro-yellow/50 text-[#141414]"
+                        : "bg-makro-yellow text-makro-ink hover:bg-makro-yellowHover"
                     }`}
                   >
-                    <ShoppingBag size={14} weight="duotone" />
+                    <ShoppingCart size={14} weight="duotone" />
                     <span>
-                      My bag ({itemCount} &bull; {money(bagSubtotal)})
+                      Use my cart ({itemCount} &bull; {money(cartTotal)})
                     </span>
                   </button>
                 )}
               </div>
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                {[8, 15, 25, 45, 80].map((amt) => {
-                  const active = !usingBagItems && Math.abs(basketAmount - amt) < 0.01;
+                {[10, 20, 35, 50, 80].map((amt) => {
+                  const active = !usingCartItems && Math.abs(orderAmount - amt) < 0.01;
                   return (
                     <button
                       key={amt}
                       type="button"
                       onClick={() => {
-                        setBasketAmount(amt);
-                        setUserEditedBasket(true);
-                        setUsingBagItems(false);
+                        setOrderAmount(amt);
+                        setUserEditedAmount(true);
+                        setUsingCartItems(false);
                       }}
-                      className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border tabular-nums transition-colors duration-150 ${
+                      className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border tabular-nums transition-colors duration-150 ${
                         active
                           ? "bg-[#141414] text-white border-[#141414]"
                           : "bg-neutral-50 hover:bg-neutral-100 text-neutral-700 border-neutral-200"
@@ -601,21 +537,21 @@ export function DeliveryFeeCalculatorClient({
                     min={0}
                     max={2000}
                     step="0.5"
-                    value={basketAmount}
+                    value={orderAmount}
                     onChange={(e) => {
-                      setBasketAmount(Math.max(0, Number(e.target.value) || 0));
-                      setUserEditedBasket(true);
-                      setUsingBagItems(false);
+                      setOrderAmount(Math.max(0, Number(e.target.value) || 0));
+                      setUserEditedAmount(true);
+                      setUsingCartItems(false);
                     }}
-                    aria-label="Custom bottle subtotal in USD"
-                    className="w-28 h-10 pl-7 pr-3 rounded-xl bg-neutral-50 border border-neutral-300 focus:border-[#141414] text-sm font-semibold tabular-nums text-[#141414] focus:outline-none"
+                    aria-label="Order total in USD"
+                    className="w-32 h-10 pl-7 pr-3 rounded-full bg-neutral-50 border border-neutral-300 focus:border-[#141414] text-sm font-semibold tabular-nums text-[#141414] focus:outline-none"
                   />
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Live Supabase Quote Breakdown */}
+          {/* Right Column: Clean Fee & Total Summary */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <div className="rounded-3xl bg-[#141414] text-white border border-neutral-800 p-6 sm:p-8 shadow-xl space-y-6">
               <div className="flex items-start justify-between gap-4 pb-5 border-b border-neutral-800">
@@ -643,160 +579,52 @@ export function DeliveryFeeCalculatorClient({
 
               {quote.deliverable ? (
                 <>
-                  {/* Main Fee Figure */}
-                  <div className="flex items-baseline justify-between gap-4">
+                  {/* Delivery Fee */}
+                  <div className="flex items-end justify-between gap-4">
                     <div>
                       <div className="text-xs text-neutral-400">
                         Delivery fee
                       </div>
                       <div className="text-4xl sm:text-5xl font-semibold tracking-tight text-makro-yellow tabular-nums mt-1">
-                        {quote.fee === 0 ? "FREE" : money(quote.fee)}
+                        {money(quote.fee)}
                       </div>
                     </div>
 
-                    <div className="text-right tabular-nums">
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-800 text-xs font-medium text-neutral-200">
-                        <MapPin size={13} weight="duotone" className="text-makro-yellow" />
-                        <span>{quote.distanceKm.toFixed(2)} km</span>
-                      </div>
-                      <div className="text-xs text-neutral-400 mt-2 flex items-center justify-end gap-1">
-                        <Clock size={13} weight="duotone" />
-                        <span>Est. ~{quote.estimatedMinutes} mins</span>
-                      </div>
+                    <div className="text-right tabular-nums text-xs text-neutral-400 flex items-center gap-1.5 pb-1">
+                      <Clock size={14} weight="duotone" className="text-makro-yellow" />
+                      <span>~{quote.estimatedMinutes} mins</span>
                     </div>
                   </div>
 
-                  {/* Free radius / Free threshold / Margin discount callout */}
-                  {quote.freeWaiver &&
-                    quote.freeWaiverReason === "within_free_radius" && (
-                      <div className="rounded-2xl bg-emerald-950/60 border border-emerald-800/60 px-4 py-3 text-xs text-emerald-200 flex items-center gap-2.5 tabular-nums">
-                        <CheckCircle
-                          size={18}
-                          weight="duotone"
-                          className="text-emerald-400 flex-shrink-0"
-                        />
-                        <span>
-                          Inside our{" "}
-                          <strong>{quote.freeDeliveryRadiusKm} km</strong> free-delivery
-                          radius around {pricing.shop_address}.
-                        </span>
-                      </div>
-                    )}
-
-                  {quote.freeWaiver &&
-                    quote.freeWaiverReason === "basket_threshold" &&
-                    quote.freeDeliveryOver != null && (
-                      <div className="rounded-2xl bg-emerald-950/60 border border-emerald-800/60 px-4 py-3 text-xs text-emerald-200 flex items-center gap-2.5 tabular-nums">
-                        <CheckCircle
-                          size={18}
-                          weight="duotone"
-                          className="text-emerald-400 flex-shrink-0"
-                        />
-                        <span>
-                          Free delivery unlocked on baskets of{" "}
-                          <strong>{money(quote.freeDeliveryOver)}</strong> or more.
-                        </span>
-                      </div>
-                    )}
-
-                  {!quote.freeWaiver && quote.marginDiscount > 0 && (
-                    <div className="rounded-2xl bg-neutral-900 border border-neutral-800 px-4 py-3 text-xs text-neutral-300 flex items-center justify-between gap-2 tabular-nums">
-                      <span>Basket margin discount applied</span>
-                      <span className="font-semibold text-emerald-400">
-                        &minus;{money(quote.marginDiscount)}
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Full Order Estimate */}
+                  {/* Order Summary */}
                   <div className="space-y-2.5 pt-4 border-t border-neutral-800 text-sm tabular-nums">
                     <div className="flex items-center justify-between text-neutral-400">
-                      <span>Bottle subtotal</span>
-                      <span className="text-neutral-200">{money(basketAmount)}</span>
+                      <span>Order total</span>
+                      <span className="text-neutral-200">{money(orderAmount)}</span>
                     </div>
                     {quote.packDiscount > 0 && (
                       <div className="flex items-center justify-between text-emerald-400">
-                        <span>Pack saving</span>
+                        <span>Bundle saving</span>
                         <span>&minus;{money(quote.packDiscount)}</span>
                       </div>
                     )}
                     <div className="flex items-center justify-between text-neutral-400">
-                      <span>Delivery fee ({quote.distanceKm.toFixed(1)} km)</span>
-                      <span className="text-neutral-200">
-                        {quote.fee === 0 ? "$0.00" : money(quote.fee)}
-                      </span>
+                      <span>Delivery fee</span>
+                      <span className="text-neutral-200">{money(quote.fee)}</span>
                     </div>
                     <div className="pt-2.5 border-t border-neutral-800 flex items-center justify-between font-semibold text-base text-white">
-                      <span>Estimated gate total</span>
+                      <span>Total with delivery</span>
                       <span className="text-lg">{money(grandTotal)}</span>
                     </div>
                   </div>
 
-                  {/* Transparent Supabase Calculation Breakdown Toggle */}
+                  {/* Order CTA */}
                   <div className="pt-1">
-                    <button
-                      type="button"
-                      onClick={() => setShowMathDetails((v) => !v)}
-                      className="text-xs text-neutral-400 hover:text-neutral-200 underline underline-offset-4 transition-colors"
-                    >
-                      {showMathDetails
-                        ? "Hide Supabase calculation breakdown"
-                        : "Show how this fee is calculated"}
-                    </button>
-
-                    {showMathDetails && (
-                      <div className="mt-3 rounded-2xl bg-[#1b1b1b] border border-neutral-800 p-4 space-y-1.5 text-xs text-neutral-400 tabular-nums">
-                        <div className="flex justify-between">
-                          <span>Tariff mode (`pricing_mode`)</span>
-                          <span className="text-neutral-200 capitalize">
-                            {pricing.pricing_mode}
-                          </span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>
-                            Distance (`road_factor` &times;{pricing.road_factor})
-                          </span>
-                          <span className="text-neutral-200">
-                            {quote.distanceMetres.toLocaleString()} m ({quote.distanceKm.toFixed(2)} km)
-                          </span>
-                        </div>
-                        {!quote.freeWaiver && (
-                          <>
-                            <div className="flex justify-between">
-                              <span>Distance tariff</span>
-                              <span className="text-neutral-200">
-                                {money(quote.baseTariff)}
-                              </span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span>Protected fee (trip cost + buffer + shortfall)</span>
-                              <span className="text-neutral-200">
-                                {money(quote.protectedFee)}
-                              </span>
-                            </div>
-                            <div className="flex justify-between">
-                              <span>Margin discount (`discount_share`)</span>
-                              <span className="text-emerald-400">
-                                &minus;{money(quote.marginDiscount)}
-                              </span>
-                            </div>
-                            <div className="flex justify-between pt-1 border-t border-neutral-800 text-neutral-200 font-medium">
-                              <span>Rounded up to {money(pricing.rounding)}</span>
-                              <span>{money(quote.fee)}</span>
-                            </div>
-                          </>
-                        )}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* CTA Buttons */}
-                  <div className="space-y-3 pt-1">
                     <button
                       type="button"
                       onClick={() =>
                         openBuyModal({
-                          title: `Order to ${selectedPlace.name} in the Lux Liquor app`,
+                          title: "Order in the Lux Liquor app",
                         })
                       }
                       className="w-full min-h-[48px] px-6 rounded-full bg-makro-yellow hover:bg-makro-yellowHover text-makro-ink text-sm font-semibold inline-flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 active:scale-[0.99]"
@@ -804,17 +632,13 @@ export function DeliveryFeeCalculatorClient({
                       <QrCode size={19} weight="duotone" />
                       <span>Order in the Lux Liquor app</span>
                     </button>
-
-                    <p className="text-[11px] text-neutral-500 text-center leading-relaxed">
-                      Quotes in the app lock in for 5 minutes at checkout (`order_quotes`). Pay with EcoCash, swipe, or cash.
-                    </p>
                   </div>
                 </>
               ) : (
                 <div className="rounded-2xl bg-neutral-900 border border-neutral-800 p-5 space-y-3">
                   <div className="text-sm font-semibold text-amber-300 flex items-center gap-2">
                     <WarningCircle size={18} weight="duotone" />
-                    <span>Delivery unavailable for this pin</span>
+                    <span>Outside delivery area</span>
                   </div>
                   <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed tabular-nums">
                     {quote.refusalReason}
@@ -824,78 +648,6 @@ export function DeliveryFeeCalculatorClient({
             </div>
           </div>
         </div>
-
-        {/* Suburb Reference Table */}
-        <section className="mt-16 rounded-3xl bg-white border border-neutral-200 p-6 sm:p-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-[#141414]">
-                Ruwa &amp; Greater Harare fee guide
-              </h2>
-              <p className="text-sm text-neutral-500 mt-1 tabular-nums">
-                Calculated from {pricing.shop_address} using live Supabase pricing for a{" "}
-                <strong>{money(basketAmount)}</strong> basket (tap any row to load exact RPC quote)
-              </p>
-            </div>
-            {pricing.free_metres > 0 && (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900 tabular-nums self-start sm:self-auto">
-                Free within {(pricing.free_metres / 1000).toFixed(1).replace(/\.0$/, "")} km of {pricing.shop_address}
-              </span>
-            )}
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-sm tabular-nums">
-              <thead>
-                <tr className="border-b border-neutral-200 text-xs uppercase tracking-wider text-neutral-400">
-                  <th className="py-3 pr-4 font-semibold">Area / Suburb</th>
-                  <th className="py-3 px-4 font-semibold">Corridor</th>
-                  <th className="py-3 px-4 font-semibold">Distance</th>
-                  <th className="py-3 px-4 font-semibold">Est. Time</th>
-                  <th className="py-3 pl-4 font-semibold text-right">
-                    Delivery Fee
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-neutral-100">
-                {referenceRows.map(({ preset, q }) => {
-                  const isSelected = selectedPlace.presetId === preset.id;
-                  return (
-                    <tr
-                      key={preset.id}
-                      onClick={() => handleSelectPreset(preset)}
-                      className={`cursor-pointer transition-colors duration-100 ${
-                        isSelected ? "bg-makro-yellow/15" : "hover:bg-neutral-50"
-                      }`}
-                    >
-                      <td className="py-3.5 pr-4 font-semibold text-[#141414]">
-                        {preset.name}
-                      </td>
-                      <td className="py-3.5 px-4 text-neutral-500 text-xs sm:text-sm">
-                        {preset.zone}
-                      </td>
-                      <td className="py-3.5 px-4 text-neutral-600">
-                        {q.distanceKm.toFixed(1)} km
-                      </td>
-                      <td className="py-3.5 px-4 text-neutral-600">
-                        ~{q.estimatedMinutes} mins
-                      </td>
-                      <td className="py-3.5 pl-4 text-right font-semibold">
-                        {!q.deliverable ? (
-                          <span className="text-neutral-400">Collection</span>
-                        ) : q.fee === 0 ? (
-                          <span className="text-emerald-700">FREE</span>
-                        ) : (
-                          <span className="text-[#141414]">{money(q.fee)}</span>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </section>
       </div>
     </div>
   );

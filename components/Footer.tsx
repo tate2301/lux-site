@@ -45,13 +45,13 @@ export function Footer() {
               href="/shop"
               className="text-xs text-neutral-300 font-medium hover:text-white transition-colors duration-150"
             >
-              Shop Catalog &amp; Prices
+              Shop &amp; Prices
             </Link>
             <Link
               href="/delivery-fee"
               className="text-xs text-neutral-400 hover:text-white transition-colors duration-150"
             >
-              Delivery Fee Calculator
+              Delivery Fee
             </Link>
             <Link
               href="/download"

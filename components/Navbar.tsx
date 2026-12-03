@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useShopBag } from "./ShopBagProvider";
-import { List, X, DeviceMobile, ShoppingBag } from "@/components/Icons";
+import { List, X, DeviceMobile, ShoppingCart } from "@/components/Icons";
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -35,7 +35,7 @@ export function Navbar() {
               href="/shop"
               className="text-white hover:text-makro-yellow transition-colors duration-150 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-makro-yellow"
             >
-              Shop Catalog
+              Shop
             </Link>
             <Link
               href="/delivery-fee"
@@ -69,13 +69,13 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() =>
-                  openBuyModal({ title: "Order your bag in the Lux Liquor app" })
+                  openBuyModal({ title: "Order your cart in the Lux Liquor app" })
                 }
-                aria-label={`View bag with ${itemCount} items`}
+                aria-label={`View cart with ${itemCount} items`}
                 className="inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-full bg-[#1a1a1a] hover:bg-neutral-800 border border-neutral-800 text-xs font-semibold text-white transition-colors duration-150 tabular-nums"
               >
-                <ShoppingBag size={17} weight="duotone" className="text-makro-yellow" />
-                <span>Bag ({itemCount})</span>
+                <ShoppingCart size={17} weight="duotone" className="text-makro-yellow" />
+                <span>Cart ({itemCount})</span>
               </button>
             )}
             <Link
@@ -87,18 +87,18 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile actions: bag + hamburger */}
+          {/* Mobile actions: cart + hamburger */}
           <div className="md:hidden flex items-center gap-2">
             {itemCount > 0 && (
               <button
                 type="button"
                 onClick={() =>
-                  openBuyModal({ title: "Order your bag in the Lux Liquor app" })
+                  openBuyModal({ title: "Order your cart in the Lux Liquor app" })
                 }
-                aria-label={`View bag (${itemCount})`}
+                aria-label={`View cart (${itemCount})`}
                 className="min-h-[40px] px-3 rounded-full bg-[#1a1a1a] border border-neutral-800 text-xs font-semibold text-white inline-flex items-center gap-1.5 tabular-nums"
               >
-                <ShoppingBag size={16} weight="duotone" className="text-makro-yellow" />
+                <ShoppingCart size={16} weight="duotone" className="text-makro-yellow" />
                 <span>{itemCount}</span>
               </button>
             )}
@@ -123,14 +123,14 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="text-white hover:text-makro-yellow min-h-[44px] flex items-center font-semibold"
               >
-                Shop Catalog &amp; Prices
+                Shop &amp; Prices
               </Link>
               <Link
                 href="/delivery-fee"
                 onClick={() => setMobileOpen(false)}
                 className="text-neutral-200 hover:text-white min-h-[44px] flex items-center"
               >
-                Delivery Fee Calculator
+                Delivery Fee
               </Link>
               <Link
                 href="/#how-it-works"

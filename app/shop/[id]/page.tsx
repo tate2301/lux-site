@@ -21,14 +21,14 @@ export async function generateMetadata({
 
   if (!bottle) {
     return {
-      title: "Bottle Not Found | Shop Catalog",
+      title: "Item Not Found | Shop",
     };
   }
 
   const statusText = bottle.out ? "Out of stock" : "In stock";
   return {
     title: `${bottle.name} (${bottle.size}) · ${money(bottle.price)}`,
-    description: `${bottle.name} ${bottle.size} — ${money(bottle.price)} (${statusText}) at Lux Liquor. Check live shelf stock, pairings, and order in the app.`,
+    description: `${bottle.name} ${bottle.size} — ${money(bottle.price)} (${statusText}) at Lux Liquor. Check prices and order in the app.`,
   };
 }
 
@@ -43,16 +43,16 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       <div className="min-h-[70vh] bg-neutral-50 text-[#141414] pt-32 pb-24 px-5 flex items-center justify-center">
         <div className="max-w-md w-full rounded-3xl bg-white border border-neutral-200 p-8 text-center shadow-sm">
           <h1 className="text-2xl font-semibold tracking-tight text-[#141414] mb-2">
-            Not on the shelf
+            Item not found
           </h1>
           <p className="text-sm text-neutral-600 mb-6">
-            We couldn&apos;t find that bottle in our current catalog. Browse all shelves to see what&apos;s in stock right now.
+            We couldn&apos;t find that item right now. Browse all drinks to see what&apos;s in stock.
           </p>
           <Link
             href="/shop"
             className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full bg-[#141414] text-white text-sm font-semibold hover:bg-neutral-800 transition-colors"
           >
-            Browse the shop
+            Browse all drinks
           </Link>
         </div>
       </div>

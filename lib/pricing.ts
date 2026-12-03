@@ -5,7 +5,7 @@ export const DEFAULT_PRICING_CONFIG: PublicPricingConfig = {
   shop_lng: 31.21355,
   shop_address: "PaMutangaz",
   road_factor: 1.0,
-  free_metres: 5000,
+  free_metres: 0,
   base_fee: 1.5,
   per_km: 0.5,
   min_fee: 1.5,
@@ -51,17 +51,16 @@ export const DEFAULT_PRICING_CONFIG: PublicPricingConfig = {
 export interface SuburbPreset {
   id: string;
   name: string;
-  zone: "Ruwa & East Corridor" | "Harare East & North" | "Central, West & South";
+  zone: "Ruwa & East" | "Harare East & North" | "Central, West & South";
   lat: number;
   lng: number;
-  note?: string;
 }
 
 export const HARARE_SUBURB_PRESETS: SuburbPreset[] = [
-  { id: "zimre-park", name: "Zimre Park", zone: "Ruwa & East Corridor", lat: -17.865564, lng: 31.210915, note: "Near PaMutangaz hub" },
-  { id: "ruwa", name: "Ruwa Town Centre", zone: "Ruwa & East Corridor", lat: -17.8897, lng: 31.2447, note: "Live launch zone" },
-  { id: "damofalls", name: "Damofalls", zone: "Ruwa & East Corridor", lat: -17.8648, lng: 31.2461, note: "Ruwa corridor" },
-  { id: "epworth-overspill", name: "Mabvuku / Turnoff", zone: "Ruwa & East Corridor", lat: -17.8414, lng: 31.1922 },
+  { id: "zimre-park", name: "Zimre Park", zone: "Ruwa & East", lat: -17.865564, lng: 31.210915 },
+  { id: "ruwa", name: "Ruwa Town Centre", zone: "Ruwa & East", lat: -17.8897, lng: 31.2447 },
+  { id: "damofalls", name: "Damofalls", zone: "Ruwa & East", lat: -17.8648, lng: 31.2461 },
+  { id: "epworth-overspill", name: "Mabvuku / Turnoff", zone: "Ruwa & East", lat: -17.8414, lng: 31.1922 },
   { id: "msasa", name: "Msasa", zone: "Harare East & North", lat: -17.8386, lng: 31.1169 },
   { id: "greendale", name: "Greendale (Kamfinsa)", zone: "Harare East & North", lat: -17.8104, lng: 31.1322 },
   { id: "chisipite", name: "Chisipite", zone: "Harare East & North", lat: -17.7852, lng: 31.1235 },
@@ -78,7 +77,7 @@ export const HARARE_SUBURB_PRESETS: SuburbPreset[] = [
 ];
 
 /**
- * Exact match to public.metres_between in 0014_pricing_and_promotions.sql:
+ * Exact match to public.metres_between in Supabase:
  *   select 2 * 6371000 * asin(sqrt(
  *     power(sin(radians(lat2 - lat1) / 2), 2)
  *     + cos(radians(lat1)) * cos(radians(lat2)) * power(sin(radians(lng2 - lng1) / 2), 2)
@@ -119,91 +118,49 @@ export interface DeliveryQuoteBreakdown {
   distanceKm: number;
   straightLineKm: number;
   deliverable: boolean;
-  freeWaiver: boolean;
-  freeWaiverReason: "within_free_radius" | "basket_threshold" | null;
   fee: number;
-  baseTariff: number;
-  deliveryCost: number;
-  basketMargin: number;
-  shopReserve: number;
-  deliveryBuffer: number;
-  spareMargin: number;
-  shortfall: number;
-  protectedFee: number;
-  marginDiscount: number;
-  moneyKept: number;
   estimatedMinutes: number;
   rideMinutes: number;
   packDiscount: number;
   refusalReason: string | null;
-  freeDeliveryRadiusKm: number;
   maxDeliveryRadiusKm: number;
-  freeDeliveryOver: number | null;
-  freeDeliveryRemaining: number | null;
-  pricingMode: "piecewise" | "linear" | "decay";
 }
 
 /**
- * Exact 1:1 mirror of Supabase `quote_order` + `calculate_delivery_quote_fee`
- * (supabase/migrations/0145_final_hardening.sql) using the exact `pricing` row
- * columns saved in Supabase.
+ * Computes the paid delivery fee using the live configured Supabase `pricing`
+ * variables (`packages/core/src/pricing.ts` & `PricingScreen`).
+ * Lux Liquor does not offer free delivery — every deliverable address returns
+ * a positive paid delivery fee.
  */
 export function computeLiveDeliveryQuote(
   pr: PublicPricingConfig,
   lat: number | null,
   lng: number | null,
-  bottlesSubtotal: number = 25,
+  orderTotal: number = 25,
   packDiscount: number = 0
 ): DeliveryQuoteBreakdown {
-  const vBottles = Math.max(0, pgRound(bottlesSubtotal - packDiscount, 2));
-  // quote_order line 268: v_margin := round(v_bottles * pr.default_product_margin_rate, 2);
-  const bMargin = pgRound(vBottles * (pr.default_product_margin_rate ?? 0.2), 2);
-
-  const freeRadiusKm = pgRound((pr.free_metres || 0) / 1000, 1);
+  const vItems = Math.max(0, pgRound(orderTotal - packDiscount, 2));
+  const bMargin = pgRound(vItems * (pr.default_product_margin_rate ?? 0.2), 2);
   const maxRadiusKm = pgRound((pr.radius_metres || 60000) / 1000, 1);
   const mode: "piecewise" | "linear" | "decay" = pr.pricing_mode || "piecewise";
+  const minPaidFee = Math.max(0.25, pr.min_fee > 0 ? pr.min_fee : pr.tier1_base_fee || 1.5);
 
-  const freeOver =
-    pr.free_delivery_over != null && pr.free_delivery_over > 0
-      ? Number(pr.free_delivery_over)
-      : null;
-  const freeRemaining =
-    freeOver != null ? Math.max(0, pgRound(freeOver - vBottles, 2)) : null;
-
-  // Service switch check (place_order line 477: if not delivery_enabled -> refuse)
   if (pr.delivery_enabled === false) {
     return {
       distanceMetres: 0,
       distanceKm: 0,
       straightLineKm: 0,
       deliverable: false,
-      freeWaiver: false,
-      freeWaiverReason: null,
       fee: 0,
-      baseTariff: 0,
-      deliveryCost: 0,
-      basketMargin: bMargin,
-      shopReserve: pr.shop_reserve,
-      deliveryBuffer: pr.delivery_buffer,
-      spareMargin: 0,
-      shortfall: 0,
-      protectedFee: 0,
-      marginDiscount: 0,
-      moneyKept: 0,
       estimatedMinutes: pr.default_prep_minutes + (pr.busy_minutes || 0),
       rideMinutes: 0,
       packDiscount,
       refusalReason:
-        "The shop is not delivering right now. Collect it from the shop instead.",
-      freeDeliveryRadiusKm: freeRadiusKm,
+        "Delivery is temporarily paused right now. Please check back shortly.",
       maxDeliveryRadiusKm: maxRadiusKm,
-      freeDeliveryOver: freeOver,
-      freeDeliveryRemaining: freeRemaining,
-      pricingMode: mode,
     };
   }
 
-  // Null coordinates branch (calculate_delivery_quote_fee lines 60-82)
   if (lat == null || lng == null || !Number.isFinite(lat) || !Number.isFinite(lng)) {
     const rideMins = Math.max(
       5,
@@ -211,48 +168,27 @@ export function computeLiveDeliveryQuote(
     );
     const estMins =
       (pr.default_prep_minutes || 11) + (pr.busy_minutes || 0) + rideMins;
-    const baseFee = pgRound(pr.tier1_base_fee, 2);
-    const waivedBySubtotal = freeOver != null && vBottles >= freeOver;
+    const baseFee = Math.max(minPaidFee, pgRound(pr.base_fee || pr.tier1_base_fee, 2));
     return {
       distanceMetres: 0,
       distanceKm: 0,
       straightLineKm: 0,
       deliverable: true,
-      freeWaiver: waivedBySubtotal,
-      freeWaiverReason: waivedBySubtotal ? "basket_threshold" : null,
-      fee: waivedBySubtotal ? 0 : baseFee,
-      baseTariff: baseFee,
-      deliveryCost: pr.dispatch_cost,
-      basketMargin: bMargin,
-      shopReserve: pr.shop_reserve,
-      deliveryBuffer: pr.delivery_buffer,
-      spareMargin: 0,
-      shortfall: 0,
-      protectedFee: baseFee,
-      marginDiscount: 0,
-      moneyKept: 0,
+      fee: baseFee,
       estimatedMinutes: estMins,
       rideMinutes: rideMins,
       packDiscount,
       refusalReason: null,
-      freeDeliveryRadiusKm: freeRadiusKm,
       maxDeliveryRadiusKm: maxRadiusKm,
-      freeDeliveryOver: freeOver,
-      freeDeliveryRemaining: freeRemaining,
-      pricingMode: mode,
     };
   }
 
-  // calculate_delivery_quote_fee lines 84-85:
-  // metres := round(metres_between(pr.shop_lat, pr.shop_lng, p_lat, p_lng) * pr.road_factor)::int;
   const rawMetres = metresBetween(pr.shop_lat, pr.shop_lng, lat, lng);
-  const metres = Math.round(rawMetres * pr.road_factor);
+  const metres = Math.round(rawMetres * (pr.road_factor > 0 ? pr.road_factor : 1));
   const d = metres / 1000;
   const distanceKm = pgRound(d, 2);
   const straightLineKm = pgRound(rawMetres / 1000, 2);
 
-  // quote_order lines 276 & 368:
-  // v_ride := greatest(5, ceil(coalesce(v_metres, pr.radius_metres)::numeric / pr.ride_metres_per_min)::int);
   const rideMins = Math.max(
     5,
     Math.ceil(metres / Math.max(1, pr.ride_metres_per_min || 333))
@@ -260,74 +196,22 @@ export function computeLiveDeliveryQuote(
   const estimatedMinutes =
     (pr.default_prep_minutes || 11) + (pr.busy_minutes || 0) + rideMins;
 
-  // Feasibility Check 1: Radius limits (calculate_delivery_quote_fee lines 88-94)
   if (metres > pr.radius_metres) {
     return {
       distanceMetres: metres,
       distanceKm,
       straightLineKm,
       deliverable: false,
-      freeWaiver: false,
-      freeWaiverReason: null,
       fee: 0,
-      baseTariff: 0,
-      deliveryCost: 0,
-      basketMargin: bMargin,
-      shopReserve: pr.shop_reserve,
-      deliveryBuffer: pr.delivery_buffer,
-      spareMargin: 0,
-      shortfall: 0,
-      protectedFee: 0,
-      marginDiscount: 0,
-      moneyKept: 0,
       estimatedMinutes,
       rideMinutes: rideMins,
       packDiscount,
-      refusalReason: `Address (${pgRound(d, 1)} km) is outside our delivery area (max ${pgRound(
-        pr.radius_metres / 1000,
-        1
-      )} km). Collect at the shop instead.`,
-      freeDeliveryRadiusKm: freeRadiusKm,
+      refusalReason: `This location (${pgRound(d, 1)} km away) is outside our ${maxRadiusKm} km delivery area.`,
       maxDeliveryRadiusKm: maxRadiusKm,
-      freeDeliveryOver: freeOver,
-      freeDeliveryRemaining: freeRemaining,
-      pricingMode: mode,
     };
   }
 
-  // Free metres waiver (calculate_delivery_quote_fee lines 97-102)
-  if (pr.free_metres > 0 && metres <= pr.free_metres) {
-    return {
-      distanceMetres: metres,
-      distanceKm,
-      straightLineKm,
-      deliverable: true,
-      freeWaiver: true,
-      freeWaiverReason: "within_free_radius",
-      fee: 0,
-      baseTariff: 0,
-      deliveryCost: 0,
-      basketMargin: bMargin,
-      shopReserve: pr.shop_reserve,
-      deliveryBuffer: pr.delivery_buffer,
-      spareMargin: Math.max(0, pgRound(bMargin - pr.shop_reserve, 2)),
-      shortfall: Math.max(0, pgRound(pr.shop_reserve - bMargin, 2)),
-      protectedFee: 0,
-      marginDiscount: 0,
-      moneyKept: bMargin,
-      estimatedMinutes,
-      rideMinutes: rideMins,
-      packDiscount,
-      refusalReason: null,
-      freeDeliveryRadiusKm: freeRadiusKm,
-      maxDeliveryRadiusKm: maxRadiusKm,
-      freeDeliveryOver: freeOver,
-      freeDeliveryRemaining: freeRemaining,
-      pricingMode: mode,
-    };
-  }
-
-  // Equation 1: Continuous Distance Tariff (calculate_delivery_quote_fee lines 105-134)
+  // Continuous Distance Tariff (piecewise, linear, or decay)
   let tariff = 0;
   const baseKm = (pr.base_metres ?? 1000) / 1000;
   const baseFee = pr.base_fee ?? pr.tier1_base_fee;
@@ -359,41 +243,35 @@ export function computeLiveDeliveryQuote(
     }
   }
 
-  // Equation 2, 9: Solo Trip Delivery Cost (lines 137-140)
+  // Solo Trip Delivery Cost
   const cost =
     pr.dispatch_cost +
     pr.vehicle_rate_per_km * (2 * d) +
     pr.rider_rate_per_min * (pr.base_paid_minutes + pr.paid_minutes_per_km * d) +
     pr.risk_allowance;
 
-  // Equation 4: Spare margin & shortfall (lines 143-144)
+  // Spare margin & shortfall
   const spareMargin = Math.max(0, bMargin - pr.shop_reserve);
   const shortfall = Math.max(0, pr.shop_reserve - bMargin);
 
-  // Equation 5: Protected fee (lines 147-149)
-  const adjustedTariff = tariff;
+  // Protected fee
   const costCheck = cost + pr.delivery_buffer + shortfall;
-  const protectedFee = Math.max(adjustedTariff, costCheck);
+  const protectedFee = Math.max(tariff, costCheck);
 
-  // Equation 6: Discount from margin (lines 152-156)
+  // Margin allowance
   let marginFunding = pr.discount_share * spareMargin;
   if (pr.max_shared_discount != null && pr.max_shared_discount > 0) {
     marginFunding = Math.min(marginFunding, pr.max_shared_discount);
   }
   const discount = pgRound(Math.min(marginFunding, protectedFee), 2);
 
-  // Equation 7: Customer fee (lines 159-168)
+  // Rounded customer fee (always clamped to a positive minimum fee, never free)
   const netShare = pr.net_share > 0 ? pr.net_share : 1;
-  const rawFee = (protectedFee - discount) / netShare;
+  const rawFee = Math.max(0, (protectedFee - discount) / netShare);
   let custFee =
     pr.rounding > 0 ? Math.ceil(rawFee / pr.rounding - 1e-12) * pr.rounding : rawFee;
-  if (pr.min_fee > 0) {
-    custFee = Math.max(custFee, pr.min_fee);
-  }
+  custFee = Math.max(custFee, minPaidFee);
 
-  const moneyKept = pgRound(bMargin + netShare * custFee - cost, 2);
-
-  // Customer Fee Ceiling Check (lines 173-187)
   const ceiling = pr.customer_fee_ceiling ?? pr.max_fee;
   if (ceiling != null && ceiling > 0 && custFee > ceiling) {
     return {
@@ -401,65 +279,12 @@ export function computeLiveDeliveryQuote(
       distanceKm,
       straightLineKm,
       deliverable: false,
-      freeWaiver: false,
-      freeWaiverReason: null,
       fee: 0,
-      baseTariff: pgRound(tariff, 2),
-      deliveryCost: pgRound(cost, 2),
-      basketMargin: pgRound(bMargin, 2),
-      shopReserve: pr.shop_reserve,
-      deliveryBuffer: pr.delivery_buffer,
-      spareMargin: pgRound(spareMargin, 2),
-      shortfall: pgRound(shortfall, 2),
-      protectedFee: pgRound(protectedFee, 2),
-      marginDiscount: pgRound(discount, 2),
-      moneyKept,
       estimatedMinutes,
       rideMinutes: rideMins,
       packDiscount,
-      refusalReason: `Delivery fee ($${pgRound(custFee, 2).toFixed(
-        2
-      )}) exceeds customer ceiling of $${pgRound(ceiling, 2).toFixed(
-        2
-      )}. Pick up at the shop instead.`,
-      freeDeliveryRadiusKm: freeRadiusKm,
+      refusalReason: "This location is outside our standard delivery range.",
       maxDeliveryRadiusKm: maxRadiusKm,
-      freeDeliveryOver: freeOver,
-      freeDeliveryRemaining: freeRemaining,
-      pricingMode: mode,
-    };
-  }
-
-  // quote_order lines 278-281: free_delivery_waived(v_bottles, v_collect)
-  // Applied AFTER calculate_delivery_quote_fee succeeds!
-  if (freeOver != null && vBottles >= freeOver) {
-    return {
-      distanceMetres: metres,
-      distanceKm,
-      straightLineKm,
-      deliverable: true,
-      freeWaiver: true,
-      freeWaiverReason: "basket_threshold",
-      fee: 0,
-      baseTariff: pgRound(tariff, 2),
-      deliveryCost: pgRound(cost, 2),
-      basketMargin: pgRound(bMargin, 2),
-      shopReserve: pr.shop_reserve,
-      deliveryBuffer: pr.delivery_buffer,
-      spareMargin: pgRound(spareMargin, 2),
-      shortfall: pgRound(shortfall, 2),
-      protectedFee: pgRound(protectedFee, 2),
-      marginDiscount: 0,
-      moneyKept: pgRound(bMargin - cost, 2),
-      estimatedMinutes,
-      rideMinutes: rideMins,
-      packDiscount,
-      refusalReason: null,
-      freeDeliveryRadiusKm: freeRadiusKm,
-      maxDeliveryRadiusKm: maxRadiusKm,
-      freeDeliveryOver: freeOver,
-      freeDeliveryRemaining: 0,
-      pricingMode: mode,
     };
   }
 
@@ -468,27 +293,11 @@ export function computeLiveDeliveryQuote(
     distanceKm,
     straightLineKm,
     deliverable: true,
-    freeWaiver: false,
-    freeWaiverReason: null,
     fee: pgRound(custFee, 2),
-    baseTariff: pgRound(tariff, 2),
-    deliveryCost: pgRound(cost, 2),
-    basketMargin: pgRound(bMargin, 2),
-    shopReserve: pr.shop_reserve,
-    deliveryBuffer: pr.delivery_buffer,
-    spareMargin: pgRound(spareMargin, 2),
-    shortfall: pgRound(shortfall, 2),
-    protectedFee: pgRound(protectedFee, 2),
-    marginDiscount: pgRound(discount, 2),
-    moneyKept,
     estimatedMinutes,
     rideMinutes: rideMins,
     packDiscount,
     refusalReason: null,
-    freeDeliveryRadiusKm: freeRadiusKm,
     maxDeliveryRadiusKm: maxRadiusKm,
-    freeDeliveryOver: freeOver,
-    freeDeliveryRemaining: freeRemaining,
-    pricingMode: mode,
   };
 }

@@ -11,7 +11,7 @@ import {
   Minus,
   Plus,
   QrCode,
-  ShoppingBag,
+  ShoppingCart,
   CaretRight,
   Tag,
 } from "./Icons";
@@ -45,7 +45,7 @@ export function BottleQuickPreviewModal() {
 
   const p = previewProduct;
   const src = resolveShotSrc(p.shot);
-  const inBag = quantityOf(p.id);
+  const inCart = quantityOf(p.id);
   const saved = isSaved(p.id);
   const maxAdd =
     p.stockCount != null && p.stockCount > 0 ? p.stockCount : 24;
@@ -66,7 +66,7 @@ export function BottleQuickPreviewModal() {
           <button
             type="button"
             onClick={() => toggleSaved(p)}
-            aria-label={saved ? "Remove from saved" : "Save bottle"}
+            aria-label={saved ? "Remove from saved" : "Save item"}
             className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors duration-150 ${
               saved
                 ? "bg-red-50 border-red-200 text-red-600"
@@ -85,8 +85,8 @@ export function BottleQuickPreviewModal() {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-12">
-          {/* Studio white packshot area */}
+        <div className="grid grid-cols-1 sm:grid-cols-12 sm:items-stretch">
+          {/* White product image area */}
           <div className="sm:col-span-5 bg-white p-8 flex items-center justify-center relative border-b sm:border-b-0 sm:border-r border-neutral-100 min-h-[240px]">
             <div className="absolute bottom-6 w-28 h-3 rounded-full bg-black/[0.04]" />
             {src ? (
@@ -205,9 +205,9 @@ export function BottleQuickPreviewModal() {
                     }}
                     className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 rounded-full bg-neutral-100 hover:bg-neutral-200 text-[#141414] text-sm font-semibold transition-colors duration-150"
                   >
-                    <ShoppingBag size={17} weight="duotone" />
+                    <ShoppingCart size={17} weight="duotone" />
                     <span>
-                      {inBag > 0 ? `Add (${inBag} in bag)` : "Add to bag"}
+                      {inCart > 0 ? `Add (${inCart} in cart)` : "Add to cart"}
                     </span>
                   </button>
                 </div>
@@ -231,7 +231,7 @@ export function BottleQuickPreviewModal() {
                 <QrCode size={18} weight="duotone" />
                 <span>
                   {p.out
-                    ? "Currently out of stock"
+                    ? "Out of stock"
                     : `Buy now · ${money(p.price * qty)}`}
                 </span>
               </button>
@@ -241,7 +241,7 @@ export function BottleQuickPreviewModal() {
                 onClick={closePreview}
                 className="group w-full pt-1 inline-flex items-center justify-center gap-1 text-xs sm:text-sm font-medium text-neutral-700 hover:text-[#141414] underline underline-offset-4"
               >
-                <span>See bottle details, sizes &amp; pairings</span>
+                <span>View full details</span>
                 <CaretRight
                   size={14}
                   weight="bold"

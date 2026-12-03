@@ -6,9 +6,9 @@ import { ShopCatalogClient } from "@/components/ShopCatalogClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Shop Catalog & Live Prices",
+  title: "Shop Drinks & Prices",
   description:
-    "Browse live stock and USD shelf prices across whisky, gin, wine, beer, ciders, mixers, and party extras at Lux Liquor. Order on iPhone or Android.",
+    "Browse live stock and USD prices across whisky, gin, wine, beer, ciders, mixers, and party extras at Lux Liquor. Order on iPhone or Android.",
 };
 
 interface ShopPageProps {

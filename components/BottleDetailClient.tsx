@@ -10,7 +10,6 @@ import {
   resolveShotSrc,
 } from "@/lib/catalog-types";
 import {
-  computeBottleMatch,
   loadWebRecommendationState,
   rankPairingsForBottle,
   rankRecommendedDrinks,
@@ -31,8 +30,7 @@ import {
   Plus,
   QrCode,
   ShareNetwork,
-  ShoppingBag,
-  Star,
+  ShoppingCart,
   Tag,
 } from "./Icons";
 
@@ -82,7 +80,7 @@ export function BottleDetailClient({
   const chosen = productMap.get(selectedId) ?? initialBottle;
   const aisle = aisleMap.get(chosen.aisle);
 
-  // All available sizes of this bottle (same name or shared family)
+  // All available sizes of this item
   const sizes = useMemo(() => {
     const matches = allProducts.filter(
       (x) =>
@@ -92,7 +90,6 @@ export function BottleDetailClient({
     return matches.length > 0 ? matches : [initialBottle];
   }, [allProducts, initialBottle]);
 
-  // Adaptive recommendation model state (records view signal on mount/change)
   const [recState, setRecState] = useState<RecommendationModelState>(() =>
     loadWebRecommendationState(globalWeights, pairWeights)
   );
@@ -108,7 +105,6 @@ export function BottleDetailClient({
     setRecState(updated);
   }, [chosen.id, chosen.aisle, chosen.price, globalWeights, pairWeights]);
 
-  // Server co-occurrence rank IDs for this bottle
   const serverPairIds = useMemo(() => {
     return pairWeights
       .filter((e) => e.product_id === chosen.id || e.with_id === chosen.id)
@@ -116,7 +112,6 @@ export function BottleDetailClient({
       .map((e) => (e.product_id === chosen.id ? e.with_id : e.product_id));
   }, [pairWeights, chosen.id]);
 
-  // Adaptive 6-factor pairings (exact rankPairingsForBottle from mobile app)
   const adaptivePaired = useMemo(
     () =>
       rankPairingsForBottle(chosen, allProducts, recState, {
@@ -128,13 +123,13 @@ export function BottleDetailClient({
     [chosen, allProducts, recState, serverPairIds, popularCounts, savedIds]
   );
 
-  // "Goes with it" (cross-aisle mixers, ice, chasers, snacks)
+  // Mixers, ice & snacks that pair with this drink
   const goesWith = useMemo(() => {
     const crossAisle = adaptivePaired.filter((x) => x.aisle !== chosen.aisle);
     return (crossAisle.length > 0 ? crossAisle : adaptivePaired).slice(0, 4);
   }, [adaptivePaired, chosen.aisle]);
 
-  // "Similar bottles" (same aisle alternatives)
+  // Similar drinks in the same category
   const similarBottles = useMemo(() => {
     const seen = new Set<string>([chosen.name.toLowerCase()]);
     const list: CatalogProduct[] = [];
@@ -149,7 +144,7 @@ export function BottleDetailClient({
     return list;
   }, [allProducts, chosen.aisle, chosen.name]);
 
-  // "Recommended for you" (6-factor personalized matches anchored on chosen)
+  // Recommended drinks (no percentages exposed)
   const recommendedBottles = useMemo(() => {
     const goesIds = new Set(goesWith.map((g) => g.id));
     return rankRecommendedDrinks(allProducts, recState, {
@@ -162,14 +157,9 @@ export function BottleDetailClient({
     });
   }, [allProducts, recState, chosen, popularCounts, savedIds, goesWith]);
 
-  const matchBadge = useMemo(
-    () => computeBottleMatch(chosen, recState, popularCounts, savedIds),
-    [chosen, recState, popularCounts, savedIds]
-  );
-
   const weekOrders = popularCounts[chosen.id] ?? 0;
   const saved = isSaved(chosen.id);
-  const inBag = quantityOf(chosen.id);
+  const inCart = quantityOf(chosen.id);
   const shotSrc = resolveShotSrc(chosen.shot);
 
   const tickedProducts = useMemo(
@@ -191,7 +181,7 @@ export function BottleDetailClient({
     );
   };
 
-  const commitSelectionToBag = (): BagLine[] => {
+  const commitSelectionToCart = (): BagLine[] => {
     const bundle: BagLine[] = [];
     if (!chosen.out) {
       addItem(chosen, qty);
@@ -266,7 +256,7 @@ export function BottleDetailClient({
               className="inline-flex items-center gap-1.5 font-medium text-[#141414] hover:underline underline-offset-4"
             >
               <ArrowLeft size={15} />
-              <span>All shelves</span>
+              <span>All drinks</span>
             </Link>
             {aisle && (
               <>
@@ -295,17 +285,17 @@ export function BottleDetailClient({
         </div>
       </div>
 
-      {/* Main Bottle Studio Section */}
+      {/* Main Item Section — Equal Height Left & Right Columns on Desktop */}
       <div className="mx-auto max-w-7xl px-5 sm:px-8 pt-8 sm:pt-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left: Pure White Studio Packshot Card */}
-          <div className="lg:col-span-6 rounded-3xl bg-white border border-neutral-200 p-8 sm:p-12 relative flex items-center justify-center min-h-[360px] sm:min-h-[460px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 lg:items-stretch">
+          {/* Left: White Item Preview Card — Stretches to Match Right Column Height */}
+          <div className="lg:col-span-6 h-full rounded-3xl bg-white border border-neutral-200 p-8 sm:p-12 relative flex flex-col items-center justify-center min-h-[360px] sm:min-h-[460px]">
             {/* Share & Save floating buttons */}
             <div className="absolute top-5 right-5 z-10 flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleShare}
-                aria-label="Share bottle"
+                aria-label="Share item"
                 className="h-10 px-3 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-medium inline-flex items-center gap-1.5 transition-colors duration-150"
               >
                 <ShareNetwork size={16} weight="duotone" />
@@ -314,7 +304,7 @@ export function BottleDetailClient({
               <button
                 type="button"
                 onClick={() => toggleSaved(chosen)}
-                aria-label={saved ? "Saved" : "Save bottle"}
+                aria-label={saved ? "Saved" : "Save item"}
                 className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors duration-150 ${
                   saved
                     ? "bg-red-50 border-red-200 text-red-600"
@@ -325,38 +315,31 @@ export function BottleDetailClient({
               </button>
             </div>
 
-            {/* Soft ground shadow just like BottleScreen.tsx */}
-            <div className="absolute bottom-9 w-36 h-3.5 rounded-full bg-black/[0.045]" />
-
             {shotSrc ? (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                src={shotSrc}
-                alt={`${chosen.name} ${chosen.size}`}
-                className={`max-h-[340px] sm:max-h-[380px] w-auto object-contain select-none ${
-                  chosen.out ? "opacity-50 grayscale" : ""
-                }`}
-              />
+              <div className="flex flex-col items-center justify-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={shotSrc}
+                  alt={`${chosen.name} ${chosen.size}`}
+                  className={`max-h-[360px] sm:max-h-[420px] w-auto object-contain select-none ${
+                    chosen.out ? "opacity-50 grayscale" : ""
+                  }`}
+                />
+                <div className="mt-4 w-36 h-3.5 rounded-full bg-black/[0.045]" />
+              </div>
             ) : (
               <div className="flex flex-col items-center gap-2 text-neutral-300">
                 <BeerBottle size={84} weight="duotone" />
-                <span className="text-xs text-neutral-400">Packshot coming soon</span>
+                <span className="text-xs text-neutral-400">Image coming soon</span>
               </div>
             )}
           </div>
 
-          {/* Right: Bottle Details, Size Switcher, "Goes with it" & Buy Controls */}
-          <div className="lg:col-span-6 space-y-6">
+          {/* Right: Item Details, Size Switcher, Cart Controls & Pairings */}
+          <div className="lg:col-span-6 flex flex-col justify-between gap-6">
             <div className="rounded-3xl bg-white border border-neutral-200 p-6 sm:p-8 space-y-5">
-              {/* Badges Row */}
+              {/* Clean Status & Offer Badges (No Percentage Scores) */}
               <div className="flex flex-wrap items-center gap-2">
-                {matchBadge?.isMatch && !chosen.out && (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 tracking-wide tabular-nums">
-                    <Star size={13} weight="fill" />
-                    FOR YOU &bull; {matchBadge.score}% MATCH
-                  </span>
-                )}
-
                 <span
                   className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tabular-nums ${
                     chosen.out
@@ -387,7 +370,7 @@ export function BottleDetailClient({
                 )}
               </div>
 
-              {/* Bottle Name & Properties */}
+              {/* Item Name & Properties */}
               <div>
                 <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#141414] leading-tight">
                   {chosen.name}
@@ -434,22 +417,17 @@ export function BottleDetailClient({
                     {money(chosen.compareAt)}
                   </span>
                 )}
-                {chosen.stockCount != null && chosen.stockCount > 0 && !chosen.out && (
-                  <span className="text-xs text-neutral-500 ml-auto">
-                    {chosen.stockCount} counted on shelf
-                  </span>
-                )}
               </div>
 
-              {/* Size Selector (when multiple sizes share the bottle name/family) */}
+              {/* Size Selector */}
               {sizes.length > 1 && (
                 <div className="pt-2">
                   <div className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-2.5">
-                    Available sizes
+                    Choose size
                   </div>
                   <div
                     role="radiogroup"
-                    aria-label="Choose bottle size"
+                    aria-label="Choose size"
                     className="grid grid-cols-2 sm:grid-cols-3 gap-2.5"
                   >
                     {sizes.map((s) => {
@@ -496,23 +474,23 @@ export function BottleDetailClient({
                 </p>
               )}
 
-              {/* Primary Quantity, Add to Bag & Buy Now Actions */}
+              {/* Primary Quantity, Add to Cart & Buy Now Actions */}
               <div className="pt-4 border-t border-neutral-200 space-y-3">
-                {inBag > 0 && (
+                {inCart > 0 && (
                   <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2 flex items-center justify-between text-xs font-medium text-emerald-900 tabular-nums">
                     <span>
-                      {inBag} {inBag === 1 ? "bottle" : "bottles"} already in your bag
+                      {inCart} {inCart === 1 ? "item" : "items"} in your cart
                     </span>
                     <button
                       type="button"
                       onClick={() =>
                         openBuyModal({
-                          title: "Order your bag in the Lux Liquor app",
+                          title: "Order your cart in the Lux Liquor app",
                         })
                       }
                       className="font-semibold underline underline-offset-2"
                     >
-                      View bag
+                      View cart
                     </button>
                   </div>
                 )}
@@ -544,22 +522,22 @@ export function BottleDetailClient({
                     <button
                       type="button"
                       onClick={() => {
-                        commitSelectionToBag();
+                        commitSelectionToCart();
                       }}
                       className="min-h-[48px] px-5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-[#141414] text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors duration-150 tabular-nums"
                     >
-                      <ShoppingBag size={18} weight="duotone" />
+                      <ShoppingCart size={18} weight="duotone" />
                       <span>
                         {tickedProducts.length > 0
-                          ? `Add bundle · ${money(combinedTotal)}`
-                          : "Add to bag"}
+                          ? `Add to cart · ${money(combinedTotal)}`
+                          : "Add to cart"}
                       </span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => {
-                        const bundle = commitSelectionToBag();
+                        const bundle = commitSelectionToCart();
                         openBuyModal({
                           items: bundle,
                           title: `Buy ${chosen.name} in the Lux Liquor app`,
@@ -573,23 +551,18 @@ export function BottleDetailClient({
                   </div>
                 ) : (
                   <div className="rounded-2xl bg-neutral-100 p-4 text-sm text-neutral-600">
-                    This size is currently out of stock on the shelf. Check the similar bottles below for in-stock alternatives.
+                    This item is currently out of stock. Check similar drinks below.
                   </div>
                 )}
               </div>
             </div>
 
-            {/* "Goes with it" Tickable Pairings Card (Matches BottleScreen.tsx) */}
+            {/* Tickable Mixers & Extras Card */}
             {goesWith.length > 0 && (
               <div className="rounded-3xl bg-white border border-neutral-200 p-6 sm:p-7">
-                <div className="mb-4">
-                  <h2 className="text-lg font-semibold tracking-tight text-[#141414]">
-                    Goes with it
-                  </h2>
-                  <p className="text-xs sm:text-sm text-neutral-500 mt-0.5">
-                    Tick any mixers, ice, or snacks to include them with your bottle.
-                  </p>
-                </div>
+                <h2 className="text-lg font-semibold tracking-tight text-[#141414] mb-3">
+                  Add mixers &amp; extras
+                </h2>
 
                 <div className="divide-y divide-neutral-100">
                   {goesWith.map((item) => {
@@ -654,18 +627,13 @@ export function BottleDetailClient({
           </div>
         </div>
 
-        {/* Similar Bottles Shelf */}
+        {/* Similar Drinks */}
         {similarBottles.length > 0 && (
           <section className="mt-16">
-            <div className="flex items-end justify-between gap-4 mb-6">
-              <div>
-                <h2 className="text-2xl font-semibold tracking-tight text-[#141414]">
-                  Similar bottles
-                </h2>
-                <p className="text-sm text-neutral-500 mt-0.5">
-                  Other in-stock picks on the {aisle?.label.toLowerCase() || "same"} shelf
-                </p>
-              </div>
+            <div className="flex items-center justify-between gap-4 mb-6">
+              <h2 className="text-2xl font-semibold tracking-tight text-[#141414]">
+                Similar drinks
+              </h2>
               {aisle && (
                 <Link
                   href={`/shop?aisle=${encodeURIComponent(aisle.id)}`}
@@ -682,45 +650,32 @@ export function BottleDetailClient({
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-              {similarBottles.slice(0, 4).map((b) => {
-                const m = computeBottleMatch(b, recState, popularCounts, savedIds);
-                return (
-                  <CatalogBottleCard
-                    key={b.id}
-                    product={b}
-                    aisleLabel={aisleMap.get(b.aisle)?.label}
-                    matchScore={m?.score ?? null}
-                  />
-                );
-              })}
+              {similarBottles.slice(0, 4).map((b) => (
+                <CatalogBottleCard
+                  key={b.id}
+                  product={b}
+                  aisleLabel={aisleMap.get(b.aisle)?.label}
+                />
+              ))}
             </div>
           </section>
         )}
 
-        {/* Recommended For You Shelf */}
+        {/* Recommended For You */}
         {recommendedBottles.length > 0 && (
           <section className="mt-16">
-            <div className="mb-6">
-              <h2 className="text-2xl font-semibold tracking-tight text-[#141414]">
-                Recommended for you
-              </h2>
-              <p className="text-sm text-neutral-500 mt-0.5">
-                Matched by our pairing and co-order engine across the catalog
-              </p>
-            </div>
+            <h2 className="text-2xl font-semibold tracking-tight text-[#141414] mb-6">
+              Recommended for you
+            </h2>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-              {recommendedBottles.slice(0, 4).map((b) => {
-                const m = computeBottleMatch(b, recState, popularCounts, savedIds);
-                return (
-                  <CatalogBottleCard
-                    key={b.id}
-                    product={b}
-                    aisleLabel={aisleMap.get(b.aisle)?.label}
-                    matchScore={m?.score ?? null}
-                  />
-                );
-              })}
+              {recommendedBottles.slice(0, 4).map((b) => (
+                <CatalogBottleCard
+                  key={b.id}
+                  product={b}
+                  aisleLabel={aisleMap.get(b.aisle)?.label}
+                />
+              ))}
             </div>
           </section>
         )}

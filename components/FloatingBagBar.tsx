@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useShopBag } from "./ShopBagProvider";
 import { money } from "@/lib/catalog-types";
-import { ShoppingBag, QrCode, Calculator } from "./Icons";
+import { ShoppingCart, QrCode, Calculator } from "./Icons";
 
 export function FloatingBagBar() {
   const pathname = usePathname();
@@ -22,23 +22,23 @@ export function FloatingBagBar() {
         <button
           type="button"
           onClick={() =>
-            openBuyModal({ title: "Order your bag in the Lux Liquor app" })
+            openBuyModal({ title: "Order your cart in the Lux Liquor app" })
           }
           className="flex items-center gap-3 min-w-0 text-left"
         >
           <div className="w-10 h-10 rounded-xl bg-makro-yellow text-makro-ink flex items-center justify-center flex-shrink-0 relative">
-            <ShoppingBag size={20} weight="duotone" />
+            <ShoppingCart size={20} weight="duotone" />
             <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-[#141414] text-white border border-white/20 text-[11px] font-semibold flex items-center justify-center tabular-nums">
               {itemCount}
             </span>
           </div>
           <div className="min-w-0">
             <div className="text-sm font-semibold text-white tabular-nums">
-              {itemCount} {itemCount === 1 ? "bottle" : "bottles"} &bull;{" "}
+              Cart ({itemCount} {itemCount === 1 ? "item" : "items"}) &bull;{" "}
               {money(subtotal)}
             </div>
             <div className="text-xs text-neutral-400 truncate">
-              Shelf subtotal &bull; Tap to view bag or scan QR to order
+              View cart or scan to order
             </div>
           </div>
         </button>
@@ -56,7 +56,7 @@ export function FloatingBagBar() {
           <button
             type="button"
             onClick={() =>
-              openBuyModal({ title: "Order your bag in the Lux Liquor app" })
+              openBuyModal({ title: "Order your cart in the Lux Liquor app" })
             }
             className="min-h-[40px] px-4 sm:px-5 rounded-full bg-makro-yellow hover:bg-makro-yellowHover text-makro-ink text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-[background-color,transform] duration-150 active:scale-[0.98]"
           >

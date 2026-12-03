@@ -1,6 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { BrandSelect } from "@/components/BrandSelect";
+
+const REASON_OPTIONS = [
+  { value: "", label: "Select a reason (optional)" },
+  { value: "no-longer-needed", label: "No longer using the service" },
+  { value: "privacy-concerns", label: "Privacy or data concerns" },
+  { value: "relocated", label: "Relocated outside delivery area" },
+  { value: "service-experience", label: "Unhappy with app or delivery service" },
+  { value: "other", label: "Other reason" },
+];
 
 export default function DeleteAccountForm() {
   const [fullName, setFullName] = useState("");
@@ -84,20 +94,13 @@ export default function DeleteAccountForm() {
 
         <div className="form-group">
           <label htmlFor="reason">Reason for Leaving (Optional):</label>
-          <select
-            id="reason"
+          <BrandSelect
+            ariaLabel="Reason for leaving"
             value={reason}
-            onChange={(e) => setReason(e.target.value)}
-          >
-            <option value="">Select a reason (optional)</option>
-            <option value="no-longer-needed">No longer using the service</option>
-            <option value="privacy-concerns">Privacy or data concerns</option>
-            <option value="relocated">Relocated outside delivery area</option>
-            <option value="service-experience">
-              Unhappy with app or delivery service
-            </option>
-            <option value="other">Other reason</option>
-          </select>
+            onChange={setReason}
+            options={REASON_OPTIONS}
+            tone="dark-field"
+          />
         </div>
 
         <div className="form-group">

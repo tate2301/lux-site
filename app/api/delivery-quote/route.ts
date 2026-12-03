@@ -1,66 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { evaluateSupabaseDeliveryQuote } from "@/lib/supabase-server";
-import { computeLiveDeliveryQuote, type DeliveryQuoteBreakdown } from "@/lib/pricing";
+import { computeLiveDeliveryQuote } from "@/lib/pricing";
 
 export const dynamic = "force-dynamic";
-
-function mergeRpcIntoBreakdown(
-  local: DeliveryQuoteBreakdown,
-  rpcQuote: NonNullable<
-    Awaited<ReturnType<typeof evaluateSupabaseDeliveryQuote>>["rpcQuote"]
-  >,
-  vBottles: number,
-  freeOver: number | null,
-  deliveryEnabled: boolean
-): DeliveryQuoteBreakdown {
-  if (!deliveryEnabled) {
-    return local;
-  }
-
-  const bd = (rpcQuote.breakdown ?? {}) as Record<string, unknown>;
-  const num = (k: string, fb: number) => {
-    const v = bd[k];
-    const n = v != null ? Number(v) : NaN;
-    return Number.isFinite(n) ? n : fb;
-  };
-
-  const metres = rpcQuote.metres != null ? rpcQuote.metres : local.distanceMetres;
-  const roadKm = num("road_km", Math.round((metres / 1000) * 100) / 100);
-
-  // quote_order lines 278-281: free_delivery_waived(v_bottles, v_collect)
-  const waivedBySubtotal =
-    rpcQuote.deliverable && freeOver != null && vBottles >= freeOver;
-  const waivedByRadius =
-    rpcQuote.deliverable && Boolean(bd.free_waiver === true);
-
-  const fee = waivedBySubtotal ? 0 : rpcQuote.fee;
-  const discount = waivedBySubtotal ? 0 : rpcQuote.discount;
-
-  return {
-    ...local,
-    distanceMetres: metres,
-    distanceKm: roadKm,
-    deliverable: rpcQuote.deliverable,
-    freeWaiver: waivedBySubtotal || waivedByRadius,
-    freeWaiverReason: waivedBySubtotal
-      ? "basket_threshold"
-      : waivedByRadius
-      ? "within_free_radius"
-      : null,
-    fee,
-    baseTariff: num("tariff", local.baseTariff),
-    deliveryCost: num("delivery_cost", local.deliveryCost),
-    basketMargin: num("basket_margin", local.basketMargin),
-    shopReserve: num("shop_reserve", local.shopReserve),
-    deliveryBuffer: num("delivery_buffer", local.deliveryBuffer),
-    spareMargin: num("spare_margin", local.spareMargin),
-    shortfall: num("shortfall", local.shortfall),
-    protectedFee: num("protected_fee", local.protectedFee),
-    marginDiscount: discount,
-    moneyKept: num("money_kept", local.moneyKept),
-    refusalReason: rpcQuote.refusal_reason,
-  };
-}
 
 async function handleQuoteRequest(params: {
   lat: number | null;
@@ -70,13 +12,15 @@ async function handleQuoteRequest(params: {
 }) {
   const {
     pricing,
-    rpcQuote,
     resolvedSubtotal,
     packDiscount,
     liveFromSupabase,
   } = await evaluateSupabaseDeliveryQuote(params);
 
-  const localQuote = computeLiveDeliveryQuote(
+  // Compute directly from the live configured Supabase `pricing` row using the
+  // Corelith pricing model (`packages/core/src/pricing.ts`), without applying
+  // legacy free-delivery waivers (`free_metres` / `free_delivery_over`).
+  const quote = computeLiveDeliveryQuote(
     pricing,
     params.lat,
     params.lng,
@@ -84,28 +28,12 @@ async function handleQuoteRequest(params: {
     packDiscount
   );
 
-  const vBottles = Math.max(0, resolvedSubtotal - packDiscount);
-  const freeOver =
-    pricing.free_delivery_over != null && pricing.free_delivery_over > 0
-      ? pricing.free_delivery_over
-      : null;
-
-  const quote = rpcQuote
-    ? mergeRpcIntoBreakdown(
-        localQuote,
-        rpcQuote,
-        vBottles,
-        freeOver,
-        pricing.delivery_enabled
-      )
-    : localQuote;
-
   return NextResponse.json(
     {
       quote,
       pricing,
       resolvedSubtotal,
-      source: rpcQuote ? "supabase_rpc" : liveFromSupabase ? "supabase_pricing_table" : "fallback",
+      source: liveFromSupabase ? "supabase_pricing_table" : "fallback",
       calculatedAt: new Date().toISOString(),
     },
     {

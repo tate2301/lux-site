@@ -135,7 +135,7 @@ function mapPricing(raw: Record<string, unknown> | null | undefined): PublicPric
     shop_lng: num("shop_lng", DEFAULT_PRICING_CONFIG.shop_lng),
     shop_address: String(raw.shop_address ?? DEFAULT_PRICING_CONFIG.shop_address),
     road_factor: num("road_factor", DEFAULT_PRICING_CONFIG.road_factor),
-    free_metres: num("free_metres", DEFAULT_PRICING_CONFIG.free_metres),
+    free_metres: 0,
     base_fee: num("base_fee", DEFAULT_PRICING_CONFIG.base_fee),
     per_km: num("per_km", DEFAULT_PRICING_CONFIG.per_km),
     min_fee: num("min_fee", DEFAULT_PRICING_CONFIG.min_fee),
@@ -152,7 +152,7 @@ function mapPricing(raw: Record<string, unknown> | null | undefined): PublicPric
     delivery_enabled: raw.delivery_enabled !== false,
     collection_enabled: raw.collection_enabled !== false,
     packs_enabled: Boolean(raw.packs_enabled),
-    free_delivery_over: optNum("free_delivery_over"),
+    free_delivery_over: null,
     shop_reserve: num("shop_reserve", DEFAULT_PRICING_CONFIG.shop_reserve),
     delivery_buffer: num("delivery_buffer", DEFAULT_PRICING_CONFIG.delivery_buffer),
     discount_share: num("discount_share", DEFAULT_PRICING_CONFIG.discount_share),
@@ -309,21 +309,6 @@ export async function fetchLivePricing(opts?: {
   return { pricing: mapPricing(fb.pricing), liveFromSupabase: false };
 }
 
-export interface SupabaseRpcDeliveryQuote {
-  fee: number;
-  metres: number | null;
-  deliverable: boolean;
-  discount: number;
-  refusal_reason: string | null;
-  breakdown: Record<string, unknown> | null;
-}
-
-/**
- * Calls Supabase's own `public.calculate_delivery_quote_fee(p_lat, p_lng, p_margin)`
- * and optional `public.packs_in` + shelf `products` prices so the web delivery
- * quote is computed by the exact PostgreSQL function and `pricing` row used by
- * `quote_order` / `place_order` in the mobile app.
- */
 export async function evaluateSupabaseDeliveryQuote(params: {
   lat: number | null;
   lng: number | null;
@@ -331,7 +316,6 @@ export async function evaluateSupabaseDeliveryQuote(params: {
   items?: { product_id: string; quantity: number }[];
 }): Promise<{
   pricing: PublicPricingConfig;
-  rpcQuote: SupabaseRpcDeliveryQuote | null;
   resolvedSubtotal: number;
   packDiscount: number;
   liveFromSupabase: boolean;
@@ -343,119 +327,71 @@ export async function evaluateSupabaseDeliveryQuote(params: {
   let resolvedSubtotal = Math.max(0, Number(params.subtotal ?? 25) || 0);
   let packDiscount = 0;
 
-  if (url && key) {
+  if (url && key && params.items && params.items.length > 0) {
     const headers = {
       apikey: key,
       Authorization: `Bearer ${key}`,
       "Content-Type": "application/json",
     };
 
-    // 1. If actual bag items were provided, sum live shelf prices from `products` (like quote_order lines 257-264)
-    if (params.items && params.items.length > 0) {
-      try {
-        const cleanItems = params.items
-          .filter((i) => i.product_id && i.quantity > 0)
-          .map((i) => ({
-            product_id: String(i.product_id),
-            quantity: Math.max(1, Math.floor(Number(i.quantity) || 1)),
-          }));
-
-        if (cleanItems.length > 0) {
-          const idFilter = cleanItems
-            .map((i) => `"${i.product_id.replace(/"/g, "")}"`)
-            .join(",");
-          const prodRes = await fetch(
-            `${url}/rest/v1/products?select=id,price&id=in.(${encodeURIComponent(
-              idFilter
-            )})`,
-            { headers, cache: "no-store" }
-          );
-          if (prodRes.ok) {
-            const rows = (await prodRes.json()) as { id: string; price: number | string }[];
-            const priceMap = new Map(rows.map((r) => [r.id, Number(r.price) || 0]));
-            let sum = 0;
-            for (const item of cleanItems) {
-              const unit = priceMap.get(item.product_id);
-              if (unit != null) sum += unit * item.quantity;
-            }
-            if (sum > 0) {
-              resolvedSubtotal = Math.round(sum * 100) / 100;
-            }
-          }
-
-          if (pricing.packs_enabled) {
-            const packRes = await fetch(`${url}/rest/v1/rpc/packs_in`, {
-              method: "POST",
-              headers,
-              cache: "no-store",
-              body: JSON.stringify({ p_items: cleanItems }),
-            });
-            if (packRes.ok) {
-              const packData = (await packRes.json()) as { saving?: number | string } | null;
-              if (packData?.saving != null) {
-                packDiscount = Math.max(0, Number(packData.saving) || 0);
-              }
-            }
-          }
-        }
-      } catch {
-        /* keep passed subtotal */
-      }
-    }
-
-    // 2. Call PostgreSQL `public.calculate_delivery_quote_fee(p_lat, p_lng, p_margin)` directly
-    const vBottles = Math.max(0, Math.round((resolvedSubtotal - packDiscount) * 100) / 100);
-    const vMargin =
-      Math.round(vBottles * (pricing.default_product_margin_rate ?? 0.2) * 100) / 100;
-
     try {
-      const rpcRes = await fetch(
-        `${url}/rest/v1/rpc/calculate_delivery_quote_fee`,
-        {
-          method: "POST",
-          headers,
-          cache: "no-store",
-          body: JSON.stringify({
-            p_lat: params.lat,
-            p_lng: params.lng,
-            p_margin: vMargin,
-          }),
+      const cleanItems = params.items
+        .filter((i) => i.product_id && i.quantity > 0)
+        .map((i) => ({
+          product_id: String(i.product_id),
+          quantity: Math.max(1, Math.floor(Number(i.quantity) || 1)),
+        }));
+
+      if (cleanItems.length > 0) {
+        const idFilter = cleanItems
+          .map((i) => `"${i.product_id.replace(/"/g, "")}"`)
+          .join(",");
+        const prodRes = await fetch(
+          `${url}/rest/v1/products?select=id,price&id=in.(${encodeURIComponent(
+            idFilter
+          )})`,
+          { headers, cache: "no-store" }
+        );
+        if (prodRes.ok) {
+          const rows = (await prodRes.json()) as {
+            id: string;
+            price: number | string;
+          }[];
+          const priceMap = new Map(rows.map((r) => [r.id, Number(r.price) || 0]));
+          let sum = 0;
+          for (const item of cleanItems) {
+            const unit = priceMap.get(item.product_id);
+            if (unit != null) sum += unit * item.quantity;
+          }
+          if (sum > 0) {
+            resolvedSubtotal = Math.round(sum * 100) / 100;
+          }
         }
-      );
 
-      if (rpcRes.ok) {
-        const data = (await rpcRes.json()) as {
-          fee: number | string;
-          metres: number | null;
-          deliverable: boolean;
-          discount: number | string;
-          refusal_reason: string | null;
-          breakdown: Record<string, unknown> | null;
-        };
-
-        return {
-          pricing,
-          rpcQuote: {
-            fee: Number(data.fee) || 0,
-            metres: data.metres != null ? Number(data.metres) : null,
-            deliverable: Boolean(data.deliverable),
-            discount: Number(data.discount) || 0,
-            refusal_reason: data.refusal_reason ?? null,
-            breakdown: data.breakdown ?? null,
-          },
-          resolvedSubtotal,
-          packDiscount,
-          liveFromSupabase: true,
-        };
+        if (pricing.packs_enabled) {
+          const packRes = await fetch(`${url}/rest/v1/rpc/packs_in`, {
+            method: "POST",
+            headers,
+            cache: "no-store",
+            body: JSON.stringify({ p_items: cleanItems }),
+          });
+          if (packRes.ok) {
+            const packData = (await packRes.json()) as {
+              saving?: number | string;
+            } | null;
+            if (packData?.saving != null) {
+              packDiscount = Math.max(0, Number(packData.saving) || 0);
+            }
+          }
+        }
       }
     } catch {
-      /* fall back to local TS mirror below */
+      /* keep passed subtotal */
     }
   }
 
   return {
     pricing,
-    rpcQuote: null,
     resolvedSubtotal,
     packDiscount,
     liveFromSupabase,

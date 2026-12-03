@@ -15,20 +15,17 @@ import {
   Minus,
   Plus,
   QrCode,
-  Star,
 } from "./Icons";
 
 interface CatalogBottleCardProps {
   product: CatalogProduct;
   aisleLabel?: string;
-  matchScore?: number | null;
   compact?: boolean;
 }
 
 export function CatalogBottleCard({
   product: p,
   aisleLabel,
-  matchScore,
   compact = false,
 }: CatalogBottleCardProps) {
   const {
@@ -78,13 +75,6 @@ export function CatalogBottleCard({
                 {p.badge}
               </span>
             ) : null}
-
-            {matchScore && !p.out ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-100 text-purple-800 tabular-nums">
-                <Star size={11} weight="fill" />
-                {matchScore}% match
-              </span>
-            ) : null}
           </div>
 
           <div className="flex items-center gap-1 flex-shrink-0">
@@ -113,7 +103,7 @@ export function CatalogBottleCard({
           </div>
         </div>
 
-        {/* Bottle Packshot Link */}
+        {/* Item Image Link */}
         <Link
           href={`/shop/${encodeURIComponent(p.id)}`}
           className={`relative flex items-center justify-center w-full ${
@@ -139,7 +129,7 @@ export function CatalogBottleCard({
         </Link>
       </div>
 
-      {/* Bottle Info & Actions */}
+      {/* Item Info & Actions */}
       <div className="flex-1 flex flex-col justify-between px-4 pb-4 pt-2 border-t border-neutral-100">
         <div>
           <Link
@@ -167,20 +157,13 @@ export function CatalogBottleCard({
         </div>
 
         <div className="mt-3 pt-2.5 border-t border-neutral-100 space-y-2.5">
-          <div className="flex items-baseline justify-between gap-2 tabular-nums">
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-lg font-semibold text-[#141414]">
-                {money(p.price)}
-              </span>
-              {p.compareAt && p.compareAt > p.price && (
-                <span className="text-xs text-neutral-400 line-through">
-                  {money(p.compareAt)}
-                </span>
-              )}
-            </div>
-            {p.stockCount != null && p.stockCount > 3 && !p.out && (
-              <span className="text-[11px] text-neutral-400">
-                {p.stockCount} on shelf
+          <div className="flex items-baseline gap-1.5 tabular-nums">
+            <span className="text-lg font-semibold text-[#141414]">
+              {money(p.price)}
+            </span>
+            {p.compareAt && p.compareAt > p.price && (
+              <span className="text-xs text-neutral-400 line-through">
+                {money(p.compareAt)}
               </span>
             )}
           </div>
@@ -190,7 +173,7 @@ export function CatalogBottleCard({
               href={`/shop/${encodeURIComponent(p.id)}`}
               className="w-full min-h-[38px] rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-600 text-xs font-medium inline-flex items-center justify-center transition-colors duration-150"
             >
-              See alternatives
+              See similar
             </Link>
           ) : (
             <div className="flex items-center gap-2">
@@ -223,7 +206,7 @@ export function CatalogBottleCard({
                   className="flex-1 min-h-[38px] px-3 rounded-full bg-neutral-100 hover:bg-neutral-200 text-[#141414] text-xs font-semibold inline-flex items-center justify-center gap-1 transition-colors duration-150"
                 >
                   <Plus size={13} weight="bold" />
-                  <span>Bag</span>
+                  <span>Cart</span>
                 </button>
               )}
 

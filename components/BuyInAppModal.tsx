@@ -19,7 +19,6 @@ import {
   Trash,
   BeerBottle,
   CaretRight,
-  CheckCircle,
 } from "./Icons";
 
 export function BuyInAppModal() {
@@ -52,12 +51,12 @@ export function BuyInAppModal() {
       ? buyModal.directItems
       : lines;
 
-  const totalBottles = activeItems.reduce((sum, i) => sum + i.quantity, 0);
+  const totalItems = activeItems.reduce((sum, i) => sum + i.quantity, 0);
   const itemsTotal =
     Math.round(
       activeItems.reduce((sum, i) => sum + i.price * i.quantity, 0) * 100
     ) / 100;
-  const isBagBacked = !buyModal.directItems;
+  const isCartBacked = !buyModal.directItems;
 
   return (
     <div
@@ -69,24 +68,19 @@ export function BuyInAppModal() {
         if (e.target === e.currentTarget) closeBuyModal();
       }}
     >
-      <div className="relative w-full sm:max-w-3xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[#141414] text-white border border-white/15 shadow-2xl">
-        {/* Top bar */}
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 sm:px-8 py-5 bg-[#141414]/95 backdrop-blur-md border-b border-neutral-800">
-          <div className="flex items-center gap-3">
+      <div className="relative w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[#141414] text-white border border-white/15 shadow-2xl">
+        {/* Top bar — self-descriptive title only, no description */}
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 sm:px-7 py-5 bg-[#141414]/95 backdrop-blur-md border-b border-neutral-800">
+          <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-makro-yellow text-makro-ink flex items-center justify-center flex-shrink-0">
               <QrCode size={22} weight="duotone" />
             </div>
-            <div>
-              <h2
-                id="lux-buy-modal-title"
-                className="text-lg sm:text-xl font-semibold tracking-tight text-white"
-              >
-                {buyModal.sourceTitle || "Complete your order in the Lux Liquor app"}
-              </h2>
-              <p className="text-xs sm:text-sm text-neutral-400">
-                Orders, live map tracking, and gate PIN handovers run inside the mobile app.
-              </p>
-            </div>
+            <h2
+              id="lux-buy-modal-title"
+              className="text-lg sm:text-xl font-semibold tracking-tight text-white truncate"
+            >
+              {buyModal.sourceTitle || "Scan or tap to order in the Lux Liquor app"}
+            </h2>
           </div>
           <button
             type="button"
@@ -98,23 +92,22 @@ export function BuyInAppModal() {
           </button>
         </div>
 
-        <div className="p-6 sm:p-8 space-y-7">
-          {/* Selected Items & Shelf Price Summary */}
+        <div className="p-6 sm:p-7 space-y-5">
+          {/* Cart Summary */}
           {activeItems.length > 0 && (
             <div className="rounded-2xl bg-[#1b1b1b] border border-neutral-800 p-4 sm:p-5">
               <div className="flex items-center justify-between gap-3 mb-3">
                 <div className="text-xs font-semibold uppercase tracking-wider text-neutral-400 tabular-nums">
-                  Your selection ({totalBottles}{" "}
-                  {totalBottles === 1 ? "item" : "items"})
+                  Your cart ({totalItems} {totalItems === 1 ? "item" : "items"})
                 </div>
-                {isBagBacked && lines.length > 0 && (
+                {isCartBacked && lines.length > 0 && (
                   <button
                     type="button"
                     onClick={clearBag}
                     className="inline-flex items-center gap-1 text-xs text-neutral-400 hover:text-white transition-colors duration-150"
                   >
                     <Trash size={14} />
-                    <span>Clear bag</span>
+                    <span>Clear cart</span>
                   </button>
                 )}
               </div>
@@ -149,13 +142,13 @@ export function BuyInAppModal() {
                             {item.name}
                           </div>
                           <div className="text-xs text-neutral-400 tabular-nums">
-                            {item.size} &bull; {money(item.price)} each
+                            {item.size} &bull; {money(item.price)}
                           </div>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-3 flex-shrink-0">
-                        {isBagBacked ? (
+                        {isCartBacked ? (
                           <div className="inline-flex items-center rounded-full bg-neutral-900 border border-neutral-700 h-8 px-1">
                             <button
                               type="button"
@@ -197,7 +190,7 @@ export function BuyInAppModal() {
 
               <div className="mt-3 pt-3 border-t border-neutral-800 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <div className="text-xs text-neutral-400">Shelf subtotal</div>
+                  <div className="text-xs text-neutral-400">Cart total</div>
                   <div className="text-xl font-semibold text-makro-yellow tabular-nums">
                     {money(itemsTotal)}
                   </div>
@@ -208,7 +201,7 @@ export function BuyInAppModal() {
                   className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-neutral-200 hover:text-makro-yellow underline underline-offset-4 transition-colors duration-150"
                 >
                   <Calculator size={16} weight="duotone" className="text-makro-yellow" />
-                  <span>Calculate delivery fee for this bag</span>
+                  <span>Calculate for your cart</span>
                   <CaretRight
                     size={14}
                     weight="bold"
@@ -219,108 +212,32 @@ export function BuyInAppModal() {
             </div>
           )}
 
-          {/* Dual QR Codes: Android Google Play + iPhone Apple TestFlight */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Dual QR Cards: Self-descriptive titles + QR + Store Button ONLY */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Android Google Play */}
-            <div className="rounded-2xl bg-white text-[#141414] p-5 flex flex-col justify-between gap-4">
-              <div className="flex items-start gap-4">
-                <QrCodeSvg
-                  value={GOOGLE_PLAY_URL}
-                  size={116}
-                  label="QR code to download Lux Liquor on Google Play"
-                />
-                <div className="min-w-0">
-                  <span className="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-700 mb-2">
-                    Android
-                  </span>
-                  <h3 className="text-base font-semibold tracking-tight text-[#141414] mb-1">
-                    Get it on Google Play
-                  </h3>
-                  <p className="text-xs text-neutral-600 leading-relaxed">
-                    Point your Android camera at the QR code or tap below to install from Google Play.
-                  </p>
-                </div>
-              </div>
-              <div className="pt-2 border-t border-neutral-200 flex items-center justify-between gap-3">
-                <StoreBadge type="google-play" size="sm" href={GOOGLE_PLAY_URL} />
-                <span className="text-[11px] text-neutral-500">Direct install</span>
-              </div>
+            <div className="rounded-2xl bg-white text-[#141414] p-5 flex flex-col items-center text-center gap-4">
+              <h3 className="text-base font-semibold tracking-tight text-[#141414]">
+                Scan or tap for Android
+              </h3>
+              <QrCodeSvg
+                value={GOOGLE_PLAY_URL}
+                size={132}
+                label="QR code to download Lux Liquor on Google Play"
+              />
+              <StoreBadge type="google-play" size="sm" href={GOOGLE_PLAY_URL} />
             </div>
 
             {/* iPhone TestFlight */}
-            <div className="rounded-2xl bg-white text-[#141414] p-5 flex flex-col justify-between gap-4">
-              <div className="flex items-start gap-4">
-                <QrCodeSvg
-                  value={TESTFLIGHT_URL}
-                  size={116}
-                  label="QR code to join Lux Liquor on Apple TestFlight"
-                />
-                <div className="min-w-0">
-                  <span className="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-makro-yellow text-makro-ink mb-2">
-                    iPhone &bull; iOS
-                  </span>
-                  <h3 className="text-base font-semibold tracking-tight text-[#141414] mb-1">
-                    Join on Apple TestFlight
-                  </h3>
-                  <p className="text-xs text-neutral-600 leading-relaxed">
-                    Scan with your iPhone camera or open our Apple TestFlight invite link.
-                  </p>
-                </div>
-              </div>
-              <div className="pt-2 border-t border-neutral-200 flex items-center justify-between gap-3">
-                <StoreBadge type="testflight" size="sm" href={TESTFLIGHT_URL} />
-                <Link
-                  href="/download"
-                  onClick={closeBuyModal}
-                  className="text-xs font-medium text-[#141414] underline underline-offset-4 hover:text-neutral-600"
-                >
-                  Full iOS guide
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Step-by-step Instructions */}
-          <div className="rounded-2xl bg-[#1b1b1b] border border-neutral-800 p-5">
-            <div className="text-xs font-semibold uppercase tracking-wider text-makro-yellow mb-3.5">
-              How to install &amp; place your order
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-sm">
-              <div className="flex items-start gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-neutral-800 text-white text-xs font-semibold flex items-center justify-center flex-shrink-0 tabular-nums">
-                  1
-                </span>
-                <p className="text-neutral-300 leading-relaxed">
-                  <strong className="text-white font-semibold">Install the app:</strong>{" "}
-                  Android installs straight from Google Play. On iPhone, install free{" "}
-                  <span className="text-white">Apple TestFlight</span> first, then open our invite link.
-                </p>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-neutral-800 text-white text-xs font-semibold flex items-center justify-center flex-shrink-0 tabular-nums">
-                  2
-                </span>
-                <p className="text-neutral-300 leading-relaxed">
-                  <strong className="text-white font-semibold">Register &amp; pin your gate:</strong>{" "}
-                  Sign in with your phone number, drop your gate pin, and add your bottles.
-                </p>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-neutral-800 text-white text-xs font-semibold flex items-center justify-center flex-shrink-0 tabular-nums">
-                  3
-                </span>
-                <p className="text-neutral-300 leading-relaxed">
-                  <strong className="text-white font-semibold">Pay &amp; receive at the gate:</strong>{" "}
-                  Pay with EcoCash on your phone, Visa/Mastercard swipe, or cash at the gate with your 4-digit code.
-                </p>
-              </div>
-            </div>
-            <div className="mt-4 pt-3.5 border-t border-neutral-800 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-400">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle size={15} weight="duotone" className="text-makro-yellow" />
-                Live shelf prices &amp; stock match the mobile app directly.
-              </span>
-              <span className="tabular-nums">18+ photo ID checked at handover</span>
+            <div className="rounded-2xl bg-white text-[#141414] p-5 flex flex-col items-center text-center gap-4">
+              <h3 className="text-base font-semibold tracking-tight text-[#141414]">
+                Scan or tap for iPhone
+              </h3>
+              <QrCodeSvg
+                value={TESTFLIGHT_URL}
+                size={132}
+                label="QR code to join Lux Liquor on Apple TestFlight"
+              />
+              <StoreBadge type="testflight" size="sm" href={TESTFLIGHT_URL} />
             </div>
           </div>
         </div>
