@@ -2,6 +2,7 @@
 
 import React, {
   useCallback,
+  useDeferredValue,
   useEffect,
   useMemo,
   useRef,
@@ -26,7 +27,8 @@ import {
   rankRecommendedDrinks,
 } from "@/lib/recommendations";
 import { useShopBag } from "./ShopBagProvider";
-import { CatalogBottleCard } from "./CatalogBottleCard";
+import { CatalogBottleCardMemo } from "./CatalogBottleCard";
+import { VirtualizedBottleGrid } from "./VirtualizedBottleGrid";
 import { BrandSelect, type BrandSelectOption } from "./BrandSelect";
 import {
   ArrowsDownUp,
@@ -37,8 +39,6 @@ import {
   Sparkle,
   X,
 } from "./Icons";
-
-const PAGE_SIZE = 24;
 
 type SortMode = "popular" | "price-asc" | "price-desc" | "name-asc";
 type SizeFilter = "all" | "750ml" | "1l" | "small" | "packs";
@@ -98,16 +98,16 @@ export function ShopCatalogClient({
     initialAisle || "all"
   );
   const [query, setQuery] = useState<string>(initialQuery);
+  const deferredQuery = useDeferredValue(query);
   const [inStockOnly, setInStockOnly] = useState<boolean>(false);
   const [underMedian, setUnderMedian] = useState<boolean>(false);
   const [offersOnly, setOffersOnly] = useState<boolean>(false);
   const [savedOnly, setSavedOnly] = useState<boolean>(false);
   const [sizeFilter, setSizeFilter] = useState<SizeFilter>("all");
   const [sortMode, setSortMode] = useState<SortMode>("popular");
-  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
-  const { savedIds, subtotal } = useShopBag();
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const { savedIds, savedSet, qtyMap, subtotal } = useShopBag();
+  const listingsAnchorRef = useRef<HTMLDivElement | null>(null);
 
   const aisles = snapshot.aisles;
   const products = snapshot.products;
@@ -119,6 +119,10 @@ export function ShopCatalogClient({
   }, [aisles]);
 
   const aisleById = useCallback((id: string) => aisleMap.get(id), [aisleMap]);
+  const aisleLabelById = useCallback(
+    (id: string) => aisleMap.get(id)?.label,
+    [aisleMap]
+  );
 
   // Per-category counts
   const aisleCounts = useMemo(() => {
@@ -137,6 +141,19 @@ export function ShopCatalogClient({
     return counts;
   }, [products]);
 
+  const handleSelectAisle = useCallback((nextAisle: string) => {
+    setSelectedAisle(nextAisle);
+    if (typeof window !== "undefined") {
+      const anchor = listingsAnchorRef.current;
+      if (anchor) {
+        const anchorTop = anchor.getBoundingClientRect().top + window.scrollY - 170;
+        if (window.scrollY > Math.max(260, anchorTop)) {
+          window.scrollTo({ top: Math.max(0, anchorTop), behavior: "instant" as ScrollBehavior });
+        }
+      }
+    }
+  }, []);
+
   const aisleScopedProducts = useMemo(() => {
     if (selectedAisle === "all") return products;
     return products.filter((p) => p.aisle === selectedAisle);
@@ -154,14 +171,16 @@ export function ShopCatalogClient({
 
   const suggestedAisles = useMemo(
     () =>
-      query.trim()
-        ? matchAisles(aisles, query).filter((a) => a.id !== selectedAisle)
+      deferredQuery.trim()
+        ? matchAisles(aisles, deferredQuery).filter(
+            (a) => a.id !== selectedAisle
+          )
         : [],
-    [aisles, query, selectedAisle]
+    [aisles, deferredQuery, selectedAisle]
   );
 
   const filteredProducts = useMemo(() => {
-    let list = searchProducts(searchIndex, query);
+    let list = searchProducts(searchIndex, deferredQuery);
 
     if (inStockOnly) {
       list = list.filter((p) => !p.out);
@@ -175,7 +194,7 @@ export function ShopCatalogClient({
       );
     }
     if (savedOnly) {
-      list = list.filter((p) => savedIds.includes(p.id));
+      list = list.filter((p) => savedSet.has(p.id));
     }
     if (sizeFilter !== "all") {
       list = list.filter((p) => matchesSizeBucket(p.size, sizeFilter));
@@ -195,7 +214,7 @@ export function ShopCatalogClient({
       return [...list].sort((a, b) => a.name.localeCompare(b.name));
     }
 
-    if (!query.trim()) {
+    if (!deferredQuery.trim()) {
       return [...list].sort((a, b) => {
         if (a.out !== b.out) return a.out ? 1 : -1;
         const popDiff =
@@ -209,13 +228,13 @@ export function ShopCatalogClient({
     return list;
   }, [
     searchIndex,
-    query,
+    deferredQuery,
     inStockOnly,
     underMedian,
     underCap,
     offersOnly,
     savedOnly,
-    savedIds,
+    savedSet,
     sizeFilter,
     sortMode,
     snapshot.popularCounts,
@@ -247,43 +266,6 @@ export function ShopCatalogClient({
     savedIds,
   ]);
 
-  useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
-  }, [
-    selectedAisle,
-    query,
-    inStockOnly,
-    underMedian,
-    offersOnly,
-    savedOnly,
-    sizeFilter,
-    sortMode,
-  ]);
-
-  const hasMore = visibleCount < filteredProducts.length;
-  useEffect(() => {
-    const node = sentinelRef.current;
-    if (!node || !hasMore) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const latest = entries[entries.length - 1];
-        if (latest?.isIntersecting) {
-          setVisibleCount((prev) =>
-            Math.min(filteredProducts.length, prev + PAGE_SIZE)
-          );
-        }
-      },
-      { rootMargin: "640px 0px" }
-    );
-    obs.observe(node);
-    return () => obs.disconnect();
-  }, [hasMore, filteredProducts.length]);
-
-  const visibleProducts = useMemo(
-    () => filteredProducts.slice(0, visibleCount),
-    [filteredProducts, visibleCount]
-  );
-
   const activeAisleObj =
     selectedAisle !== "all" ? aisleMap.get(selectedAisle) : undefined;
   const activeBannerSrc = resolveBannerSrc(activeAisleObj?.cover);
@@ -307,11 +289,30 @@ export function ShopCatalogClient({
 
   return (
     <div className="min-h-screen bg-neutral-50 text-[#141414] pb-28">
-      {/* Clean Dark Header Band — No Eyebrow, Self-Descriptive Title Only */}
-      <section className="pt-24 sm:pt-28 pb-9 bg-[#101010] text-white border-b border-neutral-900">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      {/* Top Header Band — Uses Cropped Category Cover Artwork as Background When Selected */}
+      <section className="relative overflow-hidden pt-24 sm:pt-28 pb-9 bg-[#101010] text-white border-b border-neutral-900">
+        {activeBannerSrc && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-y-0 right-0 w-[78%] sm:w-[60%] lg:w-[54%] overflow-hidden pointer-events-none select-none"
+          >
+            {/* Crops strictly to the right studio bottles scene, excluding left baked-in banner text */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              key={activeBannerSrc}
+              src={activeBannerSrc}
+              alt=""
+              decoding="async"
+              className="absolute inset-y-0 right-0 h-full w-[212%] max-w-none object-cover object-[center_36%] opacity-90"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#101010] via-[#101010]/80 sm:via-[#101010]/45 to-[#101010]/15" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#101010]/75 via-transparent to-[#101010]/60" />
+          </div>
+        )}
+
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white drop-shadow-sm">
               {activeAisleObj ? activeAisleObj.name : "Shop drinks"}
             </h1>
 
@@ -322,7 +323,7 @@ export function ShopCatalogClient({
                     ? `/delivery-fee?subtotal=${subtotal.toFixed(2)}`
                     : "/delivery-fee"
                 }
-                className="group inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-[#181818] hover:bg-neutral-800 border border-neutral-800 text-xs sm:text-sm font-medium text-white transition-colors duration-150"
+                className="group inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-full bg-[#141414]/90 backdrop-blur-md hover:bg-[#202020] border border-white/15 text-xs sm:text-sm font-medium text-white shadow-sm transition-colors duration-150"
               >
                 <Calculator
                   size={18}
@@ -333,7 +334,7 @@ export function ShopCatalogClient({
                 <CaretRight
                   size={14}
                   weight="bold"
-                  className="text-neutral-400 transition-transform duration-150 group-hover:translate-x-0.5"
+                  className="text-neutral-300 transition-transform duration-150 group-hover:translate-x-0.5"
                 />
               </Link>
             </div>
@@ -356,7 +357,7 @@ export function ShopCatalogClient({
                   : "Search drinks, mixers, or sizes (e.g. Jameson, Schweppes, 750ml)…"
               }
               aria-label="Search drinks"
-              className="w-full h-12 pl-11 pr-11 rounded-full bg-[#181818] border border-neutral-700 focus:border-makro-yellow text-white placeholder:text-neutral-500 text-sm sm:text-base focus:outline-none transition-colors duration-150"
+              className="w-full h-12 pl-11 pr-11 rounded-full bg-[#141414]/90 backdrop-blur-md border border-white/15 focus:border-makro-yellow text-white placeholder:text-neutral-400 text-sm sm:text-base focus:outline-none transition-colors duration-150"
             />
             {query && (
               <button
@@ -373,13 +374,13 @@ export function ShopCatalogClient({
           {/* Matching categories when searching inside one category */}
           {suggestedAisles.length > 0 && (
             <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-neutral-400">Also in:</span>
+              <span className="text-neutral-300">Also in:</span>
               {suggestedAisles.map((a) => (
                 <button
                   key={a.id}
                   type="button"
-                  onClick={() => setSelectedAisle(a.id)}
-                  className="px-3 py-1 rounded-full bg-makro-yellow/15 text-makro-yellow border border-makro-yellow/30 hover:bg-makro-yellow hover:text-makro-ink font-medium transition-colors duration-150"
+                  onClick={() => handleSelectAisle(a.id)}
+                  className="px-3 py-1 rounded-full bg-makro-yellow text-makro-ink font-semibold hover:bg-makro-yellowHover transition-colors duration-150"
                 >
                   {a.label}
                 </button>
@@ -389,10 +390,10 @@ export function ShopCatalogClient({
         </div>
       </section>
 
-      {/* Sticky Categories + Filters Bar (has its own internal padding & bottom border) */}
+      {/* Sticky Categories + Filters Bar */}
       <div className="sticky top-16 sm:top-20 z-30 bg-white/95 backdrop-blur-md border-b border-neutral-200 shadow-[0_2px_12px_rgba(0,0,0,0.03)] m-0">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 py-3.5 space-y-3">
-          {/* Redesigned Category Pills Rail */}
+          {/* Category Pills Rail */}
           <div
             role="tablist"
             aria-label="Drink categories"
@@ -402,7 +403,7 @@ export function ShopCatalogClient({
               type="button"
               role="tab"
               aria-selected={selectedAisle === "all"}
-              onClick={() => setSelectedAisle("all")}
+              onClick={() => handleSelectAisle("all")}
               className={`h-10 pl-2 pr-3.5 rounded-full inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold whitespace-nowrap flex-shrink-0 border transition-all duration-150 ${
                 selectedAisle === "all"
                   ? "bg-[#141414] text-white border-[#141414] shadow-sm"
@@ -439,7 +440,7 @@ export function ShopCatalogClient({
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setSelectedAisle(a.id)}
+                  onClick={() => handleSelectAisle(a.id)}
                   className={`h-10 pl-2 pr-3.5 rounded-full inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold whitespace-nowrap flex-shrink-0 border transition-all duration-150 ${
                     active
                       ? "bg-[#141414] text-white border-[#141414] shadow-sm"
@@ -469,7 +470,7 @@ export function ShopCatalogClient({
             })}
           </div>
 
-          {/* Redesigned Filter Pills & Custom Branded Dropdowns */}
+          {/* Filter Pills & Custom Branded Dropdowns */}
           <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2.5 border-t border-neutral-100">
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -587,20 +588,11 @@ export function ShopCatalogClient({
         </div>
       </div>
 
-      {/* Full-Window-Width Category Cover Image — Zero Margin/Padding, Flush to Border Above */}
-      {activeBannerSrc && !query.trim() && (
-        <div className="w-full m-0 p-0 leading-none border-b border-neutral-200 bg-[#141414]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={activeBannerSrc}
-            alt={activeAisleObj?.name || ""}
-            className="block w-full h-auto m-0 p-0 select-none"
-          />
-        </div>
-      )}
-
-      {/* Listings Container (with its own internal top padding) */}
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 pt-8 sm:pt-10">
+      {/* Window-Virtualized Listings Container */}
+      <div
+        ref={listingsAnchorRef}
+        className="mx-auto max-w-7xl px-5 sm:px-8 pt-8 sm:pt-10"
+      >
         {/* Personalized Recommendations Rail when browsing All Drinks */}
         {selectedAisle === "all" &&
           !anyFilterActive &&
@@ -616,10 +608,12 @@ export function ShopCatalogClient({
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
                 {personalizedRail.slice(0, 6).map((item) => (
-                  <CatalogBottleCard
+                  <CatalogBottleCardMemo
                     key={`rec-${item.id}`}
                     product={item}
-                    aisleLabel={aisleById(item.aisle)?.label}
+                    aisleLabel={aisleLabelById(item.aisle)}
+                    qty={qtyMap.get(item.id) ?? 0}
+                    saved={savedSet.has(item.id)}
                     compact
                   />
                 ))}
@@ -627,7 +621,7 @@ export function ShopCatalogClient({
             </div>
           )}
 
-        {/* Empty State */}
+        {/* Empty State vs Window-Virtualized Grid */}
         {filteredProducts.length === 0 ? (
           <div className="py-20 text-center rounded-3xl bg-white border border-neutral-200 px-6">
             <h2 className="text-xl font-semibold text-[#141414] mb-2">
@@ -644,7 +638,7 @@ export function ShopCatalogClient({
                 onClick={() => {
                   clearAllFilters();
                   if (selectedAisle !== "all" && query.trim()) {
-                    setSelectedAisle("all");
+                    handleSelectAisle("all");
                   }
                 }}
                 className="min-h-[42px] px-5 rounded-full bg-[#141414] text-white text-sm font-semibold hover:bg-neutral-800 transition-colors"
@@ -654,7 +648,7 @@ export function ShopCatalogClient({
               {selectedAisle !== "all" && (
                 <button
                   type="button"
-                  onClick={() => setSelectedAisle("all")}
+                  onClick={() => handleSelectAisle("all")}
                   className="min-h-[42px] px-5 rounded-full bg-neutral-100 text-[#141414] text-sm font-semibold hover:bg-neutral-200 transition-colors"
                 >
                   View all drinks
@@ -663,42 +657,10 @@ export function ShopCatalogClient({
             </div>
           </div>
         ) : (
-          <>
-            {/* Infinite Scroll Drinks Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-              {visibleProducts.map((p) => (
-                <CatalogBottleCard
-                  key={p.id}
-                  product={p}
-                  aisleLabel={aisleById(p.aisle)?.label}
-                />
-              ))}
-            </div>
-
-            {/* Infinite Scroll Sentinel & Load More Button */}
-            <div
-              ref={sentinelRef}
-              className="mt-12 flex flex-col items-center justify-center gap-3 text-center"
-            >
-              <p className="text-xs text-neutral-500 tabular-nums">
-                Showing {visibleProducts.length} of {filteredProducts.length}{" "}
-                items
-              </p>
-              {hasMore && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    setVisibleCount((prev) =>
-                      Math.min(filteredProducts.length, prev + PAGE_SIZE)
-                    )
-                  }
-                  className="min-h-[44px] px-6 rounded-full bg-white hover:bg-neutral-100 border border-neutral-300 text-sm font-semibold text-[#141414] transition-colors duration-150"
-                >
-                  Show more
-                </button>
-              )}
-            </div>
-          </>
+          <VirtualizedBottleGrid
+            products={filteredProducts}
+            aisleLabelById={aisleLabelById}
+          />
         )}
       </div>
     </div>

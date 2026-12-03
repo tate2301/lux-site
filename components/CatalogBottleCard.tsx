@@ -1,13 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { memo } from "react";
 import Link from "next/link";
 import {
   type CatalogProduct,
   money,
   resolveShotSrc,
 } from "@/lib/catalog-types";
-import { useShopBag } from "./ShopBagProvider";
+import { useShopBag, useShopBagActions } from "./ShopBagProvider";
 import {
   BeerBottle,
   Eye,
@@ -17,61 +17,65 @@ import {
   QrCode,
 } from "./Icons";
 
-interface CatalogBottleCardProps {
+export interface CatalogBottleCardViewProps {
   product: CatalogProduct;
   aisleLabel?: string;
   compact?: boolean;
+  qty: number;
+  saved: boolean;
 }
 
-export function CatalogBottleCard({
+/**
+ * Memoized card view driven purely by primitive `qty` / `saved` props + stable
+ * action callbacks so scrolling and cart updates never re-render unrelated cards.
+ */
+export const CatalogBottleCardMemo = memo(function CatalogBottleCardView({
   product: p,
   aisleLabel,
   compact = false,
-}: CatalogBottleCardProps) {
+  qty,
+  saved,
+}: CatalogBottleCardViewProps) {
   const {
-    quantityOf,
     addItem,
     setQuantity,
-    isSaved,
     toggleSaved,
     openPreview,
     openBuyModal,
-  } = useShopBag();
+  } = useShopBagActions();
 
   const imgSrc = resolveShotSrc(p.shot);
-  const qty = quantityOf(p.id);
-  const saved = isSaved(p.id);
 
   return (
-    <article className="group relative flex flex-col rounded-2xl bg-white text-[#141414] border border-neutral-200/90 hover:border-neutral-300 shadow-sm hover:shadow-md transition-[border-color,box-shadow] duration-150 overflow-hidden">
+    <article className="group relative flex flex-col rounded-2xl bg-white text-[#141414] border border-neutral-200/90 hover:border-neutral-300 shadow-sm transition-colors duration-150 overflow-hidden h-full">
       {/* Top badges & quick actions */}
       <div className="relative bg-white pt-3 px-3">
-        <div className="flex items-start justify-between gap-2 z-10 relative">
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex items-center justify-between gap-2 z-10 relative min-h-[32px]">
+          <div className="flex items-center gap-1.5 overflow-hidden">
             {p.out ? (
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-neutral-200 text-neutral-600">
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-neutral-200 text-neutral-600 whitespace-nowrap">
                 Out of stock
               </span>
             ) : p.low ? (
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 tabular-nums">
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 tabular-nums whitespace-nowrap">
                 {p.low}
               </span>
             ) : /chilled/i.test(p.stock) ? (
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-900">
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-900 whitespace-nowrap">
                 Chilled
               </span>
             ) : (
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-800">
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-800 whitespace-nowrap">
                 In stock
               </span>
             )}
 
             {p.compareAt && p.compareAt > p.price ? (
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-700 tabular-nums">
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-700 tabular-nums whitespace-nowrap">
                 Save {money(p.compareAt - p.price)}
               </span>
             ) : p.badge ? (
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-makro-yellow text-makro-ink">
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-makro-yellow text-makro-ink truncate">
                 {p.badge}
               </span>
             ) : null}
@@ -106,6 +110,7 @@ export function CatalogBottleCard({
         {/* Item Image Link */}
         <Link
           href={`/shop/${encodeURIComponent(p.id)}`}
+          prefetch={false}
           className={`relative flex items-center justify-center w-full ${
             compact ? "h-40" : "h-48 sm:h-52"
           } py-3 focus:outline-none`}
@@ -117,7 +122,9 @@ export function CatalogBottleCard({
               src={imgSrc}
               alt={`${p.name} ${p.size}`}
               loading="lazy"
-              className={`max-h-full max-w-[82%] object-contain select-none transition-transform duration-200 group-hover:scale-[1.04] ${
+              decoding="async"
+              draggable={false}
+              className={`max-h-full max-w-[82%] object-contain select-none ${
                 p.out ? "opacity-45 grayscale" : ""
               }`}
             />
@@ -134,22 +141,23 @@ export function CatalogBottleCard({
         <div>
           <Link
             href={`/shop/${encodeURIComponent(p.id)}`}
+            prefetch={false}
             className="block focus:outline-none"
           >
-            <h3 className="text-sm sm:text-[15px] font-semibold tracking-tight text-[#141414] leading-snug line-clamp-2 group-hover:underline underline-offset-2">
+            <h3 className="min-h-[2.5rem] text-sm sm:text-[15px] font-semibold tracking-tight text-[#141414] leading-snug line-clamp-2 group-hover:underline underline-offset-2">
               {p.name}
             </h3>
           </Link>
-          <div className="mt-1 flex items-center gap-1.5 text-xs text-neutral-500 tabular-nums">
-            <span>{p.size}</span>
+          <div className="mt-1 h-4 flex items-center gap-1.5 text-xs text-neutral-500 tabular-nums overflow-hidden">
+            <span className="flex-shrink-0">{p.size}</span>
             {p.abv ? (
               <>
-                <span>&bull;</span>
-                <span>{p.abv}</span>
+                <span className="flex-shrink-0">&bull;</span>
+                <span className="truncate">{p.abv}</span>
               </>
             ) : aisleLabel ? (
               <>
-                <span>&bull;</span>
+                <span className="flex-shrink-0">&bull;</span>
                 <span className="truncate">{aisleLabel}</span>
               </>
             ) : null}
@@ -171,6 +179,7 @@ export function CatalogBottleCard({
           {p.out ? (
             <Link
               href={`/shop/${encodeURIComponent(p.id)}`}
+              prefetch={false}
               className="w-full min-h-[38px] rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-600 text-xs font-medium inline-flex items-center justify-center transition-colors duration-150"
             >
               See similar
@@ -243,5 +252,28 @@ export function CatalogBottleCard({
         </div>
       </div>
     </article>
+  );
+});
+
+interface CatalogBottleCardProps {
+  product: CatalogProduct;
+  aisleLabel?: string;
+  compact?: boolean;
+}
+
+export function CatalogBottleCard({
+  product,
+  aisleLabel,
+  compact = false,
+}: CatalogBottleCardProps) {
+  const { quantityOf, isSaved } = useShopBag();
+  return (
+    <CatalogBottleCardMemo
+      product={product}
+      aisleLabel={aisleLabel}
+      compact={compact}
+      qty={quantityOf(product.id)}
+      saved={isSaved(product.id)}
+    />
   );
 }

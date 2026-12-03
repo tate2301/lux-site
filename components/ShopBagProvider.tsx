@@ -28,13 +28,7 @@ interface BuyModalState {
   sourceTitle?: string;
 }
 
-interface ShopBagContextValue {
-  lines: BagLine[];
-  savedIds: string[];
-  itemCount: number;
-  subtotal: number;
-  quantityOf: (productId: string) => number;
-  isSaved: (productId: string) => boolean;
+export interface ShopBagActionsValue {
   addItem: (
     product: Pick<
       CatalogProduct,
@@ -49,16 +43,28 @@ interface ShopBagContextValue {
   ) => void;
   openBuyModal: (opts?: { items?: BagLine[]; title?: string }) => void;
   closeBuyModal: () => void;
-  buyModal: BuyModalState;
-  previewProduct: CatalogProduct | null;
   openPreview: (product: CatalogProduct) => void;
   closePreview: () => void;
+}
+
+interface ShopBagContextValue extends ShopBagActionsValue {
+  lines: BagLine[];
+  savedIds: string[];
+  qtyMap: ReadonlyMap<string, number>;
+  savedSet: ReadonlySet<string>;
+  itemCount: number;
+  subtotal: number;
+  quantityOf: (productId: string) => number;
+  isSaved: (productId: string) => boolean;
+  buyModal: BuyModalState;
+  previewProduct: CatalogProduct | null;
 }
 
 const BAG_STORAGE_KEY = "lux.web.bag.v1";
 const SAVED_STORAGE_KEY = "lux.web.saved.v1";
 
 const Ctx = createContext<ShopBagContextValue | null>(null);
+const ActionsCtx = createContext<ShopBagActionsValue | null>(null);
 
 export function ShopBagProvider({ children }: { children: React.ReactNode }) {
   const [lines, setLines] = useState<BagLine[]>([]);
@@ -211,6 +217,38 @@ export function ShopBagProvider({ children }: { children: React.ReactNode }) {
     setPreviewProduct(null);
   }, []);
 
+  // Stable actions object — never changes across renders so memoized cards don't re-render
+  const actionsValue = useMemo<ShopBagActionsValue>(
+    () => ({
+      addItem,
+      setQuantity,
+      clearBag,
+      toggleSaved,
+      openBuyModal,
+      closeBuyModal,
+      openPreview,
+      closePreview,
+    }),
+    [
+      addItem,
+      setQuantity,
+      clearBag,
+      toggleSaved,
+      openBuyModal,
+      closeBuyModal,
+      openPreview,
+      closePreview,
+    ]
+  );
+
+  const qtyMap = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const l of lines) m.set(l.id, l.quantity);
+    return m;
+  }, [lines]);
+
+  const savedSet = useMemo(() => new Set(savedIds), [savedIds]);
+
   const itemCount = useMemo(
     () => lines.reduce((sum, l) => sum + l.quantity, 0),
     [lines]
@@ -225,62 +263,63 @@ export function ShopBagProvider({ children }: { children: React.ReactNode }) {
   );
 
   const quantityOf = useCallback(
-    (productId: string) =>
-      lines.find((l) => l.id === productId)?.quantity ?? 0,
-    [lines]
+    (productId: string) => qtyMap.get(productId) ?? 0,
+    [qtyMap]
   );
 
   const isSaved = useCallback(
-    (productId: string) => savedIds.includes(productId),
-    [savedIds]
+    (productId: string) => savedSet.has(productId),
+    [savedSet]
   );
 
   const value = useMemo<ShopBagContextValue>(
     () => ({
+      ...actionsValue,
       lines,
       savedIds,
+      qtyMap,
+      savedSet,
       itemCount,
       subtotal,
       quantityOf,
       isSaved,
-      addItem,
-      setQuantity,
-      clearBag,
-      toggleSaved,
-      openBuyModal,
-      closeBuyModal,
       buyModal,
       previewProduct,
-      openPreview,
-      closePreview,
     }),
     [
+      actionsValue,
       lines,
       savedIds,
+      qtyMap,
+      savedSet,
       itemCount,
       subtotal,
       quantityOf,
       isSaved,
-      addItem,
-      setQuantity,
-      clearBag,
-      toggleSaved,
-      openBuyModal,
-      closeBuyModal,
       buyModal,
       previewProduct,
-      openPreview,
-      closePreview,
     ]
   );
 
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return (
+    <ActionsCtx.Provider value={actionsValue}>
+      <Ctx.Provider value={value}>{children}</Ctx.Provider>
+    </ActionsCtx.Provider>
+  );
 }
 
 export function useShopBag(): ShopBagContextValue {
   const ctx = useContext(Ctx);
   if (!ctx) {
     throw new Error("useShopBag must be used inside <ShopBagProvider>");
+  }
+  return ctx;
+}
+
+export function useShopBagActions(): ShopBagActionsValue {
+  const ctx = useContext(ActionsCtx);
+  if (!ctx) {
+    throw new Error("useShopBagActions must be used inside <ShopBagProvider>");
   }
   return ctx;
 }
