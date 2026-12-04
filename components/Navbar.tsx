@@ -11,7 +11,7 @@ export function Navbar() {
   const { itemCount, openBuyModal } = useShopBag();
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#101010]/85 backdrop-blur-xl border-b border-white/10">
+    <header className="energy-nav fixed top-0 left-0 right-0 z-50 bg-[#101010]/85 backdrop-blur-xl border-b border-white/10">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <nav className="h-16 sm:h-20 flex items-center justify-between">
           <Link

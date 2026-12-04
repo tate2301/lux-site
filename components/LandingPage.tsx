@@ -1,3 +1,4 @@
+import { EnergyRibbon } from "./BrandEnergy";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -182,6 +183,8 @@ export function LandingPage() {
           </a>
         </div>
       </section>
+
+      <EnergyRibbon />
 
       <section
         id="discover"

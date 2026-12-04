@@ -1,8 +1,13 @@
+import { EnergyRibbon } from "@/components/BrandEnergy";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { StoreBadge, TESTFLIGHT_URL, GOOGLE_PLAY_URL } from "@/components/StoreBadges";
+import {
+  StoreBadge,
+  TESTFLIGHT_URL,
+  GOOGLE_PLAY_URL,
+} from "@/components/StoreBadges";
 import { PhoneMockup } from "@/components/PhoneMockup";
 import { BrandMarquee } from "@/components/BrandMarquee";
 import {
@@ -43,9 +48,9 @@ export default function DownloadPage() {
   ];
 
   return (
-    <div className="flex flex-col w-full overflow-hidden bg-[#101010] text-white">
+    <div className="energy-marketing energy-download flex flex-col w-full overflow-hidden bg-[#101010] text-white">
       {/* Visual 2-Column Hero */}
-      <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 bg-[#101010] overflow-hidden">
+      <section className="energy-marketing-hero relative pt-28 sm:pt-36 pb-20 sm:pb-28 bg-[#101010] overflow-hidden">
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
             <div className="lg:col-span-7">
@@ -59,24 +64,33 @@ export default function DownloadPage() {
                   />
                 </div>
                 <div>
-                  <div className="text-xl font-semibold text-white">Lux Liquor</div>
+                  <div className="text-xl font-semibold text-white">
+                    Lux Liquor
+                  </div>
                   <div className="text-sm text-neutral-400">
-                    Harare &amp; Beyond &bull; Google Play &amp; Apple TestFlight
+                    Harare &amp; Beyond &bull; Google Play &amp; Apple
+                    TestFlight
                   </div>
                 </div>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white leading-[1.06] mb-5">
-                Get Lux Liquor on your phone.
+                Good evenings start on your phone.
               </h1>
 
               <p className="text-lg sm:text-xl text-neutral-400 leading-relaxed max-w-2xl mb-10">
-                Get the Android app on Google Play, or join our iPhone beta through Apple TestFlight. We&apos;re live in Ruwa now, with more areas in and around Harare going live soon.
+                Get the Android app on Google Play, or join our iPhone beta
+                through Apple TestFlight. We&apos;re live in Ruwa now, with more
+                areas in and around Harare going live soon.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
                 <StoreBadge type="testflight" size="lg" href={TESTFLIGHT_URL} />
-                <StoreBadge type="google-play" size="lg" href={GOOGLE_PLAY_URL} />
+                <StoreBadge
+                  type="google-play"
+                  size="lg"
+                  href={GOOGLE_PLAY_URL}
+                />
               </div>
             </div>
 
@@ -109,6 +123,7 @@ export default function DownloadPage() {
           </div>
         </div>
       </section>
+      <EnergyRibbon />
 
       {/* Stocked Liquor Brands Strip */}
       <BrandMarquee />
@@ -121,7 +136,8 @@ export default function DownloadPage() {
               Installing on iPhone with TestFlight.
             </h2>
             <p className="text-base text-neutral-600">
-              You only set up TestFlight once. Updates come through automatically after that.
+              You only set up TestFlight once. Updates come through
+              automatically after that.
             </p>
           </div>
 
@@ -154,7 +170,8 @@ export default function DownloadPage() {
 
           <div className="mt-14 pt-8 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4">
             <p className="text-sm text-neutral-600">
-              Ready on your iPhone? Tap below to open the invite directly in TestFlight.
+              Ready on your iPhone? Tap below to open the invite directly in
+              TestFlight.
             </p>
             <a
               href={TESTFLIGHT_URL}
@@ -170,7 +187,10 @@ export default function DownloadPage() {
       </section>
 
       {/* Android & Partners Visual Split */}
-      <section id="android" className="scroll-mt-24 py-24 bg-[#101010] text-white">
+      <section
+        id="android"
+        className="scroll-mt-24 py-24 bg-[#101010] text-white"
+      >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             {/* Android Card */}
@@ -183,9 +203,14 @@ export default function DownloadPage() {
                   Get it on Google Play.
                 </h2>
                 <p className="text-sm sm:text-base text-neutral-400 leading-relaxed mb-6 max-w-sm">
-                  Lux Liquor is on the Google Play Store. Install the app and register with your phone number to order.
+                  Lux Liquor is on the Google Play Store. Install the app and
+                  register with your phone number to order.
                 </p>
-                <StoreBadge type="google-play" size="md" href={GOOGLE_PLAY_URL} />
+                <StoreBadge
+                  type="google-play"
+                  size="md"
+                  href={GOOGLE_PLAY_URL}
+                />
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -206,7 +231,8 @@ export default function DownloadPage() {
                   Looking for Lux Partners?
                 </h2>
                 <p className="text-sm sm:text-base text-neutral-400 leading-relaxed mb-6 max-w-sm">
-                  Delivery partners with a bike or vehicle, along with partner shops, use the Lux Partners app.
+                  Delivery partners with a bike or vehicle, along with partner
+                  shops, use the Lux Partners app.
                 </p>
                 <Link
                   href="/partners"

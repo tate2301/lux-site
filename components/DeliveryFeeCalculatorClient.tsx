@@ -1,5 +1,6 @@
 "use client";
 
+import { EnergyArt } from "./BrandEnergy";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { type PublicPricingConfig, money } from "@/lib/catalog-types";
@@ -66,10 +67,10 @@ export function DeliveryFeeCalculatorClient({
   });
 
   const [orderAmount, setOrderAmount] = useState<number>(
-    initialSubtotal && initialSubtotal > 0 ? initialSubtotal : 25
+    initialSubtotal && initialSubtotal > 0 ? initialSubtotal : 25,
   );
   const [userEditedAmount, setUserEditedAmount] = useState<boolean>(
-    Boolean(initialSubtotal && initialSubtotal > 0)
+    Boolean(initialSubtotal && initialSubtotal > 0),
   );
   const [usingCartItems, setUsingCartItems] = useState<boolean>(false);
 
@@ -81,7 +82,7 @@ export function DeliveryFeeCalculatorClient({
   }, [cartTotal, userEditedAmount]);
 
   const [serverQuote, setServerQuote] = useState<DeliveryQuoteBreakdown | null>(
-    null
+    null,
   );
   const [quotingServer, setQuotingServer] = useState<boolean>(false);
   const quoteSeqRef = useRef(0);
@@ -92,9 +93,9 @@ export function DeliveryFeeCalculatorClient({
         pricing,
         selectedPlace.lat,
         selectedPlace.lng,
-        orderAmount
+        orderAmount,
       ),
-    [pricing, selectedPlace.lat, selectedPlace.lng, orderAmount]
+    [pricing, selectedPlace.lat, selectedPlace.lng, orderAmount],
   );
 
   useEffect(() => {
@@ -149,7 +150,13 @@ export function DeliveryFeeCalculatorClient({
     return () => {
       window.clearTimeout(timer);
     };
-  }, [selectedPlace.lat, selectedPlace.lng, orderAmount, usingCartItems, lines]);
+  }, [
+    selectedPlace.lat,
+    selectedPlace.lng,
+    orderAmount,
+    usingCartItems,
+    lines,
+  ]);
 
   const quote = serverQuote ?? localQuote;
 
@@ -173,8 +180,8 @@ export function DeliveryFeeCalculatorClient({
       try {
         const res = await fetch(
           `/api/places?q=${encodeURIComponent(q)}&session=${encodeURIComponent(
-            sessionTokenRef.current
-          )}`
+            sessionTokenRef.current,
+          )}`,
         );
         if (res.ok && active) {
           const data = (await res.json()) as {
@@ -216,12 +223,17 @@ export function DeliveryFeeCalculatorClient({
       try {
         const res = await fetch(
           `/api/places?placeId=${encodeURIComponent(
-            item.placeId
-          )}&session=${encodeURIComponent(sessionTokenRef.current)}`
+            item.placeId,
+          )}&session=${encodeURIComponent(sessionTokenRef.current)}`,
         );
         if (res.ok) {
           const data = (await res.json()) as {
-            place?: { name: string; address: string; lat: number; lng: number } | null;
+            place?: {
+              name: string;
+              address: string;
+              lat: number;
+              lng: number;
+            } | null;
           };
           if (data.place) {
             setSelectedPlace({
@@ -237,7 +249,7 @@ export function DeliveryFeeCalculatorClient({
           }
         }
         setLocationError(
-          "Couldn't find that exact street. Pick the closest area below."
+          "Couldn't find that exact street. Pick the closest area below.",
         );
       } catch {
         setLocationError("Check your connection or pick an area below.");
@@ -277,7 +289,12 @@ export function DeliveryFeeCalculatorClient({
           const res = await fetch(`/api/places?lat=${lat}&lng=${lng}`);
           if (res.ok) {
             const data = (await res.json()) as {
-              place?: { name: string; address: string; lat: number; lng: number };
+              place?: {
+                name: string;
+                address: string;
+                lat: number;
+                lng: number;
+              };
             };
             if (data.place) {
               setSelectedPlace({
@@ -304,10 +321,10 @@ export function DeliveryFeeCalculatorClient({
       () => {
         setLocating(false);
         setLocationError(
-          "Location access was declined. Type your street or select an area below."
+          "Location access was declined. Type your street or select an area below.",
         );
       },
-      { enableHighAccuracy: true, timeout: 10000 }
+      { enableHighAccuracy: true, timeout: 10000 },
     );
   };
 
@@ -322,25 +339,34 @@ export function DeliveryFeeCalculatorClient({
 
   const effectiveItems = Math.max(0, orderAmount - quote.packDiscount);
   const grandTotal =
-    Math.round(
-      (effectiveItems + (quote.deliverable ? quote.fee : 0)) * 100
-    ) / 100;
+    Math.round((effectiveItems + (quote.deliverable ? quote.fee : 0)) * 100) /
+    100;
 
   return (
-    <div className="min-h-screen bg-neutral-50 text-[#141414] pb-28">
-      {/* Dark Header */}
-      <section className="pt-24 sm:pt-28 pb-10 bg-[#101010] text-white border-b border-neutral-900">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <div className="energy-delivery min-h-screen bg-neutral-50 text-[#141414] pb-28">
+      {/* Branded header, separate from calculator controls. */}
+      <section className="energy-delivery-hero pt-24 sm:pt-28 pb-10 bg-[#101010] text-white border-b border-neutral-900">
+        <EnergyArt kind="delivery" />
+        <div className="energy-delivery-heading mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
-              Check your delivery fee
-            </h1>
+            <div>
+              <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+                Check your delivery fee
+              </h1>
+              <p className="energy-delivery-intro">
+                Your place. Your order. Here’s the delivery fee.
+              </p>
+            </div>
 
             <Link
               href="/shop"
               className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#181818] hover:bg-neutral-800 border border-neutral-800 text-xs sm:text-sm font-semibold text-white transition-colors duration-150 self-start sm:self-auto"
             >
-              <BeerBottle size={18} weight="duotone" className="text-makro-yellow" />
+              <BeerBottle
+                size={18}
+                weight="duotone"
+                className="text-makro-yellow"
+              />
               <span>Shop drinks</span>
             </Link>
           </div>
@@ -440,7 +466,11 @@ export function DeliveryFeeCalculatorClient({
 
               {locationError && (
                 <div className="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-900 flex items-center gap-2">
-                  <WarningCircle size={16} weight="duotone" className="flex-shrink-0" />
+                  <WarningCircle
+                    size={16}
+                    weight="duotone"
+                    className="flex-shrink-0"
+                  />
                   <span>{locationError}</span>
                 </div>
               )}
@@ -507,7 +537,8 @@ export function DeliveryFeeCalculatorClient({
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 {[10, 20, 35, 50, 80].map((amt) => {
-                  const active = !usingCartItems && Math.abs(orderAmount - amt) < 0.01;
+                  const active =
+                    !usingCartItems && Math.abs(orderAmount - amt) < 0.01;
                   return (
                     <button
                       key={amt}
@@ -591,7 +622,11 @@ export function DeliveryFeeCalculatorClient({
                     </div>
 
                     <div className="text-right tabular-nums text-xs text-neutral-400 flex items-center gap-1.5 pb-1">
-                      <Clock size={14} weight="duotone" className="text-makro-yellow" />
+                      <Clock
+                        size={14}
+                        weight="duotone"
+                        className="text-makro-yellow"
+                      />
                       <span>~{quote.estimatedMinutes} mins</span>
                     </div>
                   </div>
@@ -600,7 +635,9 @@ export function DeliveryFeeCalculatorClient({
                   <div className="space-y-2.5 pt-4 border-t border-neutral-800 text-sm tabular-nums">
                     <div className="flex items-center justify-between text-neutral-400">
                       <span>Order total</span>
-                      <span className="text-neutral-200">{money(orderAmount)}</span>
+                      <span className="text-neutral-200">
+                        {money(orderAmount)}
+                      </span>
                     </div>
                     {quote.packDiscount > 0 && (
                       <div className="flex items-center justify-between text-emerald-400">
@@ -610,7 +647,9 @@ export function DeliveryFeeCalculatorClient({
                     )}
                     <div className="flex items-center justify-between text-neutral-400">
                       <span>Delivery fee</span>
-                      <span className="text-neutral-200">{money(quote.fee)}</span>
+                      <span className="text-neutral-200">
+                        {money(quote.fee)}
+                      </span>
                     </div>
                     <div className="pt-2.5 border-t border-neutral-800 flex items-center justify-between font-semibold text-base text-white">
                       <span>Total with delivery</span>

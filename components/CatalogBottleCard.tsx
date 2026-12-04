@@ -47,7 +47,7 @@ export const CatalogBottleCardMemo = memo(function CatalogBottleCardView({
   const imgSrc = resolveShotSrc(p.shot);
 
   return (
-    <article className="group relative flex flex-col rounded-2xl bg-white text-[#141414] border border-neutral-200/90 hover:border-neutral-300 shadow-sm transition-colors duration-150 overflow-hidden h-full">
+    <article className="energy-product-card group relative flex flex-col rounded-2xl bg-white text-[#141414] border border-neutral-200/90 hover:border-neutral-300 shadow-sm transition-colors duration-150 overflow-hidden h-full">
       {/* Top badges & quick actions */}
       <div className="relative bg-white pt-3 px-3">
         <div className="flex items-center justify-between gap-2 z-10 relative min-h-[32px]">

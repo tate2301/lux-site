@@ -47,3 +47,11 @@ The landing-page tokens live in `components/LandingPage.module.css`, scoped to `
 - Follow shop, delivery-fee, download, and anchor links. Verify the mobile navigation still opens and closes.
 - Check narrow-width wrapping, readable body text, contrast, reduced-motion support, age notice, and footer access.
 - Run TypeScript and a production build. Record preview verification and any limitations in the pull request.
+
+## Site-wide energy pass
+
+`app/energy.css` extends the yellow/ink visual system using explicit `energy-*` component hooks. It is imported after the base stylesheet. The shop retains live stock, filtering, sticky controls, saved items and cart logic. Category banner artwork remains available; the all-drinks view gets a decorative 3D composition. Delivery inputs and quote calculations are unchanged; the header is yellow, separated from white form surfaces.
+
+Download and partner heroes use oversized Outfit type, orbital artwork and independent audience-specific ribbons. The shared navigation gains a yellow rule; the footer closes every route with a large brand signature. Product cards get a yellow offset hover/focus shadow; product-detail artwork gets a yellow studio stage. Legal pages get a restrained yellow heading/rule, with all policy text and forms unchanged.
+
+`BrandEnergy` supplies the static ribbon, route-specific decorative objects and brand footer signature. Ribbons are decorative, not duplicate navigation or an auto-moving ticker. New entrance animations finish within 800ms and respect reduced motion. Hover effects do not shift product-card geometry inside the virtualized grid. Payment methods, availability, service areas, pricing and account deletion behavior are not changed by this presentation pass.

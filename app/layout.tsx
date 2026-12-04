@@ -7,6 +7,7 @@ import { BuyInAppModal } from "@/components/BuyInAppModal";
 import { BottleQuickPreviewModal } from "@/components/BottleQuickPreviewModal";
 import { FloatingBagBar } from "@/components/FloatingBagBar";
 import "./globals.css";
+import "./energy.css";
 
 const outfit = Outfit({
   subsets: ["latin"],

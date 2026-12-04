@@ -1,3 +1,4 @@
+import { EnergyRibbon } from "@/components/BrandEnergy";
 import React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -64,9 +65,9 @@ export default function PartnersPage() {
   ];
 
   return (
-    <div className="flex flex-col w-full overflow-hidden bg-[#101010] text-white">
+    <div className="energy-marketing energy-partners flex flex-col w-full overflow-hidden bg-[#101010] text-white">
       {/* Partners Hero with Phone + Floating 3D Moped */}
-      <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 bg-[#101010] overflow-hidden">
+      <section className="energy-marketing-hero relative pt-28 sm:pt-36 pb-20 sm:pb-28 bg-[#101010] overflow-hidden">
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
             <div className="lg:col-span-6">
@@ -79,7 +80,9 @@ export default function PartnersPage() {
               </h1>
 
               <p className="text-lg sm:text-xl text-neutral-400 leading-relaxed mb-9 max-w-xl">
-                Use your bike or vehicle to deliver packed orders to customer gates. We&apos;re starting in Ruwa, with more areas in and around Harare going live soon.
+                Use your bike or vehicle to deliver packed orders to customer
+                gates. We&apos;re starting in Ruwa, with more areas in and
+                around Harare going live soon.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 mb-6">
@@ -127,6 +130,7 @@ export default function PartnersPage() {
           </div>
         </div>
       </section>
+      <EnergyRibbon partner />
 
       {/* Crisp White Editorial Value Band + Direct Order Conversation Visual */}
       <section className="py-24 sm:py-28 bg-white text-[#141414] border-y border-neutral-200">
@@ -150,7 +154,10 @@ export default function PartnersPage() {
             {highlights.map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="pt-7 border-t-2 border-neutral-200">
+                <div
+                  key={item.title}
+                  className="pt-7 border-t-2 border-neutral-200"
+                >
                   <div className="w-12 h-12 rounded-2xl bg-makro-yellow text-makro-ink flex items-center justify-center mb-6">
                     <Icon size={26} weight="duotone" />
                   </div>
@@ -175,7 +182,8 @@ export default function PartnersPage() {
                 Gate notes and a direct line to the customer.
               </h3>
               <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
-                Every order includes the customer&apos;s gate note, one-tap calling or messaging, and a 4-digit handover code at the gate.
+                Every order includes the customer&apos;s gate note, one-tap
+                calling or messaging, and a 4-digit handover code at the gate.
               </p>
             </div>
             <div className="lg:col-span-6">
@@ -192,7 +200,11 @@ export default function PartnersPage() {
                       Tanaka Moyo &bull; 14 Nyanga Road
                     </div>
                     <div className="text-xs text-neutral-400 mt-0.5 flex items-center gap-1.5">
-                      <Key size={14} weight="duotone" className="text-makro-yellow" />
+                      <Key
+                        size={14}
+                        weight="duotone"
+                        className="text-makro-yellow"
+                      />
                       <span>&ldquo;Green gate by the tuckshop&rdquo;</span>
                     </div>
                   </div>
@@ -237,7 +249,8 @@ export default function PartnersPage() {
                 </h2>
               </div>
               <p className="text-base text-neutral-400 mb-8 leading-relaxed">
-                Email our operations team and we&apos;ll set up your Lux Partners account.
+                Email our operations team and we&apos;ll set up your Lux
+                Partners account.
               </p>
 
               <div className="space-y-4">
@@ -248,7 +261,11 @@ export default function PartnersPage() {
                       key={req.label}
                       className="flex items-center gap-4 pb-4 border-b border-neutral-800/80 text-sm sm:text-base text-neutral-200 tabular-nums"
                     >
-                      <Icon size={24} weight="duotone" className="text-makro-yellow flex-shrink-0" />
+                      <Icon
+                        size={24}
+                        weight="duotone"
+                        className="text-makro-yellow flex-shrink-0"
+                      />
                       <span>{req.label}</span>
                     </div>
                   );
@@ -279,7 +296,8 @@ export default function PartnersPage() {
                 </div>
 
                 <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mb-7">
-                  Once your Partner account is activated, download Lux Partners on iOS or Android and sign in to start accepting deliveries.
+                  Once your Partner account is activated, download Lux Partners
+                  on iOS or Android and sign in to start accepting deliveries.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-4 pb-6 border-b border-neutral-200">

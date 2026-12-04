@@ -1,5 +1,6 @@
 "use client";
 
+import { EnergyArt } from "./BrandEnergy";
 import React, {
   useCallback,
   useDeferredValue,
@@ -95,7 +96,7 @@ export function ShopCatalogClient({
 }: ShopCatalogClientProps) {
   const [snapshot] = useState<CatalogSnapshot>(initialSnapshot);
   const [selectedAisle, setSelectedAisle] = useState<string>(
-    initialAisle || "all"
+    initialAisle || "all",
   );
   const [query, setQuery] = useState<string>(initialQuery);
   const deferredQuery = useDeferredValue(query);
@@ -121,7 +122,7 @@ export function ShopCatalogClient({
   const aisleById = useCallback((id: string) => aisleMap.get(id), [aisleMap]);
   const aisleLabelById = useCallback(
     (id: string) => aisleMap.get(id)?.label,
-    [aisleMap]
+    [aisleMap],
   );
 
   // Per-category counts
@@ -146,9 +147,13 @@ export function ShopCatalogClient({
     if (typeof window !== "undefined") {
       const anchor = listingsAnchorRef.current;
       if (anchor) {
-        const anchorTop = anchor.getBoundingClientRect().top + window.scrollY - 170;
+        const anchorTop =
+          anchor.getBoundingClientRect().top + window.scrollY - 170;
         if (window.scrollY > Math.max(260, anchorTop)) {
-          window.scrollTo({ top: Math.max(0, anchorTop), behavior: "instant" as ScrollBehavior });
+          window.scrollTo({
+            top: Math.max(0, anchorTop),
+            behavior: "instant" as ScrollBehavior,
+          });
         }
       }
     }
@@ -161,22 +166,22 @@ export function ShopCatalogClient({
 
   const underCap = useMemo(
     () => computeUnderCap(aisleScopedProducts),
-    [aisleScopedProducts]
+    [aisleScopedProducts],
   );
 
   const searchIndex = useMemo(
     () => indexCatalogue(aisleScopedProducts, aisleById),
-    [aisleScopedProducts, aisleById]
+    [aisleScopedProducts, aisleById],
   );
 
   const suggestedAisles = useMemo(
     () =>
       deferredQuery.trim()
         ? matchAisles(aisles, deferredQuery).filter(
-            (a) => a.id !== selectedAisle
+            (a) => a.id !== selectedAisle,
           )
         : [],
-    [aisles, deferredQuery, selectedAisle]
+    [aisles, deferredQuery, selectedAisle],
   );
 
   const filteredProducts = useMemo(() => {
@@ -190,7 +195,7 @@ export function ShopCatalogClient({
     }
     if (offersOnly) {
       list = list.filter(
-        (p) => (p.compareAt != null && p.compareAt > p.price) || !!p.badge
+        (p) => (p.compareAt != null && p.compareAt > p.price) || !!p.badge,
       );
     }
     if (savedOnly) {
@@ -202,12 +207,12 @@ export function ShopCatalogClient({
 
     if (sortMode === "price-asc") {
       return [...list].sort(
-        (a, b) => a.price - b.price || a.position - b.position
+        (a, b) => a.price - b.price || a.position - b.position,
       );
     }
     if (sortMode === "price-desc") {
       return [...list].sort(
-        (a, b) => b.price - a.price || a.position - b.position
+        (a, b) => b.price - a.price || a.position - b.position,
       );
     }
     if (sortMode === "name-asc") {
@@ -241,12 +246,12 @@ export function ShopCatalogClient({
   ]);
 
   const [personalizedRail, setPersonalizedRail] = useState<CatalogProduct[]>(
-    []
+    [],
   );
   useEffect(() => {
     const recState = loadWebRecommendationState(
       snapshot.globalWeights,
-      snapshot.pairWeights
+      snapshot.pairWeights,
     );
     if (recState.totalInteractions > 0 || savedIds.length > 0) {
       const picks = rankRecommendedDrinks(products, recState, {
@@ -288,9 +293,10 @@ export function ShopCatalogClient({
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50 text-[#141414] pb-28">
+    <div className="energy-shop min-h-screen bg-neutral-50 text-[#141414] pb-28">
       {/* Top Header Band — Uses Cropped Category Cover Artwork as Background When Selected */}
-      <section className="relative overflow-hidden pt-24 sm:pt-28 pb-9 bg-[#101010] text-white border-b border-neutral-900">
+      <section className="energy-shop-hero relative overflow-hidden pt-24 sm:pt-28 pb-9 bg-[#101010] text-white border-b border-neutral-900">
+        {!activeBannerSrc && <EnergyArt kind="shop" />}
         {activeBannerSrc && (
           <div
             aria-hidden="true"
@@ -310,10 +316,12 @@ export function ShopCatalogClient({
           </div>
         )}
 
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="energy-shop-heading relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white drop-shadow-sm">
-              {activeAisleObj ? activeAisleObj.name : "Shop drinks"}
+              {activeAisleObj
+                ? activeAisleObj.name
+                : "Good drinks. Great plans."}
             </h1>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -339,6 +347,10 @@ export function ShopCatalogClient({
               </Link>
             </div>
           </div>
+
+          <p className="energy-shop-intro">
+            Find your favourites. Check live stock and USD prices.
+          </p>
 
           {/* Search Input Bar */}
           <div className="mt-6 relative max-w-2xl">

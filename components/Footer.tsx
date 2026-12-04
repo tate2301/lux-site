@@ -1,3 +1,4 @@
+import { FooterSignature } from "./BrandEnergy";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -6,7 +7,8 @@ import { TESTFLIGHT_URL, GOOGLE_PLAY_URL } from "./StoreBadges";
 
 export function Footer() {
   return (
-    <footer className="bg-[#101010] border-t border-neutral-900 text-neutral-400 text-sm">
+    <footer className="energy-footer bg-[#101010] border-t border-neutral-900 text-neutral-400 text-sm">
+      <FooterSignature />
       <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 sm:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-neutral-900">
           {/* Brand Info */}

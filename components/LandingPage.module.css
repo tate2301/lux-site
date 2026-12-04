@@ -309,12 +309,16 @@
   border: 1px solid var(--lux-line);
   border-radius: var(--lux-radius);
   background: var(--lux-soft);
+  box-shadow: 5px 6px 0 var(--lux-ink);
   overflow: hidden;
   padding: 25px 26px;
-  transition: border-color 160ms;
+  transition:
+    border-color 160ms,
+    transform 180ms;
 }
 .category:hover {
   border-color: var(--lux-ink);
+  transform: translateY(-4px) rotate(-1deg);
 }
 .beer {
   background: var(--lux-yellow);
@@ -381,7 +385,7 @@
   filter: grayscale(1);
 }
 .manifesto {
-  padding: 90px 0;
+  padding: 110px 0;
   background: var(--lux-ink);
   color: white;
   text-align: center;
@@ -393,7 +397,12 @@
   line-height: 1.11;
 }
 .manifesto h2 span {
-  color: var(--lux-yellow);
+  color: var(--lux-ink);
+  background: var(--lux-yellow);
+  display: inline-block;
+  padding: 0 18px 8px;
+  margin-top: 12px;
+  transform: rotate(-3deg);
 }
 .manifesto p {
   color: #bdbdbd;
@@ -1055,5 +1064,36 @@
   .landing *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroCooler {
+    animation: cooler-arrive 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .heroTicket {
+    animation: ticket-arrive 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+@keyframes cooler-arrive {
+  from {
+    opacity: 0;
+    translate: 0 25px;
+    rotate: -8deg;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+@keyframes ticket-arrive {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
   }
 }
