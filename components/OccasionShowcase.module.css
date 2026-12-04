@@ -85,6 +85,7 @@
   background: #fafafa;
   border-right: 1px solid #101010;
   isolation: isolate;
+  overflow: hidden;
 }
 .art::before {
   content: "";

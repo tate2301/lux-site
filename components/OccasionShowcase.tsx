@@ -118,7 +118,7 @@ export function OccasionShowcase() {
         <div className={styles.heading}>
           <h2 id="occasion-heading">Where good evenings happen.</h2>
           <p>
-            The drinks are one part.
+            The drinks are one part.{" "}
             <br />
             The people make the evening.
           </p>
