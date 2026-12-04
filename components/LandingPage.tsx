@@ -6,6 +6,7 @@ import {
   MapPin,
   Clock,
   ShieldCheck,
+  Asterisk,
 } from "lucide-react";
 import { StoreBadge, TESTFLIGHT_URL, GOOGLE_PLAY_URL } from "./StoreBadges";
 import { RegulatoryBanner } from "./RegulatoryBanner";
@@ -144,7 +145,9 @@ export function LandingPage() {
           </div>
           <div className={styles.heroArt} aria-hidden="true">
             <div className={styles.artCircle} />
-            <span className={styles.artSpark}>✳</span>
+            <span className={styles.artSpark}>
+              <Asterisk width="1em" height="1em" strokeWidth={1.5} />
+            </span>
             <GateScene />
             <div className={styles.heroCooler}>
               <DrinkArt src="/landing/cooler-box.webp" priority />
@@ -165,7 +168,7 @@ export function LandingPage() {
                 <br />
                 another story.
               </strong>
-              <span>WE&apos;LL BRING THE DRINKS ↗</span>
+              <span>WE&apos;LL BRING THE DRINKS ↗︎</span>
             </div>
             <div className={styles.artCaption}>
               <MapPin size={16} /> From the shelf to your gate.
@@ -245,7 +248,7 @@ export function LandingPage() {
       <section className={styles.manifesto} aria-labelledby="manifesto-title">
         <div className={styles.container}>
           <span className={styles.manifestoStar} aria-hidden="true">
-            ✳
+            <Asterisk width="1em" height="1em" className="mx-auto" />
           </span>
           <h2 id="manifesto-title">
             The braai&apos;s going.
@@ -327,7 +330,7 @@ export function LandingPage() {
             <span className={styles.zoneNote}>
               Home is where
               <br />
-              the gate is. ↗
+              the gate is. ↗︎
             </span>
           </div>
           <div className={styles.zoneCopy}>
@@ -390,7 +393,7 @@ export function LandingPage() {
             <span>
               Here&apos;s to
               <br />
-              staying in. ✳
+              staying in.
             </span>
           </div>
         </div>

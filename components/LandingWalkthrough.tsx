@@ -15,9 +15,9 @@ const moments = [
     alt: "Lux Liquor bottle size and temperature selection",
   },
   {
-    title: "Pay your way at the gate.",
+    title: "Choose how you pay.",
     description:
-      "Pay with EcoCash, Swipe (Visa & Mastercard), or cash at the gate. Choose your payment method at checkout.",
+      "Choose EcoCash or cash at checkout. Pay with EcoCash using the prompt on your phone, or choose cash at the gate.",
     src: "/app-screens/shop-04-checkout.png",
     alt: "Lux Liquor checkout with payment and delivery choices",
   },
@@ -42,7 +42,7 @@ export function LandingWalkthrough() {
             <br />
             your kind
             <br />
-            of evening. ↗
+            of evening. ↗︎
           </span>
           <div className={styles.phone}>
             <PhoneMockup
