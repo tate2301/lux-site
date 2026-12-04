@@ -1,5 +1,6 @@
 "use client";
 
+import { DeliveryNotes } from "./DeliveryNotes";
 import { EnergyArt } from "./BrandEnergy";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -688,6 +689,7 @@ export function DeliveryFeeCalculatorClient({
           </div>
         </div>
       </div>
+      <DeliveryNotes />
     </div>
   );
 }

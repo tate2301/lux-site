@@ -55,3 +55,11 @@ The landing-page tokens live in `components/LandingPage.module.css`, scoped to `
 Download and partner heroes use oversized Outfit type, orbital artwork and independent audience-specific ribbons. The shared navigation gains a yellow rule; the footer closes every route with a large brand signature. Product cards get a yellow offset hover/focus shadow; product-detail artwork gets a yellow studio stage. Legal pages get a restrained yellow heading/rule, with all policy text and forms unchanged.
 
 `BrandEnergy` supplies the static ribbon, route-specific decorative objects and brand footer signature. Ribbons are decorative, not duplicate navigation or an auto-moving ticker. New entrance animations finish within 800ms and respect reduced motion. Hover effects do not shift product-card geometry inside the virtualized grid. Payment methods, availability, service areas, pricing and account deletion behavior are not changed by this presentation pass.
+
+## Full-page storytelling refinement
+
+The earlier typography-only manifesto is replaced by `OccasionShowcase`: three user-selected occasion stories, with original SVG yard, dinner-table and living-room artwork. Buttons use pressed states, normal tab order and a polite live region for the selected story. Each story links to an existing filtered shop route. Artwork remains decorative and the 18+ reminder remains visible. There is no autoplay or timed scene switching.
+
+`DeliveryNotes` adds native, keyboard-operable disclosure answers on the customer landing page and after the delivery calculator; only one instance appears per route. It explains the existing Ruwa-first rollout, payment methods, ID/code handover and iPhone beta, with direct links to the calculator/download guide. Calculator logic is unchanged.
+
+Supporting page compositions now include numbered TestFlight instruction cards and differentiated Android/Partner panels; illustrated, full-width Partner benefit rows; a gate-note callout; and a yellow joining band. Partner illustrations use a vehicle for delivery offers, a pin for rollout and cash for earnings. Cash and pin WebP derivatives are generated from existing assets. Legal text, account deletion and checkout behavior remain unchanged.

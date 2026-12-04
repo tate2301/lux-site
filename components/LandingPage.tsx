@@ -1,3 +1,5 @@
+import { OccasionShowcase } from "./OccasionShowcase";
+import { DeliveryNotes } from "./DeliveryNotes";
 import { EnergyRibbon } from "./BrandEnergy";
 import Image from "next/image";
 import Link from "next/link";
@@ -248,25 +250,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      <section className={styles.manifesto} aria-labelledby="manifesto-title">
-        <div className={styles.container}>
-          <span className={styles.manifestoStar} aria-hidden="true">
-            <Asterisk width="1em" height="1em" className="mx-auto" />
-          </span>
-          <h2 id="manifesto-title">
-            The braai&apos;s going.
-            <br />
-            The stories are flowing.
-            <br />
-            <span>Keep your seat.</span>
-          </h2>
-          <p>
-            Time with your people is time well spent.
-            <br />
-            Let us take care of the drinks.
-          </p>
-        </div>
-      </section>
+      <OccasionShowcase />
 
       <LandingWalkthrough />
 
@@ -368,6 +352,8 @@ export function LandingPage() {
           </div>
         </div>
       </section>
+
+      <DeliveryNotes />
 
       <section
         id="download"

@@ -129,7 +129,7 @@ export default function DownloadPage() {
       <BrandMarquee />
 
       {/* Crisp White 3-Step TestFlight Guide */}
-      <section className="py-24 sm:py-28 bg-white text-[#141414] border-b border-neutral-200">
+      <section className="download-setup py-24 sm:py-28 bg-white text-[#141414] border-b border-neutral-200">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="max-w-2xl mb-14">
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#141414] mb-3">
@@ -141,13 +141,13 @@ export default function DownloadPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div className="setup-steps grid grid-cols-1 md:grid-cols-3 gap-10">
             {testflightSteps.map((step) => {
               const Icon = step.icon;
               return (
                 <div
                   key={step.num}
-                  className="pt-7 border-t-2 border-neutral-200"
+                  className="setup-step pt-7 border-t-2 border-neutral-200"
                 >
                   <div className="flex items-center justify-between mb-6">
                     <span className="text-sm font-semibold tracking-widest text-neutral-400 tabular-nums">
@@ -168,7 +168,7 @@ export default function DownloadPage() {
             })}
           </div>
 
-          <div className="mt-14 pt-8 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4">
+          <div className="setup-invite mt-14 pt-8 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4">
             <p className="text-sm text-neutral-600">
               Ready on your iPhone? Tap below to open the invite directly in
               TestFlight.
@@ -189,7 +189,7 @@ export default function DownloadPage() {
       {/* Android & Partners Visual Split */}
       <section
         id="android"
-        className="scroll-mt-24 py-24 bg-[#101010] text-white"
+        className="download-options scroll-mt-24 py-24 bg-[#101010] text-white"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">

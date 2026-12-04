@@ -133,7 +133,7 @@ export default function PartnersPage() {
       <EnergyRibbon partner />
 
       {/* Crisp White Editorial Value Band + Direct Order Conversation Visual */}
-      <section className="py-24 sm:py-28 bg-white text-[#141414] border-y border-neutral-200">
+      <section className="partner-story py-24 sm:py-28 bg-white text-[#141414] border-y border-neutral-200">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
             <div className="max-w-2xl">
@@ -150,14 +150,29 @@ export default function PartnersPage() {
             />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
-            {highlights.map((item) => {
+          <div className="partner-benefits grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+            {highlights.map((item, index) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="pt-7 border-t-2 border-neutral-200"
+                  className="partner-benefit pt-7 border-t-2 border-neutral-200"
                 >
+                  <span className="partner-benefit-number">0{index + 1}</span>
+                  <div className="partner-benefit-art" aria-hidden="true">
+                    <Image
+                      src={
+                        [
+                          "/landing/moped.webp",
+                          "/landing/map-pin.webp",
+                          "/landing/cash.webp",
+                        ][index]
+                      }
+                      alt=""
+                      fill
+                      sizes="(max-width: 700px) 180px, 260px"
+                    />
+                  </div>
                   <div className="w-12 h-12 rounded-2xl bg-makro-yellow text-makro-ink flex items-center justify-center mb-6">
                     <Icon size={26} weight="duotone" />
                   </div>
@@ -173,7 +188,7 @@ export default function PartnersPage() {
           </div>
 
           {/* Partner–Customer Gate Conversation Callout */}
-          <div className="rounded-3xl bg-[#141414] text-white p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="partner-gate-note rounded-3xl bg-[#141414] text-white p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6">
               <div className="w-12 h-12 rounded-2xl bg-neutral-900 text-makro-yellow flex items-center justify-center mb-4">
                 <ChatCircleDots size={26} weight="duotone" />
@@ -229,7 +244,7 @@ export default function PartnersPage() {
       {/* Requirements & Partner App Download Band */}
       <section
         id="partner-download"
-        className="scroll-mt-24 py-24 sm:py-28 bg-[#141414] border-t border-neutral-900"
+        className="partner-join scroll-mt-24 py-24 sm:py-28 bg-[#141414] border-t border-neutral-900"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
