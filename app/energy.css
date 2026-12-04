@@ -184,6 +184,10 @@
   );
   border-color: var(--energy-yellow);
 }
+.energy-product-stage img {
+  mix-blend-mode: multiply;
+}
+
 .energy-marketing-hero {
   isolation: isolate;
   padding-top: 148px;
