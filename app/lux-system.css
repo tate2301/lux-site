@@ -1547,3 +1547,320 @@ body.lux-site {
 .lux-site .energy-marketing-hero a[class*="bg-makro-yellow"] {
   color: var(--lux-ink);
 }
+
+/* App tour: descriptive choices, one matching preview, separate install decision. */
+.lux-app-tour-heading {
+  max-width: 760px;
+  margin-bottom: 42px;
+}
+.lux-app-tour-heading h2 {
+  margin: 18px 0 22px;
+}
+.lux-app-tour-heading > p:last-child {
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 620px;
+  color: #edf3e8;
+}
+.lux-app-tour-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.lux-app-feature-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lux-app-feature-tabs button {
+  width: 100%;
+  display: flex;
+  align-items: start;
+  gap: 18px;
+  text-align: left;
+  padding: 23px;
+  border: 2px solid #ffffff70;
+  border-radius: 16px;
+  color: #fff;
+  background: transparent;
+  transition:
+    background var(--lux-motion),
+    border-color var(--lux-motion);
+  min-height: 110px;
+}
+.lux-app-feature-tabs button > span:nth-child(2) {
+  flex: 1;
+}
+.lux-app-feature-tabs button strong {
+  display: block;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.lux-app-feature-tabs button > span:nth-child(2) > span {
+  display: block;
+  font-size: 14px;
+  line-height: 1.65;
+  margin-top: 9px;
+  color: #e3eee7;
+  max-width: 370px;
+}
+.lux-app-feature-number {
+  font-size: 12px;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+}
+.lux-app-feature-tabs button > svg {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.lux-app-feature-tabs button[aria-selected="true"] {
+  background: var(--lux-paper);
+  color: var(--lux-ink);
+  border-color: var(--lux-yellow);
+  box-shadow: inset 5px 0 0 var(--lux-yellow);
+}
+.lux-app-feature-tabs button[aria-selected="true"] > span:nth-child(2) > span {
+  color: #424b43;
+}
+.lux-app-feature-tabs button:hover:not([aria-selected="true"]) {
+  background: #ffffff10;
+  border-color: white;
+}
+.lux-app-install {
+  border-top: 1px solid #fff6;
+  margin-top: 30px;
+  padding-top: 26px;
+}
+.lux-app-install h3 {
+  font-size: 22px;
+  font-weight: 700;
+}
+.lux-app-install > p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #edf3e8;
+  margin-top: 10px;
+  max-width: 420px;
+}
+.lux-app-install .lux-store-row {
+  margin: 20px 0 8px;
+}
+.lux-app-install .lux-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.lux-app-tour-preview {
+  background: var(--lux-butter);
+  color: var(--lux-ink);
+  padding: 30px;
+  border: 3px solid #06251d;
+  border-radius: 24px;
+}
+.lux-app-tour-preview figure {
+  margin: 0;
+}
+.lux-app-screen-frame {
+  width: 250px;
+  max-width: 100%;
+  margin-inline: auto;
+  border: 4px solid #101010;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+}
+.lux-app-screen-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lux-app-tour-preview figcaption {
+  margin-top: 22px;
+  border-top: 1px solid #10101050;
+  padding-top: 18px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.lux-app-tour-preview figcaption > span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  margin-bottom: 7px;
+  font-weight: 500;
+}
+.lux-app-tour-preview figcaption small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 4px;
+  color: #51584c;
+}
+/* Photography is a human counterpoint, not an endorsement or testimonial. */
+.lux-people {
+  background: var(--lux-rose);
+  color: var(--lux-ink);
+  padding: 96px 0;
+}
+.lux-people-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.lux-people-photo {
+  min-width: 0;
+  margin: 0;
+}
+.lux-people-photo-frame {
+  height: 440px;
+  position: relative;
+  border: var(--lux-key);
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--lux-butter);
+}
+.lux-people-photo-frame img {
+  object-fit: cover;
+  object-position: center;
+}
+.lux-people-photo figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+  font-size: 10px;
+  line-height: 1.6;
+  padding: 12px 2px 0;
+  color: #42483f;
+}
+.lux-people-photo figcaption a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lux-people-copy > h2 {
+  font-size: clamp(38px, 4.2vw, 60px);
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  margin: 20px 0 24px;
+}
+.lux-people-copy > p:not(.lux-caption) {
+  font-size: 17px;
+  line-height: 1.65;
+  margin-bottom: 28px;
+  max-width: 440px;
+}
+.lux-people-copy > small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 20px;
+  max-width: 350px;
+}
+.lux-people--partner {
+  background: var(--lux-paper);
+}
+.lux-people--partner .lux-people-grid {
+  grid-template-columns: 1fr 1.2fr;
+}
+.lux-people--partner .lux-people-photo {
+  order: 2;
+}
+.lux-people--partner .lux-people-copy {
+  order: 1;
+}
+.lux-people--partner .lux-people-photo-frame {
+  height: 510px;
+  background: var(--lux-mint);
+}
+.lux-people--partner .lux-people-photo-frame img {
+  object-position: center 36%;
+}
+@media (max-width: 1000px) {
+  .lux-app-tour-grid {
+    gap: 30px;
+  }
+  .lux-app-feature-tabs button {
+    padding: 19px;
+    gap: 12px;
+  }
+  .lux-people-grid,
+  .lux-people--partner .lux-people-grid {
+    gap: 35px;
+  }
+}
+@media (max-width: 700px) {
+  .lux-app-tour-heading {
+    margin-bottom: 28px;
+  }
+  .lux-app-tour-heading > p:last-child {
+    font-size: 16px;
+  }
+  .lux-app-tour-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .lux-app-tour-choices {
+    display: contents;
+  }
+  .lux-app-feature-tabs {
+    order: 1;
+  }
+  .lux-app-feature-tabs button {
+    min-height: 0;
+    padding: 18px;
+    gap: 12px;
+  }
+  .lux-app-feature-tabs button strong {
+    font-size: 18px;
+  }
+  .lux-app-feature-tabs button > span:nth-child(2) > span {
+    font-size: 13px;
+    margin-top: 7px;
+  }
+  .lux-app-feature-tabs
+    button:not([aria-selected="true"])
+    > span:nth-child(2)
+    > span {
+    display: none;
+  }
+  .lux-app-tour-preview {
+    order: 2;
+    padding: 25px 22px;
+  }
+  .lux-app-screen-frame {
+    width: 225px;
+  }
+  .lux-app-install {
+    order: 3;
+    margin-top: 0;
+    padding-top: 25px;
+  }
+  .lux-people {
+    padding: 64px 0;
+  }
+  .lux-people-grid,
+  .lux-people--partner .lux-people-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .lux-people-copy,
+  .lux-people--partner .lux-people-copy {
+    order: 1;
+  }
+  .lux-people-photo,
+  .lux-people--partner .lux-people-photo {
+    order: 2;
+  }
+  .lux-people-photo-frame {
+    height: 320px;
+  }
+  .lux-people--partner .lux-people-photo-frame {
+    height: 420px;
+  }
+  .lux-people-copy > p:not(.lux-caption) {
+    font-size: 16px;
+  }
+}

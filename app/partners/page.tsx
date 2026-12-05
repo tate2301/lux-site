@@ -1,3 +1,4 @@
+import { PeopleSection } from "@/components/PeopleSection";
 import { EnergyRibbon } from "@/components/BrandEnergy";
 import React from "react";
 import type { Metadata } from "next";
@@ -131,6 +132,7 @@ export default function PartnersPage() {
         </div>
       </section>
       <EnergyRibbon partner />
+      <PeopleSection partner />
 
       {/* Crisp White Editorial Value Band + Direct Order Conversation Visual */}
       <section className="partner-story py-24 sm:py-28 bg-white text-[#141414] border-y border-neutral-200">

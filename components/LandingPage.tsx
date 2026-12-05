@@ -1,3 +1,4 @@
+import { PeopleSection } from "./PeopleSection";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, ShieldCheck } from "lucide-react";
 import {
@@ -163,26 +164,7 @@ export function LandingPage() {
           </Panel>
         </div>
       </Surface>
-      <Surface tone="rose" energy={2} className="lux-social">
-        <div className="lux-container lux-social-grid">
-          <div>
-            <SectionHead>
-              Keep a seat
-              <br />
-              for another story.
-            </SectionHead>
-            <p>
-              The braai, the dinner table, the catch-up that runs a little
-              longer. We&apos;re here for time with your people.
-            </p>
-            <PillButton href="/shop">Find your favourites</PillButton>
-          </div>
-          <div className="lux-social-art">
-            <Illustration name="clink" />
-            <Sticker>Here&apos;s to good company.</Sticker>
-          </div>
-        </div>
-      </Surface>
+      <PeopleSection />
       <Surface tone="paper" energy={0} id="questions">
         <div className="lux-container">
           <SplitFAQ />
