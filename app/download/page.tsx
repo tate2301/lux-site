@@ -1,8 +1,13 @@
+import { EnergyRibbon } from "@/components/BrandEnergy";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { StoreBadge, TESTFLIGHT_URL, GOOGLE_PLAY_URL } from "@/components/StoreBadges";
+import {
+  StoreBadge,
+  TESTFLIGHT_URL,
+  GOOGLE_PLAY_URL,
+} from "@/components/StoreBadges";
 import { PhoneMockup } from "@/components/PhoneMockup";
 import { BrandMarquee } from "@/components/BrandMarquee";
 import {
@@ -43,9 +48,9 @@ export default function DownloadPage() {
   ];
 
   return (
-    <div className="flex flex-col w-full overflow-hidden bg-[#101010] text-white">
+    <div className="energy-marketing energy-download flex flex-col w-full overflow-hidden bg-[#101010] text-white">
       {/* Visual 2-Column Hero */}
-      <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 bg-[#101010] overflow-hidden">
+      <section className="energy-marketing-hero relative pt-28 sm:pt-36 pb-20 sm:pb-28 bg-[#101010] overflow-hidden">
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
             <div className="lg:col-span-7">
@@ -59,24 +64,33 @@ export default function DownloadPage() {
                   />
                 </div>
                 <div>
-                  <div className="text-xl font-semibold text-white">Lux Liquor</div>
+                  <div className="text-xl font-semibold text-white">
+                    Lux Liquor
+                  </div>
                   <div className="text-sm text-neutral-400">
-                    Harare &amp; Beyond &bull; Google Play &amp; Apple TestFlight
+                    Harare &amp; Beyond &bull; Google Play &amp; Apple
+                    TestFlight
                   </div>
                 </div>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white leading-[1.06] mb-5">
-                Get Lux Liquor on your phone.
+                Good evenings start on your phone.
               </h1>
 
               <p className="text-lg sm:text-xl text-neutral-400 leading-relaxed max-w-2xl mb-10">
-                Get the Android app on Google Play, or join our iPhone beta through Apple TestFlight. We&apos;re live in Ruwa now, with more areas in and around Harare going live soon.
+                Get the Android app on Google Play, or join our iPhone beta
+                through Apple TestFlight. We&apos;re live in Ruwa now, with more
+                areas in and around Harare going live soon.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
                 <StoreBadge type="testflight" size="lg" href={TESTFLIGHT_URL} />
-                <StoreBadge type="google-play" size="lg" href={GOOGLE_PLAY_URL} />
+                <StoreBadge
+                  type="google-play"
+                  size="lg"
+                  href={GOOGLE_PLAY_URL}
+                />
               </div>
             </div>
 
@@ -85,7 +99,7 @@ export default function DownloadPage() {
               <div className="relative flex items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/things/champagne-bucket.png"
+                  src="/ill/ill-cat-ice.svg"
                   alt=""
                   aria-hidden="true"
                   className="hidden sm:block absolute -left-16 bottom-6 w-28 h-28 object-contain z-20 lux-anim-orbit-1 select-none pointer-events-none"
@@ -99,7 +113,7 @@ export default function DownloadPage() {
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/things/wine-bottle.png"
+                  src="/ill/ill-cat-wine.svg"
                   alt=""
                   aria-hidden="true"
                   className="hidden sm:block absolute -right-14 top-10 w-24 h-24 object-contain z-20 lux-anim-cheers select-none pointer-events-none"
@@ -109,29 +123,31 @@ export default function DownloadPage() {
           </div>
         </div>
       </section>
+      <EnergyRibbon />
 
       {/* Stocked Liquor Brands Strip */}
       <BrandMarquee />
 
       {/* Crisp White 3-Step TestFlight Guide */}
-      <section className="py-24 sm:py-28 bg-white text-[#141414] border-b border-neutral-200">
+      <section className="download-setup py-24 sm:py-28 bg-white text-[#141414] border-b border-neutral-200">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="max-w-2xl mb-14">
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#141414] mb-3">
               Installing on iPhone with TestFlight.
             </h2>
             <p className="text-base text-neutral-600">
-              You only set up TestFlight once. Updates come through automatically after that.
+              You only set up TestFlight once. Updates come through
+              automatically after that.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div className="setup-steps grid grid-cols-1 md:grid-cols-3 gap-10">
             {testflightSteps.map((step) => {
               const Icon = step.icon;
               return (
                 <div
                   key={step.num}
-                  className="pt-7 border-t-2 border-neutral-200"
+                  className="setup-step pt-7 border-t-2 border-neutral-200"
                 >
                   <div className="flex items-center justify-between mb-6">
                     <span className="text-sm font-semibold tracking-widest text-neutral-400 tabular-nums">
@@ -152,9 +168,10 @@ export default function DownloadPage() {
             })}
           </div>
 
-          <div className="mt-14 pt-8 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4">
+          <div className="setup-invite mt-14 pt-8 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4">
             <p className="text-sm text-neutral-600">
-              Ready on your iPhone? Tap below to open the invite directly in TestFlight.
+              Ready on your iPhone? Tap below to open the invite directly in
+              TestFlight.
             </p>
             <a
               href={TESTFLIGHT_URL}
@@ -170,7 +187,10 @@ export default function DownloadPage() {
       </section>
 
       {/* Android & Partners Visual Split */}
-      <section id="android" className="scroll-mt-24 py-24 bg-[#101010] text-white">
+      <section
+        id="android"
+        className="download-options scroll-mt-24 py-24 bg-[#101010] text-white"
+      >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             {/* Android Card */}
@@ -183,13 +203,18 @@ export default function DownloadPage() {
                   Get it on Google Play.
                 </h2>
                 <p className="text-sm sm:text-base text-neutral-400 leading-relaxed mb-6 max-w-sm">
-                  Lux Liquor is on the Google Play Store. Install the app and register with your phone number to order.
+                  Lux Liquor is on the Google Play Store. Install the app and
+                  register with your phone number to order.
                 </p>
-                <StoreBadge type="google-play" size="md" href={GOOGLE_PLAY_URL} />
+                <StoreBadge
+                  type="google-play"
+                  size="md"
+                  href={GOOGLE_PLAY_URL}
+                />
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/things/beer-bottle.png"
+                src="/ill/ill-cat-beer.svg"
                 alt="Chilled bottle"
                 className="w-28 h-28 sm:w-32 sm:h-32 object-contain flex-shrink-0 select-none animate-float-gentle"
                 loading="lazy"
@@ -206,7 +231,8 @@ export default function DownloadPage() {
                   Looking for Lux Partners?
                 </h2>
                 <p className="text-sm sm:text-base text-neutral-400 leading-relaxed mb-6 max-w-sm">
-                  Delivery partners with a bike or vehicle, along with partner shops, use the Lux Partners app.
+                  Delivery partners with a bike or vehicle, along with partner
+                  shops, use the Lux Partners app.
                 </p>
                 <Link
                   href="/partners"
@@ -222,7 +248,7 @@ export default function DownloadPage() {
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/things/moped.png"
+                src="/ill/ill-partner-deliver.svg"
                 alt="Partner bike or vehicle"
                 className="w-28 h-28 sm:w-32 sm:h-32 object-contain flex-shrink-0 select-none animate-float-delayed"
                 loading="lazy"

@@ -246,7 +246,7 @@ export function BottleDetailClient({
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50 text-[#141414] pt-20 sm:pt-24 pb-28">
+    <div className="energy-product-detail min-h-screen bg-neutral-50 text-[#141414] pt-20 sm:pt-24 pb-28">
       {/* Top Breadcrumb Bar */}
       <div className="bg-white border-b border-neutral-200">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
@@ -289,7 +289,7 @@ export function BottleDetailClient({
       <div className="mx-auto max-w-7xl px-5 sm:px-8 pt-8 sm:pt-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 lg:items-stretch">
           {/* Left: White Item Preview Card — Stretches to Match Right Column Height */}
-          <div className="lg:col-span-6 h-full rounded-3xl bg-white border border-neutral-200 p-8 sm:p-12 relative flex flex-col items-center justify-center min-h-[360px] sm:min-h-[460px]">
+          <div className="energy-product-stage lg:col-span-6 h-full rounded-3xl bg-white border border-neutral-200 p-8 sm:p-12 relative flex flex-col items-center justify-center min-h-[360px] sm:min-h-[460px]">
             {/* Share & Save floating buttons */}
             <div className="absolute top-5 right-5 z-10 flex items-center gap-2">
               <button

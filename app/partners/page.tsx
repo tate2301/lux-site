@@ -1,3 +1,5 @@
+import { PeopleSection } from "@/components/PeopleSection";
+import { EnergyRibbon } from "@/components/BrandEnergy";
 import React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -64,9 +66,9 @@ export default function PartnersPage() {
   ];
 
   return (
-    <div className="flex flex-col w-full overflow-hidden bg-[#101010] text-white">
+    <div className="energy-marketing energy-partners flex flex-col w-full overflow-hidden bg-[#101010] text-white">
       {/* Partners Hero with Phone + Floating 3D Moped */}
-      <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 bg-[#101010] overflow-hidden">
+      <section className="energy-marketing-hero relative pt-28 sm:pt-36 pb-20 sm:pb-28 bg-[#101010] overflow-hidden">
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
             <div className="lg:col-span-6">
@@ -79,7 +81,9 @@ export default function PartnersPage() {
               </h1>
 
               <p className="text-lg sm:text-xl text-neutral-400 leading-relaxed mb-9 max-w-xl">
-                Use your bike or vehicle to deliver packed orders to customer gates. We&apos;re starting in Ruwa, with more areas in and around Harare going live soon.
+                Use your bike or vehicle to deliver packed orders to customer
+                gates. We&apos;re starting in Ruwa, with more areas in and
+                around Harare going live soon.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 mb-6">
@@ -103,7 +107,7 @@ export default function PartnersPage() {
               <div className="relative flex items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/things/moped.png"
+                  src="/ill/ill-partner-deliver.svg"
                   alt=""
                   aria-hidden="true"
                   className="hidden sm:block absolute -left-16 bottom-8 w-32 h-32 object-contain z-20 lux-anim-orbit-1 select-none pointer-events-none"
@@ -117,7 +121,7 @@ export default function PartnersPage() {
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/things/cash.png"
+                  src="/ill/ill-partner-earnings.svg"
                   alt=""
                   aria-hidden="true"
                   className="hidden sm:block absolute -right-12 top-12 w-24 h-24 object-contain z-20 lux-anim-tipsy select-none pointer-events-none"
@@ -127,9 +131,11 @@ export default function PartnersPage() {
           </div>
         </div>
       </section>
+      <EnergyRibbon partner />
+      <PeopleSection partner />
 
       {/* Crisp White Editorial Value Band + Direct Order Conversation Visual */}
-      <section className="py-24 sm:py-28 bg-white text-[#141414] border-y border-neutral-200">
+      <section className="partner-story py-24 sm:py-28 bg-white text-[#141414] border-y border-neutral-200">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
             <div className="max-w-2xl">
@@ -139,18 +145,36 @@ export default function PartnersPage() {
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/things/delivery-rider.png"
+              src="/ill/ill-partner-deliver.svg"
               alt="Lux Liquor Partner"
               className="w-24 h-24 sm:w-28 sm:h-28 object-contain select-none animate-float-gentle"
               loading="lazy"
             />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
-            {highlights.map((item) => {
+          <div className="partner-benefits grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+            {highlights.map((item, index) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="pt-7 border-t-2 border-neutral-200">
+                <div
+                  key={item.title}
+                  className="partner-benefit pt-7 border-t-2 border-neutral-200"
+                >
+                  <span className="partner-benefit-number">0{index + 1}</span>
+                  <div className="partner-benefit-art" aria-hidden="true">
+                    <Image
+                      src={
+                        [
+                          "/ill/ill-partner-deliver.svg",
+                          "/ill/ill-coverage.svg",
+                          "/ill/ill-partner-earnings.svg",
+                        ][index]
+                      }
+                      alt=""
+                      fill
+                      sizes="(max-width: 700px) 180px, 260px"
+                    />
+                  </div>
                   <div className="w-12 h-12 rounded-2xl bg-makro-yellow text-makro-ink flex items-center justify-center mb-6">
                     <Icon size={26} weight="duotone" />
                   </div>
@@ -166,7 +190,7 @@ export default function PartnersPage() {
           </div>
 
           {/* Partner–Customer Gate Conversation Callout */}
-          <div className="rounded-3xl bg-[#141414] text-white p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="partner-gate-note rounded-3xl bg-[#141414] text-white p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6">
               <div className="w-12 h-12 rounded-2xl bg-neutral-900 text-makro-yellow flex items-center justify-center mb-4">
                 <ChatCircleDots size={26} weight="duotone" />
@@ -175,7 +199,8 @@ export default function PartnersPage() {
                 Gate notes and a direct line to the customer.
               </h3>
               <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
-                Every order includes the customer&apos;s gate note, one-tap calling or messaging, and a 4-digit handover code at the gate.
+                Every order includes the customer&apos;s gate note, one-tap
+                calling or messaging, and a 4-digit handover code at the gate.
               </p>
             </div>
             <div className="lg:col-span-6">
@@ -192,7 +217,11 @@ export default function PartnersPage() {
                       Tanaka Moyo &bull; 14 Nyanga Road
                     </div>
                     <div className="text-xs text-neutral-400 mt-0.5 flex items-center gap-1.5">
-                      <Key size={14} weight="duotone" className="text-makro-yellow" />
+                      <Key
+                        size={14}
+                        weight="duotone"
+                        className="text-makro-yellow"
+                      />
                       <span>&ldquo;Green gate by the tuckshop&rdquo;</span>
                     </div>
                   </div>
@@ -217,7 +246,7 @@ export default function PartnersPage() {
       {/* Requirements & Partner App Download Band */}
       <section
         id="partner-download"
-        className="scroll-mt-24 py-24 sm:py-28 bg-[#141414] border-t border-neutral-900"
+        className="partner-join scroll-mt-24 py-24 sm:py-28 bg-[#141414] border-t border-neutral-900"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
@@ -226,7 +255,7 @@ export default function PartnersPage() {
               <div className="flex items-center gap-4 mb-5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/things/map-pin.png"
+                  src="/ill/ill-coverage.svg"
                   alt=""
                   aria-hidden="true"
                   className="w-14 h-14 object-contain select-none"
@@ -237,7 +266,8 @@ export default function PartnersPage() {
                 </h2>
               </div>
               <p className="text-base text-neutral-400 mb-8 leading-relaxed">
-                Email our operations team and we&apos;ll set up your Lux Partners account.
+                Email our operations team and we&apos;ll set up your Lux
+                Partners account.
               </p>
 
               <div className="space-y-4">
@@ -248,7 +278,11 @@ export default function PartnersPage() {
                       key={req.label}
                       className="flex items-center gap-4 pb-4 border-b border-neutral-800/80 text-sm sm:text-base text-neutral-200 tabular-nums"
                     >
-                      <Icon size={24} weight="duotone" className="text-makro-yellow flex-shrink-0" />
+                      <Icon
+                        size={24}
+                        weight="duotone"
+                        className="text-makro-yellow flex-shrink-0"
+                      />
                       <span>{req.label}</span>
                     </div>
                   );
@@ -279,7 +313,8 @@ export default function PartnersPage() {
                 </div>
 
                 <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mb-7">
-                  Once your Partner account is activated, download Lux Partners on iOS or Android and sign in to start accepting deliveries.
+                  Once your Partner account is activated, download Lux Partners
+                  on iOS or Android and sign in to start accepting deliveries.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-4 pb-6 border-b border-neutral-200">

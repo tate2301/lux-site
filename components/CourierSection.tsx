@@ -64,20 +64,6 @@ export function CourierSection() {
     return () => obs.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!inView || paused) return;
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % SCREENS.length);
-    }, 4400);
-    return () => window.clearInterval(timer);
-  }, [inView, paused]);
-
   const handleKeyDown = (e: React.KeyboardEvent, idx: number) => {
     if (e.key === "ArrowDown" || e.key === "ArrowRight") {
       e.preventDefault();
