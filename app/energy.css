@@ -865,3 +865,11 @@
     gap: 12px;
   }
 }
+
+/* Keep the full navigation out of the cramped tablet range. */
+@media (min-width: 768px) and (max-width: 1050px) {
+  .energy-nav nav > div:nth-child(2),
+  .energy-nav nav > div:nth-child(3) { display: none; }
+  .energy-nav nav > div:last-child { display: flex; }
+  .energy-nav > div > div { display: block; }
+}
