@@ -33,8 +33,8 @@ export function EnergyArt({ kind }: { kind: "shop" | "delivery" }) {
       <Image
         src={
           kind === "shop"
-            ? "/landing/beer-six-pack.webp"
-            : "/landing/moped.webp"
+            ? "/ill/ill-cat-beer.svg"
+            : "/ill/ill-partner-deliver.svg"
         }
         alt=""
         fill

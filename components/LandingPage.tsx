@@ -1,393 +1,218 @@
-import { OccasionShowcase } from "./OccasionShowcase";
-import { DeliveryNotes } from "./DeliveryNotes";
-import { EnergyRibbon } from "./BrandEnergy";
-import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight, MapPin, ShieldCheck } from "lucide-react";
 import {
-  ArrowUpRight,
-  ArrowRight,
-  MapPin,
-  Clock,
-  ShieldCheck,
-  Asterisk,
-} from "lucide-react";
-import { StoreBadge, TESTFLIGHT_URL, GOOGLE_PLAY_URL } from "./StoreBadges";
-import { RegulatoryBanner } from "./RegulatoryBanner";
-import { LandingWalkthrough } from "./LandingWalkthrough";
-import styles from "./LandingPage.module.css";
+  Surface,
+  Panel,
+  SectionHead,
+  PillButton,
+  Sticker,
+  Illustration,
+  BrandRibbon,
+} from "./LuxPrimitives";
+import { CategoryRail, SplitFAQ, AppShowcase } from "./LuxInteractive";
 
-function ActionLink({
-  href,
-  children,
-  secondary = false,
-}: {
-  href: string;
-  children: React.ReactNode;
-  secondary?: boolean;
-}) {
-  return (
-    <Link
-      href={href}
-      className={`${styles.action} ${secondary ? styles.secondary : ""}`}
-    >
-      {children}
-      <ArrowUpRight size={20} aria-hidden="true" />
-    </Link>
-  );
-}
-
-function DrinkArt({
-  src,
-  className = "",
-  priority = false,
-}: {
-  src: string;
-  className?: string;
-  priority?: boolean;
-}) {
-  return (
-    <Image
-      src={src}
-      alt=""
-      fill
-      sizes="(max-width: 700px) 80vw, 480px"
-      priority={priority}
-      className={`${styles.object} ${className}`}
-    />
-  );
-}
-
-const categories = [
+const steps = [
   {
-    name: "Beer & ciders",
-    detail: "For the cooler box.",
-    src: "/landing/beer-six-pack.webp",
-    className: styles.beer,
+    title: "Download & register",
+    copy: "Get the app and register with your phone number.",
+    art: "step-phone",
   },
   {
-    name: "Wine & bubbly",
-    detail: "A bottle for the table.",
-    src: "/landing/wine-bottle.webp",
-    className: styles.wine,
+    title: "Pick your bottles",
+    copy: "Choose your drinks and leave a note for your gate.",
+    art: "step-pick",
   },
   {
-    name: "Spirits & mixers",
-    detail: "Pour it your way.",
-    src: "/landing/whisky-glass.webp",
-    className: styles.spirits,
+    title: "Follow your delivery",
+    copy: "Track your partner and call or message through your order.",
+    art: "step-route",
+  },
+  {
+    title: "Meet at the gate",
+    copy: "Have your photo ID and 4-digit delivery code ready.",
+    art: "step-gate",
   },
 ];
-
-function GateScene() {
-  return (
-    <svg
-      className={styles.gateScene}
-      viewBox="0 0 600 260"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M0 241H600M30 241V136H157V241M157 241V109H472V241M472 241V136H572V241"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-      <path
-        d="M169 241V122H459V241M185 128V235M207 128V235M229 128V235M251 128V235M273 128V235M295 128V235M317 128V235M339 128V235M361 128V235M383 128V235M405 128V235M427 128V235M449 128V235M169 168H459M169 212H459"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M75 135V80L137 36L197 80V108M90 134V91H119V134M130 108V91H158V108M193 108V61H374V108M204 61L224 39H358L379 61M249 78H273V102H249ZM297 78H321V102H297Z"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-      <path
-        d="M507 136V73M507 105C470 107 472 66 507 73C485 44 524 28 529 62C554 44 575 75 547 87C578 104 550 132 522 112M57 241V208M57 219C31 223 27 197 49 197C35 175 64 164 71 188C93 171 110 196 87 207C105 228 77 241 64 224"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M41 54H91M54 42H79M392 28H441M401 17H428"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 export function LandingPage() {
   return (
-    <div className={styles.landing}>
-      <a href="#discover" className={styles.skip}>
+    <div className="lux-home">
+      <a href="#discover" className="lux-skip">
         Skip to drinks
       </a>
-      <section className={styles.hero} aria-labelledby="landing-title">
-        <div className={`${styles.container} ${styles.heroGrid}`}>
-          <div className={styles.heroCopy}>
-            <p className={styles.signature}>LUX LIQUOR • HARARE &amp; BEYOND</p>
-            <h1 id="landing-title">
-              Good company.
+      <Surface tone="butter" energy={3} className="lux-hero">
+        <div className="lux-container lux-hero-grid">
+          <div className="lux-hero-copy">
+            <p className="lux-caption">LUX LIQUOR • HARARE &amp; BEYOND</p>
+            <h1>
+              Who&apos;s
               <br />
-              Drinks <span className={styles.underlined}>sorted.</span>
+              coming <span>over?</span>
             </h1>
-            <p className={styles.intro}>
-              Stay with your guests. We&apos;ll bring the beer, wine, spirits,
-              and mixers chilled to your gate.
+            <p className="lux-hero-intro">
+              Stay with your people. We&apos;ll bring the drinks chilled to your
+              gate.
             </p>
-            <div className={styles.actions}>
-              <ActionLink href="/download">Get the app</ActionLink>
-              <ActionLink href="/shop" secondary>
-                Explore the shelf
-              </ActionLink>
-            </div>
-            <p className={styles.availability}>
-              <span aria-hidden="true" /> Starting in Ruwa. More of Harare next.
-            </p>
-          </div>
-          <div className={styles.heroArt} aria-hidden="true">
-            <div className={styles.artCircle} />
-            <span className={styles.artSpark}>
-              <Asterisk width="1em" height="1em" strokeWidth={1.5} />
-            </span>
-            <GateScene />
-            <div className={styles.heroCooler}>
-              <DrinkArt src="/landing/cooler-box.webp" priority />
-            </div>
-            <div className={styles.heroBeer}>
-              <DrinkArt src="/landing/beer-bottle.webp" priority />
-            </div>
-            <div className={styles.heroGlass}>
-              <DrinkArt src="/landing/whisky-glass.webp" priority />
-            </div>
-            <div className={styles.heroIce}>
-              <DrinkArt src="/landing/ice-cube.webp" />
-            </div>
-            <div className={styles.heroTicket}>
-              <span>THE PLAN?</span>
-              <strong>
-                Stay for
-                <br />
-                another story.
-              </strong>
-              <span>WE&apos;LL BRING THE DRINKS ↗︎</span>
-            </div>
-            <div className={styles.artCaption}>
-              <MapPin size={16} /> From the shelf to your gate.
-            </div>
-          </div>
-        </div>
-        <div className={styles.heroBottom}>
-          <span>Good drinks. Your people. Your place.</span>
-          <a href="#discover">
-            Find your favourites <ArrowRight size={17} aria-hidden="true" />
-          </a>
-        </div>
-      </section>
-
-      <EnergyRibbon />
-
-      <section
-        id="discover"
-        className={styles.discover}
-        aria-labelledby="discover-title"
-      >
-        <div className={styles.container}>
-          <div className={styles.sectionHeading}>
-            <div>
-              <h2 id="discover-title">What are we having?</h2>
-              <p>A few favourites for whatever you&apos;ve got planned.</p>
-            </div>
-            <Link href="/shop" className={styles.textLink}>
-              Browse stock &amp; prices{" "}
-              <ArrowUpRight size={19} aria-hidden="true" />
+            <Link className="lux-area-action" href="/delivery-fee">
+              <MapPin size={24} aria-hidden="true" />
+              <span>
+                Check delivery to your gate<small>Starting in Ruwa</small>
+              </span>
+              <span className="lux-area-arrow">
+                <ArrowUpRight aria-hidden="true" />
+              </span>
             </Link>
+            <div className="lux-hero-links">
+              <Link href="/shop">Explore the shelf ↗</Link>
+              <span>18+ only. Enjoy responsibly.</span>
+            </div>
           </div>
-          <div className={styles.categoryGrid}>
-            {categories.map((category, i) => (
-              <Link
-                href="/shop"
-                className={`${styles.category} ${category.className}`}
-                key={category.name}
-              >
-                <div className={styles.categoryTop}>
-                  <span className={styles.index}>0{i + 1}</span>
-                  <ArrowUpRight aria-hidden="true" size={22} />
-                </div>
-                <div className={styles.categoryArt}>
-                  <DrinkArt src={category.src} />
-                </div>
-                <div className={styles.categoryLabel}>
-                  <h3>{category.name}</h3>
-                  <p>{category.detail}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-          <div className={styles.brandRow}>
-            <p>
-              Familiar names.
-              <br />
-              <strong>Your usual favourites.</strong>
-            </p>
-            {["heineken", "johnnie-walker", "hennessy", "absolut"].map(
-              (name) => (
-                <div className={styles.brandLogo} key={name}>
-                  <Image
-                    src={`/logos/brands/${name}.svg`}
-                    alt={name
-                      .split("-")
-                      .map((word) => word[0].toUpperCase() + word.slice(1))
-                      .join(" ")}
-                    fill
-                    sizes="120px"
-                  />
-                </div>
-              ),
-            )}
+          <div className="lux-hero-scene">
+            <span className="lux-light-pool" />
+            <Illustration name="hero-gate" priority />
+            <Sticker className="lux-chilled-sticker">Chilled, please.</Sticker>
+            <span className="lux-scene-note">Your people. Your place.</span>
           </div>
         </div>
-      </section>
-
-      <OccasionShowcase />
-
-      <LandingWalkthrough />
-
-      <section
-        id="how-it-works"
-        className={styles.how}
-        aria-labelledby="how-title"
-      >
-        <div className={styles.container}>
-          <div className={styles.sectionHeading}>
-            <h2 id="how-title">A good evening starts here.</h2>
-            <p>From your first order to the knock at your gate.</p>
-          </div>
-          <ol className={styles.steps}>
+      </Surface>
+      <BrandRibbon />
+      <Surface tone="paper" energy={2} id="discover">
+        <div className="lux-container">
+          <SectionHead support="Beer for the cooler. Wine for the table. Find something for your kind of evening.">
+            What&apos;s in the bag?
+          </SectionHead>
+          <CategoryRail />
+        </div>
+      </Surface>
+      <Surface tone="green" energy={1} id="download">
+        <div className="lux-container">
+          <AppShowcase />
+          <div className="lux-feature-chips">
             {[
-              [
-                "Download & register",
-                "Get the app on Google Play or Apple TestFlight. Register with your phone number.",
-              ],
-              [
-                "Pick your drinks",
-                "Choose your bottles, add your address, and leave a note for your gate.",
-              ],
-              [
-                "Follow your delivery",
-                "Track your partner on the map. Call or message through your order.",
-              ],
-              [
-                "Meet at the gate",
-                "Have your photo ID and 4-digit code ready. Pay with EcoCash, Swipe, or cash.",
-              ],
-            ].map(([title, text], i) => (
-              <li key={title}>
-                <span className={styles.stepNumber}>
-                  0{i + 1}
-                  <ArrowRight size={20} aria-hidden="true" />
-                </span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
+              "Chilled drinks",
+              "Delivery fee checker",
+              "EcoCash, Swipe or cash",
+              "4-digit handover code",
+              "Reorder your usuals",
+              "Delivery tracking",
+            ].map((item) => (
+              <span key={item}>{item}</span>
             ))}
-          </ol>
+          </div>
         </div>
-      </section>
-
-      <section
-        id="zones"
-        className={styles.zones}
-        aria-labelledby="zones-title"
-      >
-        <div className={`${styles.container} ${styles.zonesGrid}`}>
-          <div className={styles.zoneArt} aria-hidden="true">
-            <div className={styles.routeRing} />
-            <div className={styles.routeRingInner} />
-            <span className={styles.harareLabel}>
-              HARARE <span>Coming next</span>
-            </span>
-            <span className={styles.ruwaLabel}>
-              RUWA <span>Starting here</span>
-            </span>
-            <div className={styles.rider}>
-              <DrinkArt src="/landing/moped.webp" />
-            </div>
-            <span className={styles.zoneNote}>
-              Home is where
-              <br />
-              the gate is. ↗︎
+      </Surface>
+      <Surface tone="butter" energy={2} id="how-it-works">
+        <div className="lux-container">
+          <SectionHead support="From your first order to the knock at your gate.">
+            The plan is simple.
+          </SectionHead>
+          <div className="lux-step-grid">
+            {steps.map((step, i) => (
+              <Panel className="lux-step" key={step.title}>
+                <span className="lux-step-index">0{i + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.copy}</p>
+                <Illustration name={step.art} />
+              </Panel>
+            ))}
+          </div>
+          <div className="lux-steps-bottom">
+            <PillButton href="/download">Get started with Lux</PillButton>
+            <span>
+              Pay with EcoCash, Swipe (Visa &amp; Mastercard), or cash at the
+              gate.
             </span>
           </div>
-          <div className={styles.zoneCopy}>
-            <div className={styles.status}>
-              <span /> NOW DELIVERING IN RUWA
-            </div>
-            <h2 id="zones-title">
-              Your neighbourhood.
+        </div>
+      </Surface>
+      <Surface tone="ink" energy={1} id="zones">
+        <div className="lux-container lux-coverage">
+          <div>
+            <p className="lux-caption">GROWING, ONE NEIGHBOURHOOD AT A TIME</p>
+            <h2>
+              Ruwa today.
               <br />
-              Our next stop.
+              More good
+              <br />
+              <span>evenings next.</span>
             </h2>
             <p>
               Starting in Ruwa, with more areas across Harare &amp; Beyond going
-              live next. Check your delivery fee before you order.
+              live next.
             </p>
-            <dl className={styles.facts}>
-              <div>
-                <dt>
-                  <Clock size={20} aria-hidden="true" /> Every day
-                </dt>
-                <dd>10:00 AM – 10:00 PM CAT</dd>
-              </div>
-              <div>
-                <dt>
-                  <ShieldCheck size={20} aria-hidden="true" /> For grown-up
-                  gatherings
-                </dt>
-                <dd>18+ only. Photo ID checked at the gate.</dd>
-              </div>
-            </dl>
-            <ActionLink href="/delivery-fee">Calculate delivery fee</ActionLink>
+            <PillButton href="/delivery-fee">
+              Check your delivery fee
+            </PillButton>
           </div>
-        </div>
-      </section>
-
-      <DeliveryNotes />
-
-      <section
-        id="download"
-        className={styles.download}
-        aria-labelledby="download-title"
-      >
-        <div className={`${styles.container} ${styles.downloadGrid}`}>
-          <div>
-            <h2 id="download-title">
-              Your next round.
-              <br />
-              Just a tap away.
-            </h2>
-            <p>Get Lux Liquor on Android, or join our iPhone beta.</p>
-            <div className={styles.badges}>
-              <StoreBadge type="google-play" href={GOOGLE_PLAY_URL} />
-              <StoreBadge type="testflight" href={TESTFLIGHT_URL} />
+          <Panel className="lux-map-panel">
+            <div className="lux-map-art">
+              <Illustration name="coverage" />
+              <Sticker>Starting in Ruwa</Sticker>
             </div>
-            <Link className={styles.textLink} href="/download">
-              Need a hand with TestFlight?{" "}
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
-          </div>
-          <div className={styles.downloadArt} aria-hidden="true">
-            <DrinkArt src="/landing/champagne-bucket.webp" />
-            <span>
-              Here&apos;s to
+            <div className="lux-map-legend">
+              <div>
+                <span className="lux-status-dot" />
+                Ruwa <strong>Now delivering</strong>
+              </div>
+              <div>
+                Harare &amp; Beyond <strong>Coming next</strong>
+              </div>
+              <small>
+                Illustrated rollout board, not a coverage boundary. Check your
+                address before ordering.
+              </small>
+            </div>
+          </Panel>
+        </div>
+      </Surface>
+      <Surface tone="rose" energy={2} className="lux-social">
+        <div className="lux-container lux-social-grid">
+          <div>
+            <SectionHead>
+              Keep a seat
               <br />
-              staying in.
-            </span>
+              for another story.
+            </SectionHead>
+            <p>
+              The braai, the dinner table, the catch-up that runs a little
+              longer. We&apos;re here for time with your people.
+            </p>
+            <PillButton href="/shop">Find your favourites</PillButton>
+          </div>
+          <div className="lux-social-art">
+            <Illustration name="clink" />
+            <Sticker>Here&apos;s to good company.</Sticker>
           </div>
         </div>
+      </Surface>
+      <Surface tone="paper" energy={0} id="questions">
+        <div className="lux-container">
+          <SplitFAQ />
+        </div>
+      </Surface>
+      <Surface tone="green" energy={1} className="lux-last-call">
+        <div className="lux-container">
+          <h2>
+            Your place.
+            <br />
+            Your kind of evening.
+          </h2>
+          <PillButton href="/download">Get the Lux Liquor app</PillButton>
+          <p>Google Play for Android. Apple TestFlight for the iPhone beta.</p>
+        </div>
+      </Surface>
+      <section className="lux-responsibility" data-energy="0">
+        <div className="lux-container">
+          <ShieldCheck size={30} aria-hidden="true" />
+          <div>
+            <h2>18+ only. Photo ID checked at the gate.</h2>
+            <p>
+              Enjoy responsibly. Not for sale to minors. A valid photo ID and
+              your 4-digit delivery code are required at handover.
+            </p>
+          </div>
+          <Link href="/terms">Terms of use ↗</Link>
+        </div>
       </section>
-      <RegulatoryBanner />
     </div>
   );
 }

@@ -8,6 +8,7 @@ import { BottleQuickPreviewModal } from "@/components/BottleQuickPreviewModal";
 import { FloatingBagBar } from "@/components/FloatingBagBar";
 import "./globals.css";
 import "./energy.css";
+import "./lux-system.css";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -80,7 +81,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={outfit.variable}>
-      <body className="bg-[#101010] text-white font-sans antialiased selection:bg-makro-yellow selection:text-makro-ink">
+      <body className="lux-site bg-lux-paper text-lux-ink font-sans antialiased selection:bg-makro-yellow selection:text-makro-ink">
         <ShopBagProvider>
           <Navbar />
           <main className="min-h-screen">{children}</main>

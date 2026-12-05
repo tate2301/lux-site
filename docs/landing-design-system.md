@@ -1,3 +1,5 @@
+> Superseded visual direction: see [final-design-review.md](final-design-review.md) for the approved light-first system. The history below documents earlier iterations, not the final token source.
+
 # Lux Liquor landing-page design system
 
 ## Direction

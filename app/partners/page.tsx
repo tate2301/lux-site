@@ -106,7 +106,7 @@ export default function PartnersPage() {
               <div className="relative flex items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/things/moped.png"
+                  src="/ill/ill-partner-deliver.svg"
                   alt=""
                   aria-hidden="true"
                   className="hidden sm:block absolute -left-16 bottom-8 w-32 h-32 object-contain z-20 lux-anim-orbit-1 select-none pointer-events-none"
@@ -120,7 +120,7 @@ export default function PartnersPage() {
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/things/cash.png"
+                  src="/ill/ill-partner-earnings.svg"
                   alt=""
                   aria-hidden="true"
                   className="hidden sm:block absolute -right-12 top-12 w-24 h-24 object-contain z-20 lux-anim-tipsy select-none pointer-events-none"
@@ -143,7 +143,7 @@ export default function PartnersPage() {
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/things/delivery-rider.png"
+              src="/ill/ill-partner-deliver.svg"
               alt="Lux Liquor Partner"
               className="w-24 h-24 sm:w-28 sm:h-28 object-contain select-none animate-float-gentle"
               loading="lazy"
@@ -163,9 +163,9 @@ export default function PartnersPage() {
                     <Image
                       src={
                         [
-                          "/landing/moped.webp",
-                          "/landing/map-pin.webp",
-                          "/landing/cash.webp",
+                          "/ill/ill-partner-deliver.svg",
+                          "/ill/ill-coverage.svg",
+                          "/ill/ill-partner-earnings.svg",
                         ][index]
                       }
                       alt=""
@@ -253,7 +253,7 @@ export default function PartnersPage() {
               <div className="flex items-center gap-4 mb-5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/things/map-pin.png"
+                  src="/ill/ill-coverage.svg"
                   alt=""
                   aria-hidden="true"
                   className="w-14 h-14 object-contain select-none"

@@ -99,7 +99,7 @@ export default function DownloadPage() {
               <div className="relative flex items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/things/champagne-bucket.png"
+                  src="/ill/ill-cat-ice.svg"
                   alt=""
                   aria-hidden="true"
                   className="hidden sm:block absolute -left-16 bottom-6 w-28 h-28 object-contain z-20 lux-anim-orbit-1 select-none pointer-events-none"
@@ -113,7 +113,7 @@ export default function DownloadPage() {
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/things/wine-bottle.png"
+                  src="/ill/ill-cat-wine.svg"
                   alt=""
                   aria-hidden="true"
                   className="hidden sm:block absolute -right-14 top-10 w-24 h-24 object-contain z-20 lux-anim-cheers select-none pointer-events-none"
@@ -214,7 +214,7 @@ export default function DownloadPage() {
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/things/beer-bottle.png"
+                src="/ill/ill-cat-beer.svg"
                 alt="Chilled bottle"
                 className="w-28 h-28 sm:w-32 sm:h-32 object-contain flex-shrink-0 select-none animate-float-gentle"
                 loading="lazy"
@@ -248,7 +248,7 @@ export default function DownloadPage() {
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/things/moped.png"
+                src="/ill/ill-partner-deliver.svg"
                 alt="Partner bike or vehicle"
                 className="w-28 h-28 sm:w-32 sm:h-32 object-contain flex-shrink-0 select-none animate-float-delayed"
                 loading="lazy"

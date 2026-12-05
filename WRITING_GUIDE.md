@@ -43,3 +43,6 @@ This guide captures the editorial standards, terminology rules, and visual-copy 
 2. **1:1 Visual-Copy Pairing**: Every interactive row in an app walkthrough must match the exact screenshot displayed beside it.
 3. **Varied Section Pacing**: Alternate dark ink (`#101010` / `#161616`) and light (`#FFFFFF` / `#FAFAFA`) bands, tactile 3D objects (`thiings.co`), hairline lists with Phosphor Duotone icons, and spacious pure-typography sections with animated alcohol & brand scatter.
 4. **Color Discipline**: Dark Ink (`#101010`), White (`#FFFFFF`), and Makro Yellow (`#FFDD00`) fill with dark ink (`#231E1E`) foregrounds.
+
+## Approved light-first direction (December 2026)
+The user's final design brief supersedes the original visual-only restrictions above: use Outfit 400–800 (700/800 reserved for display), paper/butter default surfaces, bottle green #0B3B2E, category tints, and 3px ink keylines. Replace 3D marketing objects with original flat SVG compositions in public/ill. Use a maximum 1120px content container. Body copy and operational truth rules remain in force. Do not fabricate delivery times, metrics, discounts, activity, popularity or customer endorsements. Native product photography and real app screenshots remain.

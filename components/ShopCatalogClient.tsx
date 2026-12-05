@@ -15,7 +15,6 @@ import {
   type CatalogProduct,
   type CatalogSnapshot,
   resolveAisleArtSrc,
-  resolveBannerSrc,
 } from "@/lib/catalog-types";
 import {
   computeUnderCap,
@@ -273,7 +272,6 @@ export function ShopCatalogClient({
 
   const activeAisleObj =
     selectedAisle !== "all" ? aisleMap.get(selectedAisle) : undefined;
-  const activeBannerSrc = resolveBannerSrc(activeAisleObj?.cover);
 
   const anyFilterActive =
     inStockOnly ||
@@ -294,27 +292,9 @@ export function ShopCatalogClient({
 
   return (
     <div className="energy-shop min-h-screen bg-neutral-50 text-[#141414] pb-28">
-      {/* Top Header Band — Uses Cropped Category Cover Artwork as Background When Selected */}
+      {/* Flat illustrated header; stock and category controls remain below. */}
       <section className="energy-shop-hero relative overflow-hidden pt-24 sm:pt-28 pb-9 bg-[#101010] text-white border-b border-neutral-900">
-        {!activeBannerSrc && <EnergyArt kind="shop" />}
-        {activeBannerSrc && (
-          <div
-            aria-hidden="true"
-            className="absolute inset-y-0 right-0 w-[78%] sm:w-[60%] lg:w-[54%] overflow-hidden pointer-events-none select-none"
-          >
-            {/* Crops strictly to the right studio bottles scene, excluding left baked-in banner text */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              key={activeBannerSrc}
-              src={activeBannerSrc}
-              alt=""
-              decoding="async"
-              className="absolute inset-y-0 right-0 h-full w-[212%] max-w-none object-cover object-[center_36%] opacity-90"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#101010] via-[#101010]/80 sm:via-[#101010]/45 to-[#101010]/15" />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#101010]/75 via-transparent to-[#101010]/60" />
-          </div>
-        )}
+        <EnergyArt kind="shop" />
 
         <div className="energy-shop-heading relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
