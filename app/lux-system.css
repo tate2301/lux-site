@@ -1493,9 +1493,57 @@ body.lux-site {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-.energy-marketing #inside-the-app { background:var(--lux-green); }
-.lux-site .legal-prose a { color:var(--lux-green); }
-.lux-site .legal-prose a:hover { color:var(--lux-ink); }
-.lux-site .legal-prose button[type='submit'] { background:var(--lux-yellow); color:var(--lux-ink); border:var(--lux-key); }
-.lux-site .legal-prose .meta-date,.lux-site .legal-prose .form-hint { color:#51584b; }
-.lux-site .legal-prose input[type='checkbox'] { accent-color:var(--lux-green); }
+.energy-marketing #inside-the-app {
+  background: var(--lux-green);
+}
+.lux-site .legal-prose a {
+  color: var(--lux-green);
+}
+.lux-site .legal-prose a:hover {
+  color: var(--lux-ink);
+}
+.lux-site .legal-prose button[type="submit"] {
+  background: var(--lux-yellow);
+  color: var(--lux-ink);
+  border: var(--lux-key);
+}
+.lux-site .legal-prose .meta-date,
+.lux-site .legal-prose .form-hint {
+  color: #51584b;
+}
+.lux-site .legal-prose input[type="checkbox"] {
+  accent-color: var(--lux-green);
+}
+/* Preview polish: product photographs retain a neutral, honest studio surface. */
+.lux-site .energy-product-stage {
+  background: var(--lux-paper);
+}
+.lux-site .energy-product-stage::before {
+  display: none;
+}
+.lux-site .energy-product-stage > div:first-child {
+  z-index: 10;
+}
+.lux-site .energy-product-stage > :not(:first-child) {
+  z-index: 1;
+}
+.lux-site .energy-product-stage img {
+  mix-blend-mode: normal;
+}
+.lux-site .legal-prose [role="listbox"] {
+  box-shadow: none;
+  border: var(--lux-key);
+}
+.lux-site .energy-shop-hero h1 {
+  filter: none;
+}
+.lux-site .energy-marketing-hero .text-makro-yellow {
+  color: var(--lux-green);
+}
+.lux-site .energy-marketing-hero a[class*="bg-[#161616]"] {
+  color: var(--lux-paper);
+  border: 2px solid var(--lux-ink);
+}
+.lux-site .energy-marketing-hero a[class*="bg-makro-yellow"] {
+  color: var(--lux-ink);
+}

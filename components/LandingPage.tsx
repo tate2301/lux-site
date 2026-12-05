@@ -44,8 +44,7 @@ export function LandingPage() {
           <div className="lux-hero-copy">
             <p className="lux-caption">LUX LIQUOR • HARARE &amp; BEYOND</p>
             <h1>
-              Who&apos;s
-              <br />
+              Who&apos;s <br />
               coming <span>over?</span>
             </h1>
             <p className="lux-hero-intro">
@@ -62,7 +61,7 @@ export function LandingPage() {
               </span>
             </Link>
             <div className="lux-hero-links">
-              <Link href="/shop">Explore the shelf ↗</Link>
+              <Link href="/shop">Explore the shelf ↗︎</Link>
               <span>18+ only. Enjoy responsibly.</span>
             </div>
           </div>
@@ -210,7 +209,7 @@ export function LandingPage() {
               your 4-digit delivery code are required at handover.
             </p>
           </div>
-          <Link href="/terms">Terms of use ↗</Link>
+          <Link href="/terms">Terms of use ↗︎</Link>
         </div>
       </section>
     </div>

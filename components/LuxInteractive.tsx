@@ -108,7 +108,7 @@ export function CategoryRail() {
             <h3>{item.title}</h3>
             <p>{item.copy}</p>
             <Illustration name={item.art} />
-            <span className="lux-shelf-label">Explore the shelf ↗</span>
+            <span className="lux-shelf-label">Explore the shelf ↗︎</span>
           </Link>
         ))}
       </div>
@@ -258,7 +258,7 @@ export function AppShowcase() {
           <StoreBadge type="testflight" />
         </div>
         <Link className="lux-text-link" href="/download">
-          See the installation guide ↗
+          See the installation guide ↗︎
         </Link>
       </div>
     </div>
