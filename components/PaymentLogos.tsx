@@ -1,5 +1,6 @@
 import React from "react";
 import { Money } from "@/components/Icons";
+import { CreditCard } from "lucide-react";
 
 export function PaymentLogos() {
   return (
@@ -20,23 +21,15 @@ export function PaymentLogos() {
         </div>
 
 
-        {/* Zimswitch (official logo, from zimswitch.co.zw) */}
-        <div className="h-11 px-4 rounded-xl bg-white border border-neutral-200 flex items-center gap-2.5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logos/payments/zimswitch.svg"
-            alt="Zimswitch"
-            className="h-6 w-auto object-contain"
-          />
-          <span className="text-xs font-semibold text-neutral-700 border-l border-neutral-200 pl-2.5">
-            Swipe
-          </span>
+        {/* Swipe (official logo, from zimswitch.co.zw) */}
+        <div className="h-11 px-4 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center gap-2 text-white">
+          <CreditCard size={20}  className="text-makro-yellow" />
+          <span className="text-xs font-semibold">Card</span>
         </div>
-
         {/* Cash upon delivery */}
         <div className="h-11 px-4 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center gap-2 text-white">
           <Money size={20} weight="duotone" className="text-makro-yellow" />
-          <span className="text-xs font-semibold">Cash upon delivery</span>
+          <span className="text-xs font-semibold">Cash</span>
         </div>
       </div>
 
