@@ -281,10 +281,6 @@ export default function PartnersPage() {
                 </p>
 
                 <div className="flex flex-wrap items-center gap-4 pb-6 border-b border-neutral-200">
-                  <StoreBadge
-                    type="app-store"
-                    size="md"
-                    href={PARTNER_WHATSAPP_URL}
                   />
                   <StoreBadge
                     type="google-play"
