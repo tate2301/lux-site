@@ -12,7 +12,7 @@ export function HarareLocations() {
           {/* Left Column: Ruwa Launch + Harare & Beyond Rollout */}
           <div className="lg:col-span-6">
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white mb-5 leading-tight">
-              Starting in Ruwa, with Harare &amp; Beyond next.
+              Deliveries in Ruwa, with Harare &amp; Beyond next.
             </h2>
 
             <p className="text-base sm:text-lg text-neutral-400 leading-relaxed mb-10 max-w-xl">

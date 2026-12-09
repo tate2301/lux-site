@@ -12,7 +12,7 @@ export function HowItWorks() {
       num: "01",
       icon: DeviceMobile,
       title: "Download and register",
-      desc: "Install the Lux Liquor app from Google Play or Apple TestFlight and register with your phone number.",
+      desc: "Install the Lux Liquor app from Google Play or Apple TestFlight and register.",
     },
     {
       num: "02",
@@ -30,7 +30,7 @@ export function HowItWorks() {
       num: "04",
       icon: Key,
       title: "Get your drinks",
-      desc: "Pay with cash upon delivery and give your 4-digit verification code. Have your ID ready, we'll check it.",
+      desc: "Pay upon delivery and give your 4-digit verification code. Have your ID ready, we'll check it.",
     },
   ];
 
@@ -45,7 +45,7 @@ export function HowItWorks() {
             How ordering works.
           </h2>
           <p className="text-base sm:text-lg text-neutral-400">
-            Register once with your phone number, then order whenever you like.
+            Register once, then order whenever you like.
           </p>
         </div>
 
