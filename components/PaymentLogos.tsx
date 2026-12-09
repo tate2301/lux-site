@@ -19,31 +19,6 @@ export function PaymentLogos() {
           />
         </div>
 
-        {/* Swipe: Visa (real official logo) */}
-        <div className="h-11 px-4 rounded-xl bg-white border border-neutral-200 flex items-center gap-2.5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logos/payments/visa.svg"
-            alt="Visa"
-            className="h-4 w-auto object-contain"
-          />
-          <span className="text-xs font-semibold text-neutral-700 border-l border-neutral-200 pl-2.5">
-            Swipe
-          </span>
-        </div>
-
-        {/* Swipe: Mastercard (real official logo) */}
-        <div className="h-11 px-4 rounded-xl bg-white border border-neutral-200 flex items-center gap-2.5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logos/payments/mastercard.svg"
-            alt="Mastercard"
-            className="h-6 w-auto object-contain"
-          />
-          <span className="text-xs font-semibold text-neutral-700 border-l border-neutral-200 pl-2.5">
-            Swipe
-          </span>
-        </div>
 
         {/* Zimswitch (official logo, from zimswitch.co.zw) */}
         <div className="h-11 px-4 rounded-xl bg-white border border-neutral-200 flex items-center gap-2.5">
