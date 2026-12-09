@@ -14,25 +14,21 @@ const MOMENTS = [
   {
     icon: BeerBottle,
     title: "Pick your bottle and size",
-    desc: "Whisky, gin, wine, beer, ciders, and mixers, from 200ml hip flasks up to 750ml and litre bottles.",
     src: "/app-screens/shop-03-temperature.png",
   },
   {
     icon: Wallet,
-    title: "Pay with EcoCash, swipe, or cash",
-    desc: "Order for now or schedule a time later. Pay with EcoCash on your phone, swipe Visa or Mastercard, or pay cash at the gate.",
+    title: "Pay with cash, card or mobile money",
     src: "/app-screens/shop-04-checkout.png",
   },
   {
     icon: Moped,
-    title: "Follow your delivery to the gate",
-    desc: "Watch your delivery partner on the map, call or message on the order, and share your 4-digit code at handover.",
+    title: "Track your order",
     src: "/app-screens/shop-05-tracking.png",
   },
   {
     icon: Package,
     title: "Reorder your usuals",
-    desc: "See active deliveries and repeat a past order in one tap when friends come over.",
     src: "/app-screens/shop-06-orders.png",
   },
 ];
@@ -99,7 +95,7 @@ export function CustomerSection() {
             Order for the braai or a quiet night in.
           </h2>
           <p className="text-base sm:text-lg text-neutral-400 leading-relaxed">
-            Pick your bottles, choose when they arrive, and follow your delivery partner to the gate.
+            Pick your bottles, choose when they come, and follow your delivery guy on the map.
           </p>
         </div>
 
@@ -132,7 +128,7 @@ export function CustomerSection() {
                     setPaused(true);
                   }}
                   onKeyDown={(e) => handleKeyDown(e, idx)}
-                  className="relative w-full text-left py-6 flex items-start gap-5 group select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-makro-yellow focus-visible:ring-inset rounded-sm transition-colors duration-150"
+                  className="relative w-full text-left py-6 flex items-center gap-5 group select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-makro-yellow focus-visible:ring-inset rounded-sm transition-colors duration-150"
                 >
                   <div
                     className={`w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 transition-colors duration-150 ${
@@ -145,7 +141,7 @@ export function CustomerSection() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3
-                      className={`text-lg font-semibold tracking-tight mb-1.5 transition-colors duration-150 ${
+                      className={`text-lg font-semibold tracking-tight transition-colors duration-150 ${
                         isSelected
                           ? "text-white"
                           : "text-neutral-300 group-hover:text-white"
@@ -153,9 +149,6 @@ export function CustomerSection() {
                     >
                       {item.title}
                     </h3>
-                    <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
-                      {item.desc}
-                    </p>
                   </div>
 
                   {/* Active progress accent bar */}

@@ -6,7 +6,6 @@ import {
   Money,
   NavigationArrow,
   Key,
-  Package,
   Wallet,
 } from "@/components/Icons";
 
@@ -19,14 +18,14 @@ const SCREENS = [
   },
   {
     icon: NavigationArrow,
-    title: "Clear route to the gate",
-    desc: "Follow map directions straight to the gate, read gate notes, or call the customer in one tap.",
+    title: "Clear route to the customer",
+    desc: "Follow map directions to the drop-off and call or chat with the customer in one tap.",
     src: "/app-screens/staff-02-navigation.png",
   },
   {
     icon: Key,
-    title: "ID check & delivery code",
-    desc: "Check 18+ photo ID at the gate and enter the customer's 4-digit delivery code to finish the handover.",
+    title: "ID check & verification code",
+    desc: "Check 18+ photo ID and enter the customer's 4-digit verification code to finish the delivery.",
     src: "/app-screens/staff-03-handover.png",
   },
   {
@@ -34,12 +33,6 @@ const SCREENS = [
     title: "See your earnings",
     desc: "Check your completed trips, delivery fees, tips, and cash on hand throughout the day.",
     src: "/app-screens/staff-05-earnings.png",
-  },
-  {
-    icon: Package,
-    title: "Partner shop orders & till",
-    desc: "Partner counters manage active orders, stock availability, and cash hand-ins in the same app.",
-    src: "/app-screens/staff-04-packing.png",
   },
 ];
 
@@ -104,7 +97,7 @@ export function CourierSection() {
             Inside the Lux Partners app.
           </h2>
           <p className="text-base sm:text-lg text-neutral-400 leading-relaxed">
-            Accept deliveries, find the gate, and see your earnings in one Partner app.
+            Accept deliveries, find the customer and see your earnings, all in one app.
           </p>
         </div>
 

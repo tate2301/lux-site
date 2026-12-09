@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { StoreBadge, TESTFLIGHT_URL, GOOGLE_PLAY_URL } from "./StoreBadges";
 import { PhoneMockup } from "./PhoneMockup";
-import { BeerBottle, Calculator, CaretRight } from "@/components/Icons";
+import { CaretRight } from "@/components/Icons";
 
 export function Hero() {
   return (
@@ -20,35 +20,13 @@ export function Hero() {
             </h1>
 
             <p className="text-lg sm:text-xl text-neutral-400 leading-relaxed mb-9 max-w-xl">
-              Beer, wine, spirits, and mixers delivered chilled to your gate. Now live in Ruwa, with more areas in and around Harare going live soon.
+              Beer, wine, spirits and mixers, delivered. Deliveries are now available in Ruwa, with more areas in and around Harare coming soon.
             </p>
 
             {/* Customer App Downloads Only */}
-            <div className="flex flex-wrap items-center gap-4 mb-5">
+            <div className="flex flex-wrap items-center gap-4 mb-6">
               <StoreBadge type="testflight" size="md" href={TESTFLIGHT_URL} />
               <StoreBadge type="google-play" size="md" href={GOOGLE_PLAY_URL} />
-            </div>
-
-            {/* Web Shelf & Delivery Fee Quick Entry */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-5 pt-1 text-sm">
-              <Link
-                href="/shop"
-                className="group inline-flex items-center gap-1.5 font-semibold text-makro-yellow hover:underline underline-offset-4 transition-colors duration-150"
-              >
-                <BeerBottle size={17} weight="duotone" />
-                <span>Browse live stock &amp; prices</span>
-                <CaretRight
-                  className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                  weight="bold"
-                />
-              </Link>
-              <Link
-                href="/delivery-fee"
-                className="group inline-flex items-center gap-1.5 font-medium text-neutral-300 hover:text-white underline underline-offset-4 decoration-neutral-700 hover:decoration-white transition-colors duration-150"
-              >
-                <Calculator size={16} weight="duotone" className="text-makro-yellow" />
-                <span>Calculate delivery fee</span>
-              </Link>
             </div>
 
             <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">

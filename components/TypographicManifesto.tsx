@@ -345,11 +345,11 @@ export function TypographicManifesto() {
         </p>
 
         <p className="text-2xl sm:text-4xl lg:text-[40px] font-semibold tracking-tight text-[#141414] leading-[1.22]">
-          Lux Liquor brings you cold ones straight to your gate. You can watch your delivery on the map the whole way.
+          Lux Liquor brings the drinks to you, and you can follow your delivery guy&apos;s live location on the map the whole way.
         </p>
 
         <p className="text-2xl sm:text-4xl lg:text-[38px] font-medium tracking-tight text-neutral-700 leading-[1.25]">
-          Pick what you&apos;re drinking and we&apos;ll meet you at the gate.
+          Pick what you&apos;re drinking. We&apos;ll bring it over.
         </p>
       </div>
 

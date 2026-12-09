@@ -14,10 +14,10 @@ export function MomentsShowcase() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-2xl mb-16">
           <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#141414] leading-tight mb-4">
-            Drinks sorted while you host.
+            Your drinks, sorted.
           </h2>
           <p className="text-base sm:text-lg text-neutral-600 leading-relaxed">
-            Order cold bottles from the shop fridge and pay the way you already do at the gate.
+            Tell us where you are, chat with your delivery guy on the way, and pay with cash, card or mobile money.
           </p>
         </div>
 
@@ -29,10 +29,10 @@ export function MomentsShowcase() {
                 <BeerBottle size={26} weight="duotone" />
               </div>
               <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#141414] mb-3">
-                Cold from the fridge, ready for the first pour.
+                Delivered to your preferred location.
               </h3>
               <p className="text-base text-neutral-600 leading-relaxed max-w-lg">
-                Order chilled beer, ciders, wine, and mixers when guests are already over, or stock up your home bar for the weekend.
+                Home, a friend&apos;s place or the office. Drop a pin on the map and that&apos;s where your order goes.
               </p>
             </div>
             <div className="lg:col-span-6 flex items-center justify-center lg:justify-end gap-4 sm:gap-6">
@@ -56,7 +56,7 @@ export function MomentsShowcase() {
 
           {/* Two Asymmetric Complement Columns */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Direct In-Order Conversation & Gate Handover Card */}
+            {/* In-app chat & calls card */}
             <div className="lg:col-span-7 rounded-3xl bg-[#141414] text-white p-8 sm:p-11 flex flex-col justify-between gap-8">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                 <div className="max-w-md">
@@ -64,16 +64,16 @@ export function MomentsShowcase() {
                     <ChatCircleDots size={26} weight="duotone" />
                   </div>
                   <h3 className="text-2xl font-semibold tracking-tight text-white mb-3">
-                    Direct chat &amp; calls right to your gate.
+                    In-app chat &amp; calls
                   </h3>
                   <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
-                    Share gate notes, message or call your delivery partner directly on the order, and confirm handover with your 4-digit code.
+                    Stay connected with your delivery guy through instant chat and voice calls, and confirm your delivery with a 4-digit verification code.
                   </p>
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/things/delivery-rider.png"
-                  alt="Lux Liquor delivery partner"
+                  alt="Lux Liquor delivery guy"
                   className="w-32 h-32 sm:w-36 sm:h-36 object-contain flex-shrink-0 select-none lux-anim-orbit-2"
                   loading="lazy"
                 />
@@ -94,7 +94,7 @@ export function MomentsShowcase() {
                     </div>
                     <div className="text-xs text-neutral-400 mt-0.5 flex items-center gap-1.5 tabular-nums">
                       <Key size={14} weight="duotone" className="text-makro-yellow" />
-                      <span>Delivery code 6255</span>
+                      <span>Verification code 6255</span>
                     </div>
                   </div>
                 </div>
@@ -116,10 +116,10 @@ export function MomentsShowcase() {
                   <Wallet size={26} weight="duotone" />
                 </div>
                 <h3 className="text-2xl font-semibold tracking-tight text-makro-ink mb-3">
-                  Pay with EcoCash, swipe, or cash.
+                  Pay with cash, card or mobile money.
                 </h3>
                 <p className="text-sm sm:text-base text-makro-ink/80 leading-relaxed">
-                  Pay with EcoCash on your phone, swipe Visa or Mastercard, or hand over cash right at the gate.
+                  Pay cash upon delivery, swipe your Visa or Mastercard, or use EcoCash. Other payment methods are coming soon.
                 </p>
               </div>
               <div className="flex items-center gap-4">
@@ -127,7 +127,7 @@ export function MomentsShowcase() {
                 <img
                   src="/things/credit-card-reader.png"
                   alt="Card swipe machine"
-                  className="w-24 h-24 sm:w-28 sm:h-28 object-contain select-none lux-anim-orbit-1"
+                  className="w-24 h-24 sm:w-28 sm:h-28 object-contain select-none lux-anim-tipsy"
                   loading="lazy"
                 />
                 {/* eslint-disable-next-line @next/next/no-img-element */}

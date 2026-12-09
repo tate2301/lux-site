@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | Lux Liquor",
   },
   description:
-    "Chilled beer, spirits, wine, and mixers delivered to your gate. Live first in Ruwa, with more areas in and around Harare coming soon on Google Play and Apple TestFlight.",
+    "Beer, spirits, wine and mixers, delivered. Deliveries are now available in Ruwa, with more areas in and around Harare coming soon. Get the app on Google Play or Apple TestFlight.",
   keywords: [
     "Lux Liquor",
     "liquor delivery Ruwa",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Lux Liquor • Harare & Beyond",
     description:
-      "Chilled beer, spirits, wine, and mixers delivered to your gate. Live in Ruwa first, with more areas across Harare & Beyond coming soon.",
+      "Beer, spirits, wine and mixers, delivered. Deliveries are now available in Ruwa, with more areas in and around Harare coming soon.",
     url: "https://luxliquor.co.zw",
     siteName: "Lux Liquor",
     images: [
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Lux Liquor • Harare & Beyond",
     description:
-      "Chilled drinks delivered to your gate. Live in Ruwa now, with more areas across Harare & Beyond coming soon.",
+      "Drinks, delivered. Deliveries are now available in Ruwa, with more areas in and around Harare coming soon.",
     images: ["/brand/shop-feature.png"],
   },
 };

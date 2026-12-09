@@ -1,7 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { EnvelopeSimple, MapPin } from "@/components/Icons";
+import { EnvelopeSimple, MapPin, WhatsappLogo } from "@/components/Icons";
+import { SALES_EMAIL, PARTNER_WHATSAPP_URL } from "@/lib/contact";
 import { TESTFLIGHT_URL, GOOGLE_PLAY_URL } from "./StoreBadges";
 
 export function Footer() {
@@ -25,7 +26,7 @@ export function Footer() {
               </div>
             </Link>
             <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed max-w-sm mb-6">
-              Chilled beer, spirits, wine, and mixers delivered to your gate. Live in Ruwa first, with more areas across Harare &amp; Beyond coming soon.
+              Beer, spirits, wine and mixers, delivered. Deliveries are now available in Ruwa, with more areas in and around Harare coming soon.
             </p>
             <div className="text-xs text-neutral-500 space-y-1">
               <div className="text-neutral-300 font-semibold tracking-wider uppercase">
@@ -123,18 +124,20 @@ export function Footer() {
               Contact
             </div>
             <a
-              href="mailto:orders@luxliquor.co.zw"
+              href={`mailto:${SALES_EMAIL}`}
               className="text-xs text-neutral-400 hover:text-white transition-colors duration-150 flex items-center gap-2"
             >
               <EnvelopeSimple size={15} weight="duotone" className="text-makro-yellow" />
-              orders@luxliquor.co.zw
+              {SALES_EMAIL}
             </a>
             <a
-              href="mailto:ops@luxliquor.co.zw"
+              href={PARTNER_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-xs text-neutral-400 hover:text-white transition-colors duration-150 flex items-center gap-2"
             >
-              <EnvelopeSimple size={15} weight="duotone" className="text-makro-yellow" />
-              ops@luxliquor.co.zw (Partners)
+              <WhatsappLogo size={15} weight="duotone" className="text-makro-yellow" />
+              Partners: talk to us on WhatsApp
             </a>
             <div className="text-xs text-neutral-400 flex items-center gap-2 mt-2">
               <MapPin size={15} weight="duotone" className="text-neutral-500" />

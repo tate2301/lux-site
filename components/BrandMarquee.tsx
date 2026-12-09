@@ -44,12 +44,12 @@ export function BrandMarquee() {
     <section
       ref={ref}
       aria-label="Brands available on Lux Liquor"
-      className="py-10 sm:py-12 bg-white text-[#141414] border-y border-neutral-200 overflow-hidden"
+      className="py-12 sm:py-16 bg-white text-[#141414] border-y border-neutral-200 overflow-hidden"
     >
       <div className="relative flex w-full overflow-hidden">
         {/* Soft white edge fades */}
-        <div className="absolute left-0 top-0 bottom-0 w-20 sm:w-36 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-20 sm:w-36 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
         {/* Seamless infinite scroll, paused offscreen and on hover */}
         <div
@@ -59,13 +59,13 @@ export function BrandMarquee() {
           {[...BRANDS, ...BRANDS].map((brand, idx) => (
             <div
               key={`${brand.name}-${idx}`}
-              className="flex items-center justify-center px-8 sm:px-12 flex-shrink-0"
+              className="flex items-center justify-center px-10 sm:px-16 flex-shrink-0"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={brand.src}
                 alt={brand.name}
-                className="h-9 sm:h-11 w-auto max-w-[130px] object-contain opacity-85 transition-opacity duration-150 hover:opacity-100 select-none"
+                className="h-14 sm:h-[72px] w-auto max-w-[190px] sm:max-w-[240px] object-contain opacity-85 transition-opacity duration-150 hover:opacity-100 select-none"
                 loading="lazy"
               />
             </div>

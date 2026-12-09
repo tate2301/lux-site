@@ -169,7 +169,7 @@ export default function TermsPage() {
           </li>
           <li>
             <strong>Supported Payment Methods:</strong> We accept EcoCash,
-            Visa/Mastercard card swipe, and cash at the gate.
+            Visa/Mastercard card swipe, and cash upon delivery.
           </li>
           <li>
             <strong>Order Acceptance:</strong> An order is only confirmed when
@@ -280,12 +280,8 @@ export default function TermsPage() {
         </p>
         <ul>
           <li>
-            <strong>Legal Department:</strong>{" "}
-            <a href="mailto:legal@luxliquor.co.zw">legal@luxliquor.co.zw</a>
-          </li>
-          <li>
             <strong>General Support:</strong>{" "}
-            <a href="mailto:support@luxliquor.co.zw">support@luxliquor.co.zw</a>
+            <a href="mailto:sales@luxliquor.co.zw">sales@luxliquor.co.zw</a>
           </li>
           <li>
             <strong>Address:</strong> Intercept Investments (Private) Limited t/a

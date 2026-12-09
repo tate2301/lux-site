@@ -5,7 +5,7 @@ This guide captures the editorial standards, terminology rules, and visual-copy 
 ## 1. Core Editorial Philosophy
 
 1. **Speak to the person's life, never shout features.**
-   Write about what Lux Liquor gives the reader, such as staying in the yard with guests while drinks arrive chilled at the gate, or choosing trips with upfront delivery fees, rather than announcing app mechanics in isolation.
+   Write about what Lux Liquor gives the reader, such as following your delivery guy on the map while the drinks come to you, or choosing trips with upfront delivery fees, rather than announcing app mechanics in isolation.
 2. **Affirmative framing only.**
    Focus strictly on our best strengths. Never write contrast/negation hooks ("this, not that", "no more bottle runs", "without leaving home", "unlike other apps", "stop waiting"). State what we do positively and let its value stand on its own.
 3. **100% grounded in product and operational truth.**
@@ -13,7 +13,7 @@ This guide captures the editorial standards, terminology rules, and visual-copy 
    - If a screenshot is shown beside a paragraph, the paragraph **must** describe what is visibly on that exact screen.
    - Never write "pay in the app with EcoCash". EcoCash prompts on the user's phone (never PIN entry inside the app). Write **"Pay with EcoCash"**.
 4. **Plain, un-mannered English (Sepia calibrated).**
-   Every sentence must be understood on the first read. Use concrete, everyday words (*yard, braai, gate, chilled, delivery fee, swipe, cash*), natural contractions (*we'll, you're, it's*), and uneven human sentence rhythm. Avoid reflex em-dash chains, rule-of-three slogans, and AI/ad clichés (*"effortless"*, *"seamless"*, *"at a glance"*, *"in real time"*, *"in seconds"*, *"elevate"*).
+   Every sentence must be understood on the first read. Use concrete, everyday words (*yard, braai, delivery guy, delivery fee, card, cash*). Be as casual as the rules allow. Don't lean on "gate": say **upon delivery** instead of "at the gate", natural contractions (*we'll, you're, it's*), and uneven human sentence rhythm. Avoid reflex em-dash chains, rule-of-three slogans, and AI/ad clichés (*"effortless"*, *"seamless"*, *"at a glance"*, *"in real time"*, *"in seconds"*, *"elevate"*).
 
 ## 2. Mandatory Terminology & Brand Rules
 
@@ -21,13 +21,18 @@ This guide captures the editorial standards, terminology rules, and visual-copy 
 | --- | --- | --- |
 | **Brand Name** | **Lux Liquor** (two words) | `LuxLiquor` (except in URLs/emails) |
 | **Geographic Tagline** | **LUX LIQUOR • HARARE & BEYOND** | `Harare Only` / `Harare Metropolitan` |
-| **Launch Rollout** | **Starting in Ruwa**, with more areas across **Harare & Beyond** going live next | Claiming every suburb is already live today, or listing fake suburb grids |
-| **Courier / Counter Role** | **Partner** / **Lux Partners** / **Partner app** | `Staff`, `LuxLiquor Staff`, `Staff app`, `Runner` (when referring to the app/role) |
+| **Launch Rollout** | **Deliveries are now available in Ruwa, with more areas in and around Harare coming soon.** | Claiming every suburb is already live today, or listing fake suburb grids |
+| **Courier (to customers)** | **delivery guy** | `delivery partner`, `courier` |
+| **Courier app / programme** | **Lux Partners** / **Partner app** | `Staff`, `LuxLiquor Staff`, `Staff app` |
+| **Shops** | (don't mention them) | `partner shops`, `bottle shops can join` |
 | **Partner Transport** | **Bike or vehicle** | `On foot`, `running shoes`, `sneakers`, `foot runners` |
 | **Partner Headline** | **Deliver with Lux and get paid.** | `Get paid every Friday` / `Steady Friday income` |
 | **Partner Offer Metric** | **See delivery fee** | `See the pay` / `Know your pay` |
 | **Partner Balance View** | **See your earnings** | `Paid everyday to EcoCash` / `Friday EcoCash payouts` |
-| **Accepted Payments** | **EcoCash**, **Swipe** (Visa & Mastercard), **Cash at the gate** | `Pay in the app with EcoCash`, `Zipit`, `InnBucks` |
+| **Accepted Payments** | **Cash, card or mobile money**; cash is paid **upon delivery**; "Other payment methods are coming soon." | `Cash at the gate`, `Pay in the app with EcoCash`, `Zipit`, `InnBucks` |
+| **Handover code** | **4-digit verification code** | `delivery code`, `handover code` |
+| **Age check** | **18+ only. We'll check your ID.** | `Photo ID checked at the gate` |
+| **Contact** | **sales@luxliquor.co.zw**; partners: **Talk to us on WhatsApp** | `support@`, `ops@`, `orders@` |
 | **Onboarding Step 01** | **Download & register** on the app | Jumping straight to browsing bottles in Step 01 |
 
 ## 3. Sentence & Heading Mechanics

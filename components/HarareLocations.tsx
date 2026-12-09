@@ -1,34 +1,7 @@
 import React from "react";
-import {
-  Clock,
-  CreditCard,
-  ShieldCheck,
-  BeerBottle,
-  Wine,
-  Champagne,
-  Martini,
-} from "@/components/Icons";
+import { Clock, CreditCard, ShieldCheck } from "@/components/Icons";
 
 export function HarareLocations() {
-  const categories = [
-    {
-      icon: BeerBottle,
-      label: "Ice-cold beer & ciders",
-    },
-    {
-      icon: Martini,
-      label: "Whisky, gin, vodka & rum",
-    },
-    {
-      icon: Wine,
-      label: "Red, white & rosé wines",
-    },
-    {
-      icon: Champagne,
-      label: "Bubbly & mixers",
-    },
-  ];
-
   return (
     <section
       id="zones"
@@ -43,7 +16,7 @@ export function HarareLocations() {
             </h2>
 
             <p className="text-base sm:text-lg text-neutral-400 leading-relaxed mb-10 max-w-xl">
-              We&apos;re delivering in Ruwa seven days a week. More areas in and around Harare are going live soon.
+              Deliveries are now available in Ruwa, seven days a week, with more areas in and around Harare coming soon.
             </p>
 
             <div className="space-y-6">
@@ -74,7 +47,7 @@ export function HarareLocations() {
                     Easy ways to pay
                   </div>
                   <div className="text-sm text-neutral-400 mt-0.5">
-                    EcoCash, Visa &amp; Mastercard swipe, or cash at the gate
+                    Cash, card or mobile money
                   </div>
                 </div>
               </div>
@@ -87,19 +60,19 @@ export function HarareLocations() {
                 />
                 <div>
                   <div className="text-base font-semibold text-white">
-                    Responsible delivery
+                    Age verification
                   </div>
                   <div className="text-sm text-neutral-400 mt-0.5 tabular-nums">
-                    18+ only, with a photo ID check on every order.
+                    18+ only. We&apos;ll check your ID.
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: 3D Map Pin + Ruwa Live Highlight & Drink Categories */}
+          {/* Right Column: 3D Map Pin + Ruwa Live Highlight */}
           <div className="lg:col-span-6 lg:pl-10 lg:border-l lg:border-neutral-800/80">
-            <div className="flex items-center gap-6 mb-10">
+            <div className="flex items-center gap-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/things/map-pin.png"
@@ -116,26 +89,11 @@ export function HarareLocations() {
                   Harare &amp; Beyond
                 </div>
                 <p className="text-sm sm:text-base text-neutral-400">
-                  Partner shops and delivery zones rolling out area by area.
+                  More areas in and around Harare coming soon.
                 </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-8 border-t border-neutral-800/80">
-              {categories.map((cat) => {
-                const Icon = cat.icon;
-                return (
-                  <div key={cat.label} className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-neutral-900 text-makro-yellow flex items-center justify-center flex-shrink-0">
-                      <Icon size={26} weight="duotone" />
-                    </div>
-                    <span className="text-sm sm:text-base font-medium text-neutral-200">
-                      {cat.label}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
           </div>
         </div>
       </div>

@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: "Download Lux Liquor | iOS TestFlight & Google Play",
   description:
-    "Get Lux Liquor on Google Play or join the iPhone beta on Apple TestFlight. Live first in Ruwa, with more areas across Harare & Beyond coming soon.",
+    "Get Lux Liquor on Google Play or join the iPhone beta on Apple TestFlight. Deliveries are now available in Ruwa, with more areas in and around Harare coming soon.",
 };
 
 export default function DownloadPage() {
@@ -38,7 +38,7 @@ export default function DownloadPage() {
       num: "03",
       icon: CheckCircle,
       title: "Register and order",
-      desc: "Register with your phone number, pick your bottles, and follow your delivery partner on the map to your gate.",
+      desc: "Register with your phone number, pick your bottles, and follow your delivery guy on the map.",
     },
   ];
 
@@ -71,7 +71,7 @@ export default function DownloadPage() {
               </h1>
 
               <p className="text-lg sm:text-xl text-neutral-400 leading-relaxed max-w-2xl mb-10">
-                Get the Android app on Google Play, or join our iPhone beta through Apple TestFlight. We&apos;re live in Ruwa now, with more areas in and around Harare going live soon.
+                Get the Android app on Google Play, or join our iPhone beta through Apple TestFlight. Deliveries are now available in Ruwa, with more areas in and around Harare coming soon.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
@@ -206,7 +206,7 @@ export default function DownloadPage() {
                   Looking for Lux Partners?
                 </h2>
                 <p className="text-sm sm:text-base text-neutral-400 leading-relaxed mb-6 max-w-sm">
-                  Delivery partners with a bike or vehicle, along with partner shops, use the Lux Partners app.
+                  Delivering for us on a bike or in a car? You&apos;ll use the Lux Partners app.
                 </p>
                 <Link
                   href="/partners"

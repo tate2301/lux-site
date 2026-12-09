@@ -39,7 +39,7 @@ export default function DeleteAccountForm() {
         `I hereby request the permanent deletion of my Lux Liquor account and associated personal data under applicable data protection policies.\n`
     );
 
-    const link = `mailto:support@luxliquor.co.zw?subject=${subject}&body=${body}`;
+    const link = `mailto:sales@luxliquor.co.zw?subject=${subject}&body=${body}`;
     setMailtoUrl(link);
     setSubmitted(true);
 
@@ -143,7 +143,7 @@ export default function DeleteAccountForm() {
             <a href={mailtoUrl}>
               <strong>click here to send the pre-filled email</strong>
             </a>{" "}
-            directly to support@luxliquor.co.zw.
+            directly to sales@luxliquor.co.zw.
           </p>
         </div>
       )}

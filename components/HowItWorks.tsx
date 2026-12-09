@@ -18,19 +18,19 @@ export function HowItWorks() {
       num: "02",
       icon: Wine,
       title: "Pick your drinks",
-      desc: "Add cold beer, wine, spirits, or mixers to your basket and leave a note for your gate.",
+      desc: "Add beer, wine, spirits or mixers to your basket and check out.",
     },
     {
       num: "03",
       icon: MapPin,
-      title: "Track on the map",
-      desc: "Watch your delivery partner head to your gate on the map, and message or call on the order.",
+      title: "Track your order",
+      desc: "Follow your delivery guy's live location on the map, and chat or call from the app.",
     },
     {
       num: "04",
       icon: Key,
-      title: "Meet at the gate",
-      desc: "Show your ID, give your 4-digit code, and pay with EcoCash, card swipe, or cash.",
+      title: "Get your drinks",
+      desc: "Pay with cash upon delivery and give your 4-digit verification code. Have your ID ready, we'll check it.",
     },
   ];
 
@@ -45,7 +45,7 @@ export function HowItWorks() {
             How ordering works.
           </h2>
           <p className="text-base sm:text-lg text-neutral-400">
-            Register once with your phone number, then order whenever you&apos;re hosting.
+            Register once with your phone number, then order whenever you like.
           </p>
         </div>
 

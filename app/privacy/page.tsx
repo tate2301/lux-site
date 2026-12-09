@@ -107,7 +107,7 @@ export default function PrivacyPage() {
         <p>
           Payments are processed securely through licensed third-party payment
           gateways (including EcoCash and Visa/Mastercard card processors), as
-          well as cash at the gate where selected. Lux Liquor{" "}
+          well as cash upon delivery where selected. Lux Liquor{" "}
           <strong>does not</strong> store your full payment card numbers, PINs,
           or banking passwords on our servers. We receive only transaction
           tokens, payment status, and transaction reference numbers.
@@ -271,7 +271,7 @@ export default function PrivacyPage() {
         <ul>
           <li>
             <strong>Email:</strong>{" "}
-            <a href="mailto:privacy@luxliquor.co.zw">privacy@luxliquor.co.zw</a>
+            <a href="mailto:sales@luxliquor.co.zw">sales@luxliquor.co.zw</a>
           </li>
           <li>
             <strong>Mailing Address:</strong> Intercept Investments (Private) Limited

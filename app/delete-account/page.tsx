@@ -71,8 +71,8 @@ export default function DeleteAccountPage() {
           If you have uninstalled the app or no longer have access to your
           device, submit your deletion request using the form below, or send an
           email directly to{" "}
-          <a href="mailto:support@luxliquor.co.zw?subject=Account%20Deletion%20Request">
-            support@luxliquor.co.zw
+          <a href="mailto:sales@luxliquor.co.zw?subject=Account%20Deletion%20Request">
+            sales@luxliquor.co.zw
           </a>{" "}
           with the subject line <em>&ldquo;Account Deletion Request&rdquo;</em>.
         </p>
@@ -177,13 +177,13 @@ export default function DeleteAccountPage() {
         <ul>
           <li>
             <strong>Email:</strong>{" "}
-            <a href="mailto:support@luxliquor.co.zw?subject=Account%20Deletion%20Assistance">
-              support@luxliquor.co.zw
+            <a href="mailto:sales@luxliquor.co.zw?subject=Account%20Deletion%20Assistance">
+              sales@luxliquor.co.zw
             </a>
           </li>
           <li>
             <strong>Data Protection Officer:</strong>{" "}
-            <a href="mailto:privacy@luxliquor.co.zw">privacy@luxliquor.co.zw</a>
+            <a href="mailto:sales@luxliquor.co.zw">sales@luxliquor.co.zw</a>
           </li>
           <li>
             <strong>Helpline:</strong> +263 77 000 0000

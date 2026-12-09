@@ -13,12 +13,12 @@ export function RegulatoryBanner() {
             </div>
             <div>
               <div className="text-sm font-semibold text-white mb-1 tabular-nums">
-                18+ only &bull; Photo ID checked at the gate
+                18+ only &bull; We&apos;ll check your ID
               </div>
               <p className="leading-relaxed text-neutral-400 max-w-2xl tabular-nums">
                 You must be 18 or older to order under the Zimbabwe Liquor Act
-                [Chapter 14:12]. Our delivery partner checks a valid photo ID at
-                the gate before handing over any order.
+                [Chapter 14:12]. Your delivery guy will check a valid photo ID
+                before handing over your order.
               </p>
             </div>
           </div>

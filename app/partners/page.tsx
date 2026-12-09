@@ -12,17 +12,17 @@ import {
   Money,
   IdentificationCard,
   DeviceMobile,
-  EnvelopeSimple,
   ChatCircleDots,
   Phone,
   Key,
-  Storefront,
+  WhatsappLogo,
 } from "@/components/Icons";
+import { PARTNER_WHATSAPP_URL } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Lux Partners | Deliver with Lux and Get Paid",
   description:
-    "Deliver with Lux Liquor using your bike or vehicle. Starting in Ruwa, with more areas across Harare & Beyond coming soon. See delivery fees upfront and see your earnings.",
+    "Deliver with Lux Liquor on your bike or in your car. Deliveries are now available in Ruwa, with more areas in and around Harare coming soon. See the delivery fee before you accept, and see your earnings.",
 };
 
 export default function PartnersPage() {
@@ -35,7 +35,7 @@ export default function PartnersPage() {
     {
       icon: MapTrifold,
       title: "Starting in Ruwa",
-      desc: "Pick up packed orders from partner shops in Ruwa now, with more areas in and around Harare going live soon.",
+      desc: "Deliveries are now available in Ruwa, with more areas in and around Harare coming soon.",
     },
     {
       icon: Wallet,
@@ -57,10 +57,6 @@ export default function PartnersPage() {
       icon: DeviceMobile,
       label: "iOS or Android smartphone with GPS",
     },
-    {
-      icon: Storefront,
-      label: "Bottle shops can also join as Partners",
-    },
   ];
 
   return (
@@ -79,16 +75,18 @@ export default function PartnersPage() {
               </h1>
 
               <p className="text-lg sm:text-xl text-neutral-400 leading-relaxed mb-9 max-w-xl">
-                Use your bike or vehicle to deliver packed orders to customer gates. We&apos;re starting in Ruwa, with more areas in and around Harare going live soon.
+                Got a bike or a car? Deliver Lux Liquor orders and get paid. Deliveries are now available in Ruwa, with more areas in and around Harare coming soon.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 mb-6">
                 <a
-                  href="mailto:ops@luxliquor.co.zw?subject=Lux%20Partners%20Application"
+                  href={PARTNER_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-full bg-makro-yellow text-makro-ink font-semibold text-sm hover:bg-makro-yellowHover transition-[background-color,transform] duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#101010]"
                 >
-                  <EnvelopeSimple size={18} weight="duotone" />
-                  Apply as a Partner
+                  <WhatsappLogo size={18} weight="duotone" />
+                  Talk to us on WhatsApp
                 </a>
                 <a
                   href="#partner-download"
@@ -165,17 +163,17 @@ export default function PartnersPage() {
             })}
           </div>
 
-          {/* Partner–Customer Gate Conversation Callout */}
+          {/* Partner–Customer Conversation Callout */}
           <div className="rounded-3xl bg-[#141414] text-white p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6">
               <div className="w-12 h-12 rounded-2xl bg-neutral-900 text-makro-yellow flex items-center justify-center mb-4">
                 <ChatCircleDots size={26} weight="duotone" />
               </div>
               <h3 className="text-2xl font-semibold tracking-tight text-white mb-2">
-                Gate notes and a direct line to the customer.
+                Directions and a direct line to the customer.
               </h3>
               <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
-                Every order includes the customer&apos;s gate note, one-tap calling or messaging, and a 4-digit handover code at the gate.
+                Every order comes with the drop-off directions, one-tap calls and chat, and a 4-digit verification code to finish the delivery.
               </p>
             </div>
             <div className="lg:col-span-6">
@@ -237,7 +235,7 @@ export default function PartnersPage() {
                 </h2>
               </div>
               <p className="text-base text-neutral-400 mb-8 leading-relaxed">
-                Email our operations team and we&apos;ll set up your Lux Partners account.
+                Message us on WhatsApp and we&apos;ll set up your Lux Partners account.
               </p>
 
               <div className="space-y-4">
@@ -273,7 +271,7 @@ export default function PartnersPage() {
                       Lux Partners
                     </h3>
                     <p className="text-sm text-neutral-600 mt-1">
-                      For delivery partners &amp; partner shops
+                      For riders and drivers
                     </p>
                   </div>
                 </div>
@@ -286,22 +284,24 @@ export default function PartnersPage() {
                   <StoreBadge
                     type="app-store"
                     size="md"
-                    href="mailto:ops@luxliquor.co.zw?subject=Lux%20Partners%20iOS%20Access"
+                    href={PARTNER_WHATSAPP_URL}
                   />
                   <StoreBadge
                     type="google-play"
                     size="md"
-                    href="mailto:ops@luxliquor.co.zw?subject=Lux%20Partners%20Android%20Access"
+                    href={PARTNER_WHATSAPP_URL}
                   />
                 </div>
 
                 <div className="pt-5 text-sm text-neutral-600 flex items-center justify-between flex-wrap gap-3">
                   <span>Questions about joining?</span>
                   <a
-                    href="mailto:ops@luxliquor.co.zw"
+                    href={PARTNER_WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="font-medium text-[#141414] underline underline-offset-4 hover:text-neutral-600 transition-colors duration-150 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141414]"
                   >
-                    ops@luxliquor.co.zw
+                    Talk to us on WhatsApp
                   </a>
                 </div>
               </div>

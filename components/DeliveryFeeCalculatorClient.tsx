@@ -159,6 +159,42 @@ export function DeliveryFeeCalculatorClient({
   const [locating, setLocating] = useState<boolean>(false);
   const [locationError, setLocationError] = useState<string | null>(null);
   const sessionTokenRef = useRef<string>(makeSessionToken());
+  const totalStepRef = useRef<HTMLDivElement | null>(null);
+  const locationCardRef = useRef<HTMLDivElement | null>(null);
+  const feeRef = useRef<HTMLDivElement | null>(null);
+  // On phones the picker folds into a one-line summary once a place is chosen.
+  const [locationCollapsed, setLocationCollapsed] = useState(false);
+  const amountInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Once a location is picked, take the person straight to the next step.
+  const scrollToEl = (el: HTMLElement | null, block: ScrollLogicalPosition) => {
+    // Two frames: let the collapse render and the layout settle before measuring.
+    window.requestAnimationFrame(() =>
+      window.requestAnimationFrame(() => {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        el?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block });
+      })
+    );
+  };
+  const isPhone = () => window.matchMedia("(max-width: 1023px)").matches;
+
+  const goToTotalStep = () => {
+    if (isPhone()) {
+      // Fold the picker away and take the person to the next step.
+      setLocationCollapsed(true);
+      scrollToEl(totalStepRef.current, "start");
+      return;
+    }
+    scrollToEl(totalStepRef.current, "center");
+    window.requestAnimationFrame(() =>
+      amountInputRef.current?.focus({ preventScroll: true })
+    );
+  };
+
+  const reopenLocation = () => {
+    setLocationCollapsed(false);
+    scrollToEl(locationCardRef.current, "start");
+  };
 
   useEffect(() => {
     const q = searchInput.trim();
@@ -208,6 +244,7 @@ export function DeliveryFeeCalculatorClient({
       setSearchInput("");
       setSuggestions([]);
       sessionTokenRef.current = makeSessionToken();
+      goToTotalStep();
       return;
     }
 
@@ -233,6 +270,7 @@ export function DeliveryFeeCalculatorClient({
             setSearchInput("");
             setSuggestions([]);
             sessionTokenRef.current = makeSessionToken();
+            goToTotalStep();
             return;
           }
         }
@@ -259,6 +297,7 @@ export function DeliveryFeeCalculatorClient({
       lng: preset.lng,
       presetId: preset.id,
     });
+    goToTotalStep();
   };
 
   const handleUseMyLocation = () => {
@@ -287,6 +326,7 @@ export function DeliveryFeeCalculatorClient({
                 lng,
               });
               setLocating(false);
+              goToTotalStep();
               return;
             }
           }
@@ -300,6 +340,7 @@ export function DeliveryFeeCalculatorClient({
           lng,
         });
         setLocating(false);
+        goToTotalStep();
       },
       () => {
         setLocating(false);
@@ -353,7 +394,32 @@ export function DeliveryFeeCalculatorClient({
           {/* Left Column: Location & Order Total */}
           <div className="lg:col-span-7 space-y-6">
             {/* 1. Location */}
-            <div className="rounded-3xl bg-white border border-neutral-200 p-6 sm:p-8 space-y-5">
+            <div
+              ref={locationCardRef}
+              className="scroll-mt-24 rounded-3xl bg-white border border-neutral-200 p-6 sm:p-8 space-y-5"
+            >
+              {locationCollapsed && (
+                <button
+                  type="button"
+                  onClick={reopenLocation}
+                  aria-label={`Delivering to ${selectedPlace.name}. Change location`}
+                  className="lg:hidden w-full flex items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] rounded-xl"
+                >
+                  <span className="w-10 h-10 rounded-xl bg-makro-yellow text-makro-ink flex items-center justify-center flex-shrink-0">
+                    <MapPin size={20} weight="duotone" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-xs text-neutral-500">Delivering to</span>
+                    <span className="block text-base font-semibold text-[#141414] truncate">
+                      {selectedPlace.name}
+                    </span>
+                  </span>
+                  <span className="text-sm font-semibold underline underline-offset-4">
+                    Change
+                  </span>
+                </button>
+              )}
+              <div className={locationCollapsed ? "hidden lg:block space-y-5" : "space-y-5"}>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[#141414]">
                   Your delivery location
@@ -363,7 +429,7 @@ export function DeliveryFeeCalculatorClient({
                   type="button"
                   onClick={handleUseMyLocation}
                   disabled={locating}
-                  className="min-h-[40px] px-3.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-xs font-semibold text-[#141414] inline-flex items-center gap-1.5 transition-colors duration-150"
+                  className="min-h-[40px] px-4 rounded-full bg-makro-yellow hover:bg-makro-yellowHover disabled:opacity-70 text-xs font-semibold text-makro-ink inline-flex items-center gap-1.5 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141414] focus-visible:ring-offset-2"
                 >
                   <Crosshair
                     size={15}
@@ -385,7 +451,7 @@ export function DeliveryFeeCalculatorClient({
                   type="text"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
-                  placeholder="Enter your street, landmark, or area (e.g. Ruwa, Kamfinsa, Borrowdale)…"
+                  placeholder="Street or area, e.g. Ruwa"
                   aria-label="Search delivery address"
                   className="w-full h-12 pl-11 pr-10 rounded-2xl bg-neutral-50 border border-neutral-300 focus:border-[#141414] focus:bg-white text-sm sm:text-base text-[#141414] placeholder:text-neutral-400 focus:outline-none transition-colors duration-150"
                 />
@@ -474,10 +540,13 @@ export function DeliveryFeeCalculatorClient({
                   </div>
                 ))}
               </div>
+              </div>
             </div>
 
             {/* 2. Order Total */}
-            <div className="rounded-3xl bg-white border border-neutral-200 p-6 sm:p-8 space-y-4">
+            <div
+              ref={totalStepRef}
+              className="scroll-mt-28 rounded-3xl bg-white border border-neutral-200 p-6 sm:p-8 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-[#141414]">
                   Your order total
@@ -516,6 +585,7 @@ export function DeliveryFeeCalculatorClient({
                         setOrderAmount(amt);
                         setUserEditedAmount(true);
                         setUsingCartItems(false);
+                        if (isPhone()) scrollToEl(feeRef.current, "start");
                       }}
                       className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border tabular-nums transition-colors duration-150 ${
                         active
@@ -528,7 +598,7 @@ export function DeliveryFeeCalculatorClient({
                   );
                 })}
 
-                <div className="relative flex items-center ml-auto">
+                <div className="relative flex items-center w-full sm:w-auto sm:ml-auto">
                   <span className="absolute left-3.5 text-sm font-semibold text-neutral-500">
                     $
                   </span>
@@ -537,14 +607,18 @@ export function DeliveryFeeCalculatorClient({
                     min={0}
                     max={2000}
                     step="0.5"
-                    value={orderAmount}
+                    ref={amountInputRef}
+                    inputMode="decimal"
+                    placeholder="Other amount, e.g. 25"
+                    value={orderAmount === 0 ? "" : orderAmount}
+                    onFocus={(e) => e.currentTarget.select()}
                     onChange={(e) => {
                       setOrderAmount(Math.max(0, Number(e.target.value) || 0));
                       setUserEditedAmount(true);
                       setUsingCartItems(false);
                     }}
                     aria-label="Order total in USD"
-                    className="w-32 h-10 pl-7 pr-3 rounded-full bg-neutral-50 border border-neutral-300 focus:border-[#141414] text-sm font-semibold tabular-nums text-[#141414] focus:outline-none"
+                    className="w-full sm:w-48 h-10 pl-7 pr-3 rounded-full bg-neutral-50 border border-neutral-300 focus:border-[#141414] text-sm font-semibold tabular-nums text-[#141414] placeholder:font-normal placeholder:text-neutral-400 focus:outline-none"
                   />
                 </div>
               </div>
@@ -552,7 +626,7 @@ export function DeliveryFeeCalculatorClient({
           </div>
 
           {/* Right Column: Clean Fee & Total Summary */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
+          <div ref={feeRef} className="scroll-mt-24 lg:col-span-5 lg:sticky lg:top-28">
             <div className="rounded-3xl bg-[#141414] text-white border border-neutral-800 p-6 sm:p-8 shadow-xl space-y-6">
               <div className="flex items-start justify-between gap-4 pb-5 border-b border-neutral-800">
                 <div className="min-w-0">

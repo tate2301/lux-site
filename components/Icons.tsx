@@ -49,6 +49,7 @@ export { SlidersHorizontal } from "@phosphor-icons/react/dist/ssr/SlidersHorizon
 export { Sparkle } from "@phosphor-icons/react/dist/ssr/Sparkle";
 export { Star } from "@phosphor-icons/react/dist/ssr/Star";
 export { Storefront } from "@phosphor-icons/react/dist/ssr/Storefront";
+export { WhatsappLogo } from "@phosphor-icons/react/dist/ssr/WhatsappLogo";
 export { Tag } from "@phosphor-icons/react/dist/ssr/Tag";
 export { Trash } from "@phosphor-icons/react/dist/ssr/Trash";
 export { UserCheck } from "@phosphor-icons/react/dist/ssr/UserCheck";

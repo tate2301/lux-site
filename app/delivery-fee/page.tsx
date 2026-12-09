@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Delivery Fee Calculator | Ruwa, Harare & Beyond",
   description:
-    "Calculate your exact Lux Liquor delivery fee across Ruwa, Zimre Park, Greendale, Msasa, Borrowdale, and Greater Harare.",
+    "Check your Lux Liquor delivery fee before you order. Deliveries are now available in Ruwa, with more areas in and around Harare coming soon.",
 };
 
 interface DeliveryFeePageProps {

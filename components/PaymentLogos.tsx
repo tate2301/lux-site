@@ -45,12 +45,29 @@ export function PaymentLogos() {
           </span>
         </div>
 
-        {/* Cash at the gate */}
+        {/* Zimswitch (official logo, from zimswitch.co.zw) */}
+        <div className="h-11 px-4 rounded-xl bg-white border border-neutral-200 flex items-center gap-2.5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logos/payments/zimswitch.svg"
+            alt="Zimswitch"
+            className="h-6 w-auto object-contain"
+          />
+          <span className="text-xs font-semibold text-neutral-700 border-l border-neutral-200 pl-2.5">
+            Swipe
+          </span>
+        </div>
+
+        {/* Cash upon delivery */}
         <div className="h-11 px-4 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center gap-2 text-white">
           <Money size={20} weight="duotone" className="text-makro-yellow" />
-          <span className="text-xs font-semibold">Cash at the gate</span>
+          <span className="text-xs font-semibold">Cash upon delivery</span>
         </div>
       </div>
+
+      <p className="mt-4 text-sm text-neutral-400">
+        Other payment methods are coming soon.
+      </p>
     </div>
   );
 }
