@@ -19,16 +19,14 @@ export function PaymentLogos() {
             className="h-5 w-auto object-contain"
           />
         </div>
-
-
         {/* Swipe (official logo, from zimswitch.co.zw) */}
-        <div className="h-11 px-4 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center gap-2 text-white">
-          <CreditCard size={20}  className="text-makro-yellow" />
+        <div className="h-11 px-4 rounded-xl bg-white border border-white flex items-center gap-2 text-neutral-900">
+          <CreditCard size={20}  className="text-neutral-900" />
           <span className="text-xs font-semibold">Card</span>
         </div>
         {/* Cash upon delivery */}
-        <div className="h-11 px-4 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center gap-2 text-white">
-          <Money size={20} weight="duotone" className="text-makro-yellow" />
+        <div className="h-11 px-4 rounded-xl bg-white border border-white flex items-center gap-2 text-neutral-900">
+          <Money size={20} weight="duotone" className="text-neutral-900" />
           <span className="text-xs font-semibold">Cash</span>
         </div>
       </div>
