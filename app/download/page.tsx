@@ -38,7 +38,7 @@ export default function DownloadPage() {
       num: "03",
       icon: CheckCircle,
       title: "Register and order",
-      desc: "Register with your phone number, pick your bottles, and follow your delivery guy on the map.",
+      desc: "Register, pick your bottles, and follow your delivery guy on the map.",
     },
   ];
 
@@ -183,7 +183,7 @@ export default function DownloadPage() {
                   Get it on Google Play.
                 </h2>
                 <p className="text-sm sm:text-base text-neutral-400 leading-relaxed mb-6 max-w-sm">
-                  Lux Liquor is on the Google Play Store. Install the app and register with your phone number to order.
+                  Lux Liquor is on the Google Play Store. Install the app and register to order.
                 </p>
                 <StoreBadge type="google-play" size="md" href={GOOGLE_PLAY_URL} />
               </div>
